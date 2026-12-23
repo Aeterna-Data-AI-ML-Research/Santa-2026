@@ -1,0 +1,23 @@
+"""Notebook narrative for the frozen six-phase benchmark."""
+import json
+from pathlib import Path
+data=json.load(open('preview.json'))
+s=data['scores']
+def rows():
+    for m,item in s.items():
+        yield '| '+m+' | '+' | '.join(f"{q['median']} / {q['best']}" for q in item.values())+' |'
+info=[
+"## Six phases on scored_0345",
+"**Scope.** The focus puzzle has 32 targets and four starts. The 450-step seed came from the local greedy constructor. The 198-step seed comes from goodpjw2008’s November 20 snapshot. The 186-step program is the incumbent from our v19 submission 59845842. The original author of that inherited row is unverified. Each search process receives one seed. Later programs are withheld from earlier searches.",
+"**Phase 1 · Historical controls.** We froze 50 earlier programs before fitting the models. They total 9,424 instructions compared with 8,636 for the same current rows. The original HYPERWALK recovered one instruction and the v21 solver recovered none in this 1.5-second screen. This sample targets programs of 140–240 steps with at least 28 goals. It includes scored_0345.",
+"**Phase 2 · Logged searches.** Across 100 other puzzles we generated 100,000 joint reconstructions, half from historical programs and half from new constructions. Only one historical attempt improved. There were 24,886 improving attempts on fresh programs. The 20 validation puzzles supplied 8,000 more attempts. Programs were scheduled and replayed before assigning positive labels.",
+"**Phase 3 · Learned cut selection.** A gradient-boosted regressor orders joint cuts using branch costs, operand reuse, span, pressure and target arithmetic. On validation, it selected 304 improving fresh attempts from 380 groups of ten. The simple cost heuristic selected 248. Neither improved a historical program. A second classifier trained only on old rows selected 25 viable historical transitions against 18 for the heuristic. Its throughput was lower. These transitions can be two instructions longer.",
+"**Phase 4 · Population.** Keep up to 32 distinct value inventories per puzzle. Combine the ancestor graphs of different target subsets and reject infeasible schedules. The hybrid also calls the original HYPERWALK engine for short searches. It recovered three historical steps on scored_0664, scored_0826 and scored_0159. This comparison has one seed per puzzle.",
+"**Phase 5 · Neural search.** The factor model proposes multiplier bit ranges from exact constructions. A graph network pools producer and consumer messages to predict register feasibility. An online policy-gradient bandit adapts operator choices using a reward for beating its parent or finding a new best. This is a short-run operator policy. We did not train a full self-play system.",
+"### Local focus results",
+"Median / best instruction count across seeds 811–813 with five seconds requested per process. Lower is better. The historical study and these trials ran under variable CPU load. A process finishes work in progress at its cutoff. The alternate arms include an independently compiled HYPERWALK control (hw), the v21 engine (base), simple sampling controls, sequential additions to the learned solver, a mixed engine and a follow-up that changes the ranking and walk budget on short inputs.",
+"| Mode | Greedy 450 | Nov 20 · 198 | Submitted 186 |\n|---|---:|---:|---:|\n"+'\n'.join(rows()),
+"**Phase 6 · Full portfolio.** The two short scans start independently from all 1,000 v19 programs. Each uses the same exact integer checks and 48-register limit. Tiny rows can fail the structural eligibility test before search. The neural and mixed searches each entered the loop on 986 rows. Neither beat 124,472. The original 1,000-row export remains unchanged. A separate 24-second check on scored_0345 reached 275 from 450, and tied at 198 and 186.",
+"**Credits.** [Sefa Çiçek’s HYPERWALK C++20 source](https://www.kaggle.com/datasets/sefacicek46/santa-2026-hyperwalk-programs-127988) supplies the comparator, interchange convention and short walks in the hybrid and refined modes. [goodpjw2008’s archive](https://www.kaggle.com/datasets/goodpjw2008/santa-2026-dag-lns-programs) supplies frontier_20nov.csv. [Bonoron’s group reconstruction](https://www.kaggle.com/code/minoriendou/santa-2026-124-479-six-targets-one-step-saved) inspired joint cuts. The new C++ extension uses the local v21 residual engine. We trained the trees with scikit-learn and the neural models with PyTorch. The notebook embeds frozen weights and executable inference code. Training and the 108,000 logged attempts are stored in the workspace."
+]
+Path('notes.json').write_text(json.dumps(info,indent=1,ensure_ascii=False))

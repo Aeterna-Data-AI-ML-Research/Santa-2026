@@ -1,0 +1,25 @@
+# Source only: data, programs, logs, binaries and generated notebooks stay out
+*
+!*/
+!.gitignore
+!*.py
+!*.cpp
+!*.hpp
+!*.h
+!*.sh
+!*.md
+!*.mm
+# another session's workspace, with third-party code
+register_wall/
+# generated or downloaded
+**/__pycache__/
+**/.venv/
+._*
+.DS_Store
+elfsearch/cpp/kaggle/*search*/
+elfsearch/cpp/kaggle/tprobe/
+elfsearch/cpp/notebook/tmp*/
+elfsearch/cpp/notebook/upload/
+elfsearch/cpp/notebook/check/
+elfsearch/cpp/kaggle/run_x.py
+elfsearch/cpp/kaggle/run_y.py
