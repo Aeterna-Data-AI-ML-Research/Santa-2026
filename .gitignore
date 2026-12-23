@@ -9,6 +9,19 @@
 !*.sh
 !*.md
 !*.mm
+# secrets and credentials
+.env
+.env.*
+kaggle.json
+**/kaggle.json
+*.pem
+# compiled binaries
+bin/
+**/bin/
+*.o
+*.so
+*.dylib
+*.a
 # another session's workspace, with third-party code
 register_wall/
 # generated or downloaded

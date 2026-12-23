@@ -14,7 +14,7 @@
 #include <string>
 using namespace std;
 typedef uint64_t u64; typedef unsigned __int128 u128;
-static double now(){timespec t;clock_gettime(CLOCK_PROCESS_CPUTIME_ID,&t);return t.tv_sec+1e-9*t.tv_nsec;}
+static double now(){static const bool det=getenv("VSA_DET")!=0;if(det){static double c=0;return c+=2e-4;}timespec t;clock_gettime(CLOCK_PROCESS_CPUTIME_ID,&t);return t.tv_sec+1e-9*t.tv_nsec;}
 struct Rng{u64 s;u64 n(){s^=s<<13;s^=s>>7;s^=s<<17;return s;}uint32_t operator()(uint32_t k){return (uint32_t)(((u128)n()*k)>>64);}double u(){return (n()>>11)*0x1p-53;}}rng;
 #ifndef WW
 #define WW 5
@@ -147,14 +147,14 @@ static vector<u64> SL;static vector<u64> BF(1<<14);static int slAge=1<<30,NM=300
 static vector<u64> SLh;static vector<int> SLb; // hash of SL, and first index of every bucket (exponent + 8 mantissa bits)
 static inline int bkey(u64 v){double d=(double)(int64_t)v;u64 b;memcpy(&b,&d,8);return (int)((b>>44)-(1023ull<<8));}
 static inline size_t slb(u64 v){if(!v)return 0;int k=bkey(v);size_t i=SLb[k],e=SLb[k+1];while(e-i>16){size_t m=(i+e)/2;if(SL[m]<v)i=m+1;else e=m;}while(i<e&&SL[i]<v)i++;return i;} // first index with SL >= v
-static inline bool bf(u64 v){u64 h=hh(v)>>44;return BF[h>>6]>>(h&63)&1;}
+static inline u64 bh(u64 h){const u64 w=BF[h>>50];return w>>(h>>44&63)&w>>(h>>38&63)&1;} // two bits of one word: few false alarms, one memory access
+static inline bool bf(u64 v){return bh(hh(v));}
 static void buildSL(){static vector<u64> raw;static vector<int> pos;raw.clear();for(auto&e:pt.t)if(e.k)raw.push_back(e.k);const size_t n=raw.size(),B=(64<<8)+2;SLb.assign(B,0);
   for(u64 v:raw)SLb[bkey(v)+1]++;for(size_t i=1;i<B;i++)SLb[i]+=SLb[i-1];pos.assign(SLb.begin(),SLb.end());SL.resize(n);for(u64 v:raw)SL[pos[bkey(v)]++]=v;
   for(size_t q=0;q+1<B;q++){int l=SLb[q],h=SLb[q+1];if(h-l<2)continue;if(h-l>24){sort(SL.begin()+l,SL.begin()+h);continue;}for(int i=l+1;i<h;i++){u64 x=SL[i];int j=i;while(j>l&&SL[j-1]>x){SL[j]=SL[j-1];j--;}SL[j]=x;}}
-  SLh.resize(n);fill(BF.begin(),BF.end(),0);for(size_t i=0;i<n;i++){u64 g=SLh[i]=hh(SL[i]),h=g>>44;BF[h>>6]|=1ull<<(h&63);}slAge=0;}
+  SLh.resize(n);fill(BF.begin(),BF.end(),0);for(size_t i=0;i<n;i++){u64 h=SLh[i]=hh(SL[i]);BF[h>>50]|=1ull<<(h>>44&63)|1ull<<(h>>38&63);}slAge=0;}
 static int kn;static u64 kv[MV+8],kh[MV+8];static double kd[MV+8],ki[MV+8]; // current values sorted, with hash, double and reciprocal
 static void loadK(){static pair<u64,int> o[MV];for(int i=0;i<na;i++)o[i]={val[act[i]],act[i]};sort(o,o+na);kn=na;for(int i=0;i<na;i++){int s=o[i].second;kv[i]=val[s];kh[i]=hh(val[s]);kd[i]=vd[s];ki[i]=vi[s];}for(int i=na;i<na+8;i++){kv[i]=~0ull;kh[i]=0;kd[i]=0;ki[i]=0;}}
-static inline u64 bh(u64 h){h>>=44;return BF[h>>6]>>(h&63)&1;}
 static inline bool inP(u64 v){return v&&v<=L&&bf(v)&&pt.count(v)>0;}
 static u64 viaTwo(u64 r,u64 x){ // a pair result w with r = w op v for some v in V (loadK must be current)
   const double rd=(double)(int64_t)r,ri=1.0/rd;const u64 hr=hh(r),Lr=L/r;const int bl=(kn+3)/4,o=rng(bl);u64 g=0;auto t=[&](u64 w){if(!g&&w&&w<=L&&w!=r&&w!=x&&inP(w))g=w;};
@@ -205,24 +205,63 @@ static void twoStep(u64 x,const vector<u64>&Y,vector<Hit>&hits,size_t lim){ // x
     if(y<2)continue;for(int q=0;q<kn&&kv[q]<=L/y;q++)if(kv[q]>1&&bh(hy*kv[q]))hit(y*kv[q],y);
     for(int q=0;q<e;q+=4){int m=0;for(int l=0;l<4;l++){double t=yd*ki[q+l];m|=(fabs(t-(double)(int64_t)(t+0.5))<=t*1e-15)<<l;}while(m){int j=q+__builtin_ctz(m);m&=m-1;if(j>=e||kv[j]<2)continue;u64 k=dv(y,yd,kv[j],ki[j]);if(k&&bf(k))hit(k,y);}}
     for(int q=kn-1;q>=0&&kv[q]>=2*y;q--){u64 k=dv(kv[q],kd[q],y,1.0/yd);if(k&&bf(k))hit(k,y);}}}
+// ---- remainder search (our own): x = y*d +- e. For a multiplier d the remainder x mod d says which correction e makes the division exact, so every pair (d,e) is found
+// without trying all corrections. d and e are stored values or pair results; y must then be a stored value, a pair result, or one step away from a pair result.
+struct Nd{u64 v[6];int n;u64 y;};static vector<Nd> ndV,ndP,ndR;static u64 VF[64];
+static int O_MS=getenv("VSA_MS")?atoi(getenv("VSA_MS")):50,O_MR=getenv("VSA_MR")?atoi(getenv("VSA_MR")):8,O_MW=getenv("VSA_MW")?atoi(getenv("VSA_MW")):60,O_MP=getenv("VSA_MP")?atoi(getenv("VSA_MP")):1500;
+static double O_YC=getenv("VSA_YC")?atof(getenv("VSA_YC")):1e9,O_YF=getenv("VSA_YF")?atof(getenv("VSA_YF")):.1; // a small y is much more likely to be one step from a pair result, so larger ones are tested less often
+static inline bool vf(u64 v){u64 h=hh(v)>>52;return VF[h>>6]>>(h&63)&1;}
+static void divV(u64 x,const Nd&pre,vector<Nd>&out){ // all y with x = y*d, y*d+e, y*d-e or e-y*d for stored d and e
+  auto put=[&](u64 y1,u64 y){if(y<2||y1>L)return;Nd z=pre;if(y1!=x)z.v[z.n++]=y1;z.v[z.n++]=y;z.y=y;out.push_back(z);};
+  for(int i=0;i<kn;i++){const u64 d=kv[i];if(d<2)continue;const u64 q=x/d,rho=x-q*d,rc=rho?d-rho:0;if(!q&&i+1<kn&&kv[kn-1]<=x)break;
+    if(!rho)put(x,q);else{if(vf(rho)&&look(rho)>=0&&rho<x)put(x-rho,q);if(vf(rc)&&look(rc)>=0)put(x+rc,q+1);}
+    for(int j=i;j<kn;j++){const u64 e=kv[j];u64 r=e-(u64)(kd[j]*ki[i])*d;if(r>=d){r+=d;if(r>=d)r=e%d;}
+      if(r==rho){if(e<x)put(x-e,(x-e)/d);else if(e>x)put(e-x,(e-x)/d);}
+      if(r==rc)put(x+e,(x+e)/d);}}}
+static void remSearch(u64 x,int k,vector<Hit>&out){ // rebuilds of x with at most k new values; loadK and SL must be current
+  memset(VF,0,sizeof VF);for(int i=0;i<kn;i++){u64 h=hh(kv[i])>>52;VF[h>>6]|=1ull<<(h&63);}
+  auto emit=[&](const Nd&z,u64 w){Hit h{{},0};for(int i=0;i<z.n;i++)h.v[h.n++]=z.v[i];if(w)h.v[h.n++]=w;out.push_back(h);};
+  auto term=[&](const Nd&z){if(z.y==x)return;if(look(z.y)>=0||inP(z.y)){emit(z,0);return;}if(z.n<k&&(z.y<O_YC||rng.u()<max(O_YF,O_YC/(double)(int64_t)z.y))){u64 w=viaTwo(z.y,x);if(w)emit(z,w);}};
+  Nd e0{{},0,x};ndV.clear();divV(x,e0,ndV);for(auto&z:ndV)if(z.n<=k)term(z);
+  auto adds=[&](const Nd&z,int st){ // y = y' +- v, then y' one step away from a pair result
+    if(z.n+2>k)return;for(int i=rng(st);i<kn;i+=st){const u64 v=kv[i];for(int g=0;g<2;g++){u64 y=g?(z.y<=L-v?z.y+v:0):(z.y>v?z.y-v:v-z.y);if(!y||y==x)continue;Nd q=z;q.v[q.n++]=y;q.y=y;term(q);}}};
+  if(k>=3&&!ndV.empty()){static vector<Nd> pool;pool.clear();for(auto&z:ndV)if(z.n<k&&z.y>3)pool.push_back(z); // the same step once more: every exact divisor, and some of the smaller y
+    if(k>=4)for(int t=0;t<3;t++){u64 v=kv[rng(kn)],y=rng(2)?(x<=L-v?x+v:0):(x>v?x-v:v-x);if(y<4||y==x)continue;Nd z{{y},1,y};ndR.clear();divV(y,z,ndR);for(auto&q:ndR)if(q.n<=k){term(q);if(q.n<k&&q.y>3)pool.push_back(q);}}
+    sort(pool.begin(),pool.end(),[](const Nd&a,const Nd&b){return a.n!=b.n?a.n<b.n:a.y<b.y;});size_t one=0;while(one<pool.size()&&pool[one].n==1)one++;
+    for(int t=0;t<O_MR&&!pool.empty();t++){double u=rng.u();const Nd z=one&&(k==3||rng(3)==0)?pool[rng(one)]:pool[(size_t)(u*u*pool.size())];if(z.n+1>k)continue;ndR.clear();divV(z.y,z,ndR);for(auto&q:ndR)if(q.n<=k)term(q);if(t%2==0)adds(z,z.n==1?1:4);
+      if(k>=5&&!ndR.empty()&&t<4){const Nd w=ndR[rng(ndR.size())];if(w.n+1<=k&&w.y>3){static vector<Nd> nd3;nd3.clear();divV(w.y,w,nd3);for(auto&q:nd3)if(q.n<=k)term(q);}}}}
+  const size_t m=SL.size();if(!m)return;
+  if(k>=3){ndP.clear();ndR.clear();const double xd=(double)(int64_t)x;for(size_t i=slb(2);i<m;i++){const u64 d=SL[i];if(d>x)break;u64 q=(u64)(xd/(double)(int64_t)d),r=x-q*d;if(r>=d){if((int64_t)r<0&&r+d<d){r+=d;q--;}else{q=x/d;r=x-q*d;}}
+      const u64 c=d-r;if(!r){if(q>1)ndP.push_back({{d,q},2,q});continue;}
+      if(vf(r)&&look(r)>=0&&q>1)ndP.push_back({{d,x-r,q},3,q});if(vf(c)&&look(c)>=0&&x+c<=L)ndP.push_back({{d,x+c,q+1},3,q+1});
+      if(k>=4){if(q>1&&bf(r)&&(k>4||bf(q)))ndR.push_back({{d,r,x-r,q},4,q});if(bf(c)&&x+c<=L&&(k>4||bf(q+1)))ndR.push_back({{d,c,x+c,q+1},4,q+1});}}
+    for(auto&z:ndP)if(z.n<=k&&inP(z.v[0]))term(z);
+    size_t lim=min(ndR.size(),(size_t)O_MP);for(size_t i=0;i<lim;i++){swap(ndR[i],ndR[i+rng(ndR.size()-i)]);const Nd&z=ndR[i];if((k>4||inP(z.y))&&inP(z.v[1])&&inP(z.v[0]))term(z);}
+    for(int t=0;t<2;t++){double u=rng.u();const u64 e=kv[(int)((1-u*u)*kn)<kn?(int)((1-u*u)*kn):kn-1],y1=rng(3)?(x>e?x-e:e-x):(x<=L-e?x+e:0);if(y1<4||y1==x)continue;const double yd=(double)(int64_t)y1; // one larger correction e with every d
+      for(size_t i=slb(2);i<m;i++){const u64 d=SL[i];if(d>y1/2)break;const double q=yd/(double)(int64_t)d;if(fabs(q-(double)(int64_t)(q+0.5))<=q*1e-15&&y1%d==0&&inP(d)){Nd z{{d,y1,y1/d},3,y1/d};if(look(d)<0)term(z);}}}
+    if(k>=4)for(int t=0;t<2;t++){const int i=rng(kn);const u64 d=kv[i];if(d<50)continue;const u64 rx=x%d;int c=0; // one stored multiplier d with every pair result as correction
+      for(size_t g=0;g<m&&c<400;g++){const u64 e=SL[g];u64 r=e-(u64)((double)(int64_t)e*ki[i])*d;if(r>=d){r+=d;if(r>=d)r=e%d;}if(r==rx&&e!=x){const u64 y1=e<x?x-e:e-x;if(y1/d>1){c++;if(inP(e))term(Nd{{e,y1,y1/d},3,y1/d});}}if(r+rx==d&&x+e<=L){c++;if(inP(e))term(Nd{{e,x+e,(x+e)/d},3,(x+e)/d});}}}
+    // wide windows: x = w*v +- r and x = w +- v +- r with w and r pair results
+    for(int i=0;i<kn&&O_MW;i++){const u64 v=kv[i];auto win=[&](u64 c,int op){if(c<1||c>L)return;size_t j=slb(c);long a=(long)j-(long)O_MW,b=(long)j+O_MW;a=max(a,0l);b=min(b,(long)m);
+        for(long g=a;g<b;g++){const u64 w=SL[g];u64 D;if(op==0){if(w>L/v)break;D=w*v;}else if(op==1){D=w+v;if(D>L)break;}else{if(w<=v)continue;D=w-v;}if(D==x)continue;const u64 r=D>x?D-x:x-D;if(bf(r)&&inP(r)&&inP(w)&&r!=x&&w!=x&&D!=x)out.push_back(Hit{{w,D,r},3});}};
+      if(v>1&&x/v>=1)win(x/v,0);if(rng(4)==0){if(x>v)win(x-v,1);win(x+v,2);}}}}
 static double SLK=getenv("VSA_SLK")?atof(getenv("VSA_SLK")):0;static long dK[16],dH[16][8],dT[8],dF[8],dRB[16];
-static int FX=-1,FK=0;static bool FF=false;static int FN=99;static vector<u64> FC,FD;
 static void reroute(){ // rebuild one value from the others with at most min(k,4) new values, k = values that only served it
   nrb++;int nec=na-nst-(int)R.size();int X=-1;static int BIGP=getenv("VSA_BIG")?atoi(getenv("VSA_BIG")):50;static int MAXD=getenv("VSA_MAXD")?atoi(getenv("VSA_MAXD")):25;
-  if((int)rng(100)<BIGP){BS o1,o2,tm;memset(&o1,0,sizeof o1);memset(&o2,0,sizeof o2);memset(&tm,0,sizeof tm);static int tl[MV],w[MV];int nt=0;long tot=0;
+  if((int)rng(100)<BIGP){BS o1,o2,tm;memset(&o1,0,sizeof o1);memset(&o2,0,sizeof o2);memset(&tm,0,sizeof tm);static int tl[MV];static double w[MV];int nt=0;double tot=0;static double TW=getenv("VSA_TW")?atof(getenv("VSA_TW")):0;static double K5=getenv("VSA_K5")?atof(getenv("VSA_K5")):1.; // TW>0: a target is chosen by its odds of getting shorter, which rise with the length of its private chain and fall with its size
     for(int i=0;i<na;i++)if(isT[act[i]]&&!isS[act[i]]){int v=act[i];tl[nt++]=v;tm.w[v>>6]|=1ull<<(v&63);}
     for(int i=0;i<nt;i++){const u64*n=N[tl[i]].w;bool self=false;for(int k=0;k<W;k++){o2.w[k]|=o1.w[k]&n[k];o1.w[k]|=n[k];}}
-    for(int i=0;i<nt;i++){int c=0;for(int k=0;k<W;k++)c+=__builtin_popcountll(N[tl[i]].w[k]&o1.w[k]&~o2.w[k]&~tm.w[k]);w[i]=c>=3?c*c:0;tot+=w[i];}
-    if(tot){long r=rng(tot);for(int i=0;i<nt;i++){r-=w[i];if(r<0){X=tl[i];break;}}}}
+    for(int i=0;i<nt;i++){int c=0;for(int k=0;k<W;k++)c+=__builtin_popcountll(N[tl[i]].w[k]&o1.w[k]&~o2.w[k]&~tm.w[k]);w[i]=c<3?0:TW>0?exp2(TW*(9*c-(64-__builtin_clzll(val[tl[i]])))):c*c*(c>=5?K5:1.);tot+=w[i];}
+    if(tot>0){double r=rng.u()*tot;for(int i=0;i<nt;i++){r-=w[i];if(r<0){X=tl[i];break;}}}}
   if(X<0)for(int k=0;k<20;k++){int v=act[rng(na)];if(isS[v]||v==oneS)continue;int d=0;for(int i=0;i<na;i++)if(act[i]!=v&&(N[act[i]].w[v>>6]>>(v&63)&1))d++;if(d<=MAXD){X=v;break;}}
-  if(FX>=0)X=FX;if(X<0)return;flushOld(1l<<60);u64 x=val[X];vector<pair<u64,bool>> rm,dep;
+  if(X<0)return;flushOld(1l<<60);u64 x=val[X];vector<pair<u64,bool>> rm,dep;
   auto back=[&](){for(auto&d:dep){int q=look(d.first);if(q<0)addV(d.first,false,d.second);else isT[q]=isT[q]||d.second;}};
   static bool spare[MV];for(int i=0;i<na;i++)spare[act[i]]=false;for(int u:R)spare[u]=true; // spare values stay: only the private chain of X is dropped
   for(;;){removable(X);static vector<int> C;C.clear();for(int u:R)if(!spare[u])C.push_back(u);if(C.empty())break;int u=C[rng(C.size())];rm.push_back({val[u],isT[u]});remV(u);if(rm.size()>16)break;}
 
-  int k=rm.size();dK[min(k,15)]++;static int K1=getenv("VSA_K1")?atoi(getenv("VSA_K1")):20;if(FX>=0){FK=k;FC.clear();for(auto&r:rm)FC.push_back(r.first);}if(FX<0&&k==1&&(int)rng(100)>=K1){addV(rm[0].first,false,rm[0].second);removable();return;}bool tX=isT[X];static vector<Hit> hits;hits.clear();
+  int k=rm.size();dK[min(k,15)]++;static int K1=getenv("VSA_K1")?atoi(getenv("VSA_K1")):20;if(k==1&&(int)rng(100)>=K1){addV(rm[0].first,false,rm[0].second);removable();return;}bool tX=isT[X];static vector<Hit> hits;hits.clear();
   static int CAP=getenv("VSA_CAP")?atoi(getenv("VSA_CAP")):0,CP=getenv("VSA_CP")?atoi(getenv("VSA_CP")):4;static int CD=getenv("VSA_CD")?atoi(getenv("VSA_CD")):0;static double UP=getenv("VSA_UP")?atof(getenv("VSA_UP")):.3;static int CY=getenv("VSA_CY")?atoi(getenv("VSA_CY")):1;static double PW=getenv("VSA_PW")?atof(getenv("VSA_PW")):2;double fc=curF/.8*CY;fc-=(int)fc;double cf=curF>=.8?0:max(0.,1-fc);bool slack=na>MV-28?false:UP>0?cf>0&&rng.u()<UP*pow(cf,PW):CAP?curF<.88&&nec+1<=shrMin+(CD?CAP*cf:CAP)&&(int)rng(CP)==0:rng.u()<SLK*min(1.0,curS);int k0=k;if(slack)k++;
-  if(k>=1){remV(X);if(closure()!=na){for(int i=0;i<na;i++)if(!got[act[i]])dep.push_back({val[act[i]],isT[act[i]]});for(auto&d:dep)remV(look(d.first));}if(FX>=0){FD.clear();for(auto&d:dep)FD.push_back(d.first);} // everything that now needs X steps aside
+  if(k>=1){remV(X);if(closure()!=na){for(int i=0;i<na;i++)if(!got[act[i]])dep.push_back({val[act[i]],isT[act[i]]});for(auto&d:dep)remV(look(d.first));} // everything that now needs X steps aside
     if(k>=1)loadK();auto in=[&](u64 v){return NM?inP(v):v&&v<=L&&pt.count(v)>0;};if(slAge>=16)buildSL();else if(!NM)slAge++;
     auto scan=[&](u64 z,Hit pre,size_t lim,bool cov=false){ // z = B op C with B,C pair results
       const size_t m=SL.size();if(!m)return;const u64 hz=hh(z);const double zd=(double)(int64_t)z;auto put=[&](u64 B,u64 C){if(B==z||B==x||C==x||C==z||!in(B)||!in(C)||hits.size()>=lim)return;Hit h=pre;h.v[h.n++]=B;h.v[h.n++]=C;hits.push_back(h);};
@@ -238,14 +277,14 @@ static void reroute(){ // rebuild one value from the others with at most min(k,4
     static vector<u64> Y;Y.clear();for(int i=0;i<na;i++)rels(x,val[act[i]],[&](u64 z){if(z!=x)Y.push_back(z);});
     for(int r=0;r<4;r++){for(int t=0;t<50;t++){u64 z=Y[rng(Y.size())];if(in(z)&&look(z)<0){hits.push_back(Hit{{z},1});break;}}}
     if(k>=2){if(!NM||k==2||rng(3)==0)scan(x,Hit{{},0},hits.size()+12,k>=3);size_t lim=hits.size()+12;
-      twoStep(x,Y,hits,lim);}
+      static int TS=getenv("VSA_TS")?atoi(getenv("VSA_TS")):100;if(k<3||TS>=100||(int)rng(100)<TS)twoStep(x,Y,hits,lim);} // TS<100: for long chains only in some of the calls
     if(NM&&k>=2){static vector<Hit> nh;nh.clear();nearMiss(x,min(k,6),nh);for(size_t i=nh.size();i>1;i--)swap(nh[i-1],nh[rng(i)]);for(auto&h:nh)dH[min(k,15)][min(h.n,7)]++;for(size_t i=0;i<nh.size()&&(O_MIN||i<24);i++)hits.push_back(nh[i]);}
+    if(NM&&k>=3&&(int)rng(100)<O_MS){static vector<Hit> mh;mh.clear();remSearch(x,min(k,6),mh);hits.insert(hits.end(),mh.begin(),mh.end());}
     if(k>=3&&!NM)near(x,Hit{{},0},100,hits.size()+12);
     if(k>=3&&rng(NM?6:2)==0){u64 y=Y[rng(Y.size())];if(look(y)<0)scan(y,Hit{{y},1},hits.size()+6);}
     if(k>=4&&!NM){u64 y=~0ull;for(int t=0;t<3;t++)y=min(y,Y[rng(Y.size())]);if(look(y)<0)near(y,Hit{{y},1},50,hits.size()+8);}
     if(!hits.empty())nrbh++;
-    if(O_MIN)for(auto&h:hits){int m=0;for(int q=0;q<h.n;q++){bool dup=look(h.v[q])>=0;for(int z=0;z<m;z++)dup|=h.v[z]==h.v[q];if(!dup)h.v[m++]=h.v[q];}h.n=m;int old=0;for(int q=0;q<m;q++)for(auto&r:rm)if(r.first==h.v[q]){old++;break;}if(old==m&&m>=k0){h.n=99;FF=true;}else if(h.n<=k)FN=min(FN,h.n);}
-    if(FX>=0){addV(x,false,tX);back();for(auto&r:rm)addV(r.first,false,r.second);removable();return;} // 99 = the chain that was just dropped
+    if(O_MIN)for(auto&h:hits){int m=0;for(int q=0;q<h.n;q++){bool dup=look(h.v[q])>=0;for(int z=0;z<m;z++)dup|=h.v[z]==h.v[q];if(!dup)h.v[m++]=h.v[q];}h.n=m;int old=0;for(int q=0;q<m;q++)for(auto&r:rm)if(r.first==h.v[q]){old++;break;}if(old==m&&m>=k0)h.n=99;} // 99 = the chain that was just dropped
     for(size_t i=hits.size();i>1;i--)swap(hits[i-1],hits[rng(i)]);if(O_MIN||rng(2))stable_sort(hits.begin(),hits.end(),[](const Hit&a,const Hit&b){return a.n<b.n;});
     for(size_t j=0;j<hits.size()&&j<10;j++){Hit&H=hits[j];if(H.n>k)continue;static double PN=getenv("VSA_PN")?atof(getenv("VSA_PN")):1;if(H.n==k0&&PN<1&&rng.u()>=PN)break;bool self=false;for(int q=0;q<H.n;q++)self|=H.v[q]==x||H.v[q]>L||!H.v[q];if(self)continue;dT[min(H.n,7)]++;int a[7],m=0;for(int q=0;q<H.n;q++)if(look(H.v[q])<0)a[m++]=addV(H.v[q]);int sx=addV(x,false,tX);
       if(closure()==na){nrba++;hk[min(m,7)]++;dRB[min(k0,15)]+=k0-m;back();removable();check();return;}
@@ -301,13 +340,9 @@ int main(int c,char**v){double secs=atof(v[1]);rng.s=hh(atoll(v[2])+1)|1;for(int
   for(int i=MV-1;i>=0;i--)freeS.push_back(i);pt.init();
   for(u64 s:S)if(look(s)<0)addV(s,true);for(u64 q:V)if(look(q)<0)addV(q,false,find(G.begin(),G.end(),q)!=G.end());
   if(closure()!=na){printf("BAD %s\n",id.c_str());return 1;}int start=na-nst;flushOld(1l<<60);removable();check();
-  if(getenv("VSA_COV")){ // coverage: is the private chain of every value found again by the search?
-    int tries=atoi(getenv("VSA_COV"));vector<u64> all;for(int i=0;i<na;i++)if(!isS[act[i]])all.push_back(val[act[i]]);double t0=now();
-    for(u64 z:all){int found=0,mn=99;FK=0;for(int q=0;q<tries;q++){FX=look(z);if(FX<0)break;FF=false;FN=99;slAge=1<<30;reroute();if(FK<2)break;found+=FF;mn=min(mn,FN);}FX=-1;if(FK>=2){printf("COV %s %llu %d %d %d |",id.c_str(),(unsigned long long)z,FK,found,mn);for(u64 c:FC)printf(" %llu",(unsigned long long)c);printf(" |");for(u64 c:FD)printf(" %llu",(unsigned long long)c);printf("\n");}}
-    printf("COVT %.3f\n",now()-t0);return 0;}
   if(getenv("VSA_TEST")){for(int i=0;i<12;i++){u64 w=pt.cand[rng(pt.cand.size())];if(w<=L&&look(w)<0)addV(w);}selftest();return 0;}double t0=now(),s=hi,flatS=getenv("VSA_FLAT")?1:0,trb=0,tl=t0;long ev=0,nt=0,bad1=0,bad2=0;bool trc=getenv("VSA_TR")!=0;int trk=0;bool tst=getenv("VSA_INC")!=0;
   flushOld(1l<<60);for(;;ev++){evc=ev;if(!pend.empty()&&pend[0].second<=ev-AGE)flushOld(ev-AGE);if((s<2||trc)&&R.size()&&((ev&511)==0||(na-nst-(int)R.size()<best&&(ev&15)==0))){shrink();lastS=-1;}if((ev&63)==0){double t=now();double f=(t-t0)/secs;if(f>=1)break;curS=s;curF=f;{static int RL=getenv("VSA_RL")?atoi(getenv("VSA_RL")):1,CYC=getenv("VSA_CY")?atoi(getenv("VSA_CY")):1;static int seg=0;int g=f>=.8?CYC:(int)(f/.8*CYC);if(RL&&g>seg){seg=g;loadBest();}}if(trc&&f*20>=trk+1){printf("TR s %.3f n %d R %zu shr %.1f min %d\n",s,na-nst,R.size(),trS/max(1l,trN),trM);trS=trN=0;trM=1<<30;trk++;}s=flatS>0?hi*pow(lo/hi,f):f<.9?hi*pow(lo/hi,f/.9):lo*pow(.03/lo,(f-.9)*10);tl=t;
-      while(rb>0&&trb<rb*(now()-t0)){double a=now();static int CLP=getenv("VSA_CL")?atoi(getenv("VSA_CL")):0;static int PG=getenv("VSA_PG")?atoi(getenv("VSA_PG")):1;if(PG&&f>=.8)purge();for(int q=0;q<4;q++){if(CLP&&(int)rng(100)<CLP){double t1=now();recluster();clT+=now()-t1;}else reroute();flushOld(1l<<60);lastS=-1;}trb+=now()-a;}}
+      while(rb>0&&trb<rb*(now()-t0)){double a=now();static int CLP=getenv("VSA_CL")?atoi(getenv("VSA_CL")):0;static int PG=getenv("VSA_PG")?atoi(getenv("VSA_PG")):1;if(PG&&f>=.8)purge();for(int q=0;q<4;q++){if(CLP&&(int)rng(100)<CLP){double t1=now();recluster();clT+=now()-t1;}else reroute();flushOld(1l<<60);lastS=-1;}{static const bool det=getenv("VSA_DET")!=0;trb+=det?1e-3:now()-a;}}}
     if(rng.u()*(s+R.size())<s){if(na>=MV-16||pt.cand.empty())goto rem;u64 w;if(!PL.empty()&&rng.u()<px){w=PL[rng(PL.size())];if(look(w)>=0||pt.count(w)<1)continue;nx++;}else w=pt.cand[rng(pt.cand.size())];if(w>L||look(w)>=0)continue;
       int q=virtualAdd(w);bool same=R.size()<=RV.size()+1; // nothing but w became droppable: the next event undoes it with prob 1/(s+|R|)
       if(same)for(int u:R)if(u!=q&&find(RV.begin(),RV.end(),u)==RV.end()){same=false;break;}

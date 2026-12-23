@@ -50,7 +50,7 @@ def worker(i,it):
     while time.time()<END:
         if i>=allow or free<18: time.sleep(3); continue
         with lock: k,secs,hi,lo,rb,n,age,up=next(it)
-        best=rd(S+'best.csv')[k]; vs=[x for x in dict.fromkeys(replay(P[k],best)) if x not in P[k].start_set]; rg=json.load(open(S+'starts_all.json')).get(k); jc=1.; x=random.choices(rg,[z[2] for z in rg])[0] if rg and random.random()<J_ROUGH else None; vs,jc=(x[3],x[1]) if x else (vs,jc); ms=50; q=launch_x(P[k],vs,[],secs,int(time.time())%10**6+n*1000,hi,lo,rb,len(best),age,0,'vsr',{'VSA_MS':str(ms),'VSA_NM':'600','VSA_STAGE':'1','VSA_UP':str(up[0]),'VSA_PW':str(up[1]),'VSA_CY':str(up[2])})
+        best=rd(S+'best.csv')[k]; vs=[x for x in dict.fromkeys(replay(P[k],best)) if x not in P[k].start_set]; rg=json.load(open(S+'starts_all.json')).get(k); jc=1.; x=random.choices(rg,[z[2] for z in rg])[0] if rg and random.random()<json.load(open(HERE+'/jobs.json')).get('jr',J_ROUGH) else None; vs,jc=(x[3],x[1]) if x else (vs,jc); ms=50; q=launch_x(P[k],vs,[],secs,int(time.time())%10**6+n*1000,hi,lo,rb,len(best),age,0,'vsr',{'VSA_MS':str(ms),'VSA_NM':'600','VSA_STAGE':'1','VSA_UP':str(up[0]),'VSA_PW':str(up[1]),'VSA_CY':str(up[2])})
         with lock: running[i]=q
         bestn=len(best); fails=0
         for l in q.stdout:
