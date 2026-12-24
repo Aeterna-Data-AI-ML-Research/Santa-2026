@@ -248,10 +248,10 @@ static void remSearch(u64 x,int k,vector<Hit>&out){ // rebuilds of x with at mos
 static double SLK=getenv("VSA_SLK")?atof(getenv("VSA_SLK")):0;static long dK[16],dH[16][8],dT[8],dF[8],dRB[16];
 static void reroute(){ // rebuild one value from the others with at most min(k,4) new values, k = values that only served it
   nrb++;int nec=na-nst-(int)R.size();int X=-1;static int BIGP=getenv("VSA_BIG")?atoi(getenv("VSA_BIG")):50;static int MAXD=getenv("VSA_MAXD")?atoi(getenv("VSA_MAXD")):25;
-  if((int)rng(100)<BIGP){BS o1,o2,tm;memset(&o1,0,sizeof o1);memset(&o2,0,sizeof o2);memset(&tm,0,sizeof tm);static int tl[MV];static double w[MV];int nt=0;double tot=0;static double TW=getenv("VSA_TW")?atof(getenv("VSA_TW")):0; // TW>0: a target is chosen by its odds of getting shorter, which rise with the length of its private chain and fall with its size
+  if((int)rng(100)<BIGP){BS o1,o2,tm;memset(&o1,0,sizeof o1);memset(&o2,0,sizeof o2);memset(&tm,0,sizeof tm);static int tl[MV];static double w[MV];int nt=0;double tot=0;static double TW=getenv("VSA_TW")?atof(getenv("VSA_TW")):0;static double K5=getenv("VSA_K5")?atof(getenv("VSA_K5")):best>=118?2.:1.; // chains of 5+ steps picked twice as often on programs of 118+: -0.7 points on 150-200, -0.3 on 119-144, but +0.5 on 97-115 (23 Dec) // TW>0: a target is chosen by its odds of getting shorter, which rise with the length of its private chain and fall with its size
     for(int i=0;i<na;i++)if(isT[act[i]]&&!isS[act[i]]){int v=act[i];tl[nt++]=v;tm.w[v>>6]|=1ull<<(v&63);}
     for(int i=0;i<nt;i++){const u64*n=N[tl[i]].w;bool self=false;for(int k=0;k<W;k++){o2.w[k]|=o1.w[k]&n[k];o1.w[k]|=n[k];}}
-    for(int i=0;i<nt;i++){int c=0;for(int k=0;k<W;k++)c+=__builtin_popcountll(N[tl[i]].w[k]&o1.w[k]&~o2.w[k]&~tm.w[k]);w[i]=c<3?0:TW>0?exp2(TW*(9*c-(64-__builtin_clzll(val[tl[i]])))):c*c;tot+=w[i];}
+    for(int i=0;i<nt;i++){int c=0;for(int k=0;k<W;k++)c+=__builtin_popcountll(N[tl[i]].w[k]&o1.w[k]&~o2.w[k]&~tm.w[k]);w[i]=c<3?0:TW>0?exp2(TW*(9*c-(64-__builtin_clzll(val[tl[i]])))):c*c*(c>=5?K5:1.);tot+=w[i];}
     if(tot>0){double r=rng.u()*tot;for(int i=0;i<nt;i++){r-=w[i];if(r<0){X=tl[i];break;}}}}
   if(X<0)for(int k=0;k<20;k++){int v=act[rng(na)];if(isS[v]||v==oneS)continue;int d=0;for(int i=0;i<na;i++)if(act[i]!=v&&(N[act[i]].w[v>>6]>>(v&63)&1))d++;if(d<=MAXD){X=v;break;}}
   if(X<0)return;flushOld(1l<<60);u64 x=val[X];vector<pair<u64,bool>> rm,dep;

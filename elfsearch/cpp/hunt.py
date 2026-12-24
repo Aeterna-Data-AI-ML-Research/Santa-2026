@@ -23,7 +23,7 @@ def limits():
 allow=1; free=50
 def governor():
     global allow,free
-    while time.time()<END+600 and not (time.time()>END and not running):
+    while time.time()<END or running:   # keep managing until every run has ended (before: stopped 10 min after END and left paused runs frozen)
         try: allow,free,oth=limits()
         except Exception as e: log('gov',e); time.sleep(8); continue
         with lock:
@@ -32,6 +32,11 @@ def governor():
                 if i<allow and q.pid in paused: os.kill(q.pid,signal.SIGCONT); paused.discard(q.pid)
                 elif i>=allow and q.pid not in paused: os.kill(q.pid,signal.SIGSTOP); paused.add(q.pid)
         log(f'cpu others {oth:.0f}% allow {allow} running {len(act)} paused {len(paused)} memfree {free}%'); time.sleep(12)
+    with lock:
+        for p in list(paused):
+            try: os.kill(p,signal.SIGCONT)
+            except OSError: pass
+        paused.clear()
 def save(k,prog):
     with lock:
         cur=rd(S+'best.csv')
