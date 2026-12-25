@@ -9,6 +9,8 @@
 !*.sh
 !*.md
 !*.mm
+# current public notebook; other generated notebooks stay out
+!notebooks/santa-2026-o-engine-log.ipynb
 # secrets and credentials
 .env
 .env.*
