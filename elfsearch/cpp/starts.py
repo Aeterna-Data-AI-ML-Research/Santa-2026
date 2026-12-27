@@ -4,11 +4,11 @@ import json,math,sys
 ALL=sys.argv[1:]==['all'] and __name__=='__main__'   # every puzzle of 75..200 instructions -> live/starts_all.json
 from run_vsa import *
 S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/live/'; B=rd(S+'best.csv'); G=[g for g in json.load(open(S+'gaps.json')) if len(B[g[0]])>g[2]]; out={}
-if ALL: G=[(k,0,len(v)) for k,v in B.items() if 75<=len(v)<=200 or (len(v)<75 and any(g[0]==k and len(v)>g[2] for g in json.load(open(S+'gaps.json'))))]
+if ALL: G=[(k,0,len(v)) for k,v in B.items() if 75<=len(v)<=280 or (len(v)<75 and any(g[0]==k and len(v)>g[2] for g in json.load(open(S+'gaps.json'))))]
 L=json.load(open(S+'lineage.json')); R=json.load(open(S+'rough.json')); A=json.load(open(S+'pool.json'))
 import os
 E={}
-for f in ('ends_mac.jsonl','ends_kaggle.jsonl','scout.jsonl'):   # end points of our own runs, close to the record
+for f in ('ends_mac.jsonl','ends_kaggle.jsonl','scout.jsonl','public26.jsonl'):   # end points of our own runs, close to the record
     for l in open(S+f) if os.path.exists(S+f) else []:
         try: r=json.loads(l); E.setdefault(r['id'],[]).append(r['vals'])
         except ValueError: pass

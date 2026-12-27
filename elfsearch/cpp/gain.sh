@@ -10,7 +10,7 @@ if n<last:
     for w in reversed(W):
         if d<=0: break
         t.append(f"{w['id']} {w['old']} -> {w['new']}"); d-=w['old']-w['new']
-    c['scores'].append(['2026-12-23',n,'our engine: '+', '.join(reversed(t))]); json.dump(c,open(f+'.tmp','w'),indent=1); os.replace(f+'.tmp',f); print('recorded',c['scores'][-1])
+    c['scores'].append([__import__('time').strftime('%Y-%m-%d'),n,'our engine: '+', '.join(reversed(t))]); json.dump(c,open(f+'.tmp','w'),indent=1); os.replace(f+'.tmp',f); print('recorded',c['scores'][-1])
 PY
 (cd $S && python3 -I tools/gaps.py | grep "gap puzzles"); cp $S/live/gaps.json notebook/gaps.json; python3 starts.py | cut -c1-120; python3 starts.py all | cut -c1-120; python3 mkjobs.py
 python3 notebook/make_notebook.py --minutes 0.3 | tail -1; cp notebook/upload/notebook.ipynb $S/nb_test.ipynb; rm -rf $S/nbtest8; mkdir -p $S/nbtest8

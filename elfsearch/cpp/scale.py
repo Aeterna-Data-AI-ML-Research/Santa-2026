@@ -1,10 +1,17 @@
-"""Does a hot restart (which forgets its start) reach the public best? args: puzzles secs hi seeds rb"""
-import sys
-from run_vsa import *
+"""scale.py WORKERS SEEDS ids T1,T2,.. [KEY=V ...] : scaling law. Melted starts cooled over T seconds (scaled by (n/110)^1.5); prints steps above record per T and the gain per doubling"""
+import sys,json,math,statistics as st
 from concurrent.futures import ThreadPoolExecutor
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/live/'
-best=rd(S+'best.csv'); ks=sys.argv[1].split(','); secs=float(sys.argv[2]); hi=float(sys.argv[3]); ns=int(sys.argv[4]); rb=float(sys.argv[5]); lo=float(sys.argv[6]) if len(sys.argv)>6 else .02
-def f(a):
-    k,s=a; o=launch(P[k],best[k],secs,s,hi,lo,rb,len(best[k])).stdout.read().strip().split('\n')[-1].split(); return k,int(o[o.index('min')+1]),int(o[o.index('end')+1]),int(o[o.index('ev')+1]),o[-1]
-with ThreadPoolExecutor(2) as ex: r=list(ex.map(f,[(k,s) for k in ks for s in range(ns)]))
-for k in ks: x=[q for q in r if q[0]==k]; print(k,'public',len(best[k]),'start-T',len(P[k].starts),len(P[k].targets),'min',sorted(q[1] for q in x),'end',sorted(q[2] for q in x),'ev/s %.0fk'%(sum(q[3] for q in x)/len(x)/secs/1000),x[0][4])
+from run_vsa import *
+S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/live/'; B=rd(S+'best.csv'); A=json.load(open(S+'starts_all.json'))
+W,N=int(sys.argv[1]),int(sys.argv[2]); ids=['scored_'+x for x in sys.argv[3].split(',')]; TT=[float(x) for x in sys.argv[4].split(',')]; X=dict(x.split('=') for x in sys.argv[5:]); eng=X.pop('ENG','vsr'); hi=float(X.pop('HI',1.5))
+def go(j):
+    t,k,s=j; n=len(B[k]); v=A[k][s%len(A[k])][3]
+    o=launch_x(P[k],v,[],t*(n/110)**1.5,70+s,hi,.08,.8,n,10,0,eng,{'VSA_NM':'600','VSA_STAGE':'1','VSA_UP':'.6','VSA_PW':'2','VSA_RL':'0',**X}).stdout.read().split('\n')
+    z=[l.split() for l in o if l[:2]=='S ']; r=(t,k,s,int(z[-1][2])-n,100*(int(z[-1][2])/n-1)); print('R',*r[:4],n,flush=True); return r
+J=[(t,k,s) for t in sorted(TT,reverse=True) for s in range(N) for k in ids]
+with ThreadPoolExecutor(W) as ex: Z=list(ex.map(go,J))
+prev=None
+for t in sorted(TT):
+    e={(k,s):p for a,k,s,_,p in Z if a==t}; m=st.mean(e.values()); d=''
+    if prev: q=[(e[i]-prev[1][i])/math.log2(t/prev[0]) for i in e]; d=' per doubling %+.2f +- %.2f'%(st.mean(q),st.stdev(q)/len(q)**.5)
+    print('T %6.0f  end %.2f%% above record, best %.2f%s'%(t,m,min(e.values()),d)); prev=(t,e)

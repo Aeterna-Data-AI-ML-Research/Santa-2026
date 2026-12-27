@@ -8,7 +8,7 @@ import argparse, base64, gzip, glob, hashlib, json, os, subprocess, sys, tempfil
 H = os.path.dirname(os.path.abspath(__file__)); CPP = os.path.dirname(H); PKG = os.path.join(os.path.dirname(CPP), 'elfsearch')
 SLUG, TITLE = 'moranzavdi/santa-2026-o-engine-log', 'Santa 2026 O Engine Log'
 BEST = '/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/live/best.csv'   # refereed merge of public programs and our gains
-ap = argparse.ArgumentParser(); ap.add_argument('--minutes', type=float, default=20); ap.add_argument('--push', action='store_true'); ap.add_argument('--private', action='store_true', help='make the notebook private with this push'); ap.add_argument('--allow-public', action='store_true', help='push although the live notebook is public'); a = ap.parse_args()
+ap = argparse.ArgumentParser(); ap.add_argument('--minutes', type=float, default=20); ap.add_argument('--push', action='store_true'); ap.add_argument('--private', action='store_true', help='make the notebook private with this push'); ap.add_argument('--allow-public', action='store_true', help='push although the live notebook is public'); ap.add_argument('--public', action='store_true', help='push as a public notebook (the user made it public again on 27 December, for votes)'); a = ap.parse_args()
 read = lambda f: open(f, encoding='utf-8').read()
 log = json.load(open(os.path.join(H, 'changelog.json')))
 wins = {}
@@ -199,7 +199,7 @@ md("## Credits\n\nPublic starting programs, with thanks to everyone whose work i
    "* [Santa 2026 SOTA Portfolio Programs](https://www.kaggle.com/datasets/ozertuu/santa-2026-sota-portfolio-programs) by Ertuğrul Özer\n"
    "* [Santa 2026 Rudolph programs](https://www.kaggle.com/datasets/alexchilton/santa-2026-rudolph-programs) by alex chilton\n"
    "* [Santa 2026 123,910 steps](https://www.kaggle.com/datasets/takuyakataiwa22fb055/santa-2026-124011-steps-public-baseline) by azusa\n"
-   "* [Santa 2026 DAG LNS programs](https://www.kaggle.com/datasets/goodpjw2008/santa-2026-dag-lns-programs) by goodpjw2008\n"
+   "* [Santa 2026 DAG LNS programs](https://www.kaggle.com/datasets/goodpjw2008/santa-2026-dag-lns-programs) by goodpjw2008, including the 123,728 public frontier\n"
    "* [Santa 2026 triwalk live annealing](https://www.kaggle.com/code/gamerdsinghvi/santa-2026-triwalk-live-annealing-lb-123-887) by gamerdsinghvi\n"
    "* [Long GPU walks from other lineages](https://www.kaggle.com/code/xaxipirulazo/santa-2026-long-gpu-walks-from-other-lineages) by xaxipirulazo\n"
    "* [Public frontier](https://www.kaggle.com/code/ozertuu/santa-2026-public-frontier-lb-123-898) by ozertuu\n"
@@ -214,7 +214,7 @@ out = os.path.join(H, 'upload'); os.makedirs(out, exist_ok=True)
 nb = {'cells': cells, 'metadata': {'kernelspec': {'display_name': 'Python 3', 'language': 'python', 'name': 'python3'}, 'language_info': {'name': 'python'}}, 'nbformat': 4, 'nbformat_minor': 5}
 json.dump(nb, open(os.path.join(out, 'notebook.ipynb'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 json.dump({'id': SLUG, 'title': TITLE, 'code_file': 'notebook.ipynb', 'language': 'python', 'kernel_type': 'notebook', 'is_private': True, 'enable_gpu': False, 'enable_internet': False,
-           'dataset_sources': ['ozertuu/santa-2026-sota-portfolio-programs', 'alexchilton/santa-2026-rudolph-programs'], 'competition_sources': ['santa-2026'], 'kernel_sources': []},
+           'dataset_sources': ['ozertuu/santa-2026-sota-portfolio-programs', 'alexchilton/santa-2026-rudolph-programs', 'goodpjw2008/santa-2026-dag-lns-programs'], 'competition_sources': ['santa-2026'], 'kernel_sources': []},
           open(os.path.join(out, 'kernel-metadata.json'), 'w'), indent=1)
 print(f'built {len(cells)} cells, {len(wins)} own programs, latest score {now[1]:,}')
 cells_hash = lambda f: hashlib.sha256(json.dumps([''.join(c['source']).strip() for c in json.load(open(f, encoding='utf-8'))['cells']]).encode()).hexdigest()
@@ -226,8 +226,8 @@ if a.push:
     if not live: sys.exit('could not read the live notebook; not pushing')
     state = os.path.join(H, 'last_push.txt'); known = open(state).read().split() if os.path.exists(state) else []
     if cells_hash(live[0]) not in known: sys.exit(f'the live notebook has edits this generator does not know about; compare {live[0]} first')
-    meta = json.load(open(os.path.join(out, 'kernel-metadata.json'))); meta['is_private'] = a.private or json.load(open(tmp + '/kernel-metadata.json'))['is_private']
-    if not meta['is_private'] and '--allow-public' not in sys.argv: sys.exit('the live notebook is PUBLIC; pass --allow-public to push')   # the user decided on 23 December to keep it public
+    meta = json.load(open(os.path.join(out, 'kernel-metadata.json'))); meta['is_private'] = not a.public
+    if not meta['is_private'] and not (a.public or a.allow_public): sys.exit('the live notebook is PUBLIC; pass --allow-public to push')   # the user decided on 23 December to keep it public
     json.dump(meta, open(os.path.join(out, 'kernel-metadata.json'), 'w'), indent=1); print('visibility:', 'private' if meta['is_private'] else 'public')
     for f in glob.glob(os.path.join(out, '._*')): os.remove(f)
     r = subprocess.run([K, 'kernels', 'push', '-p', out], capture_output=True, text=True); print(r.stdout, r.stderr[-300:])
