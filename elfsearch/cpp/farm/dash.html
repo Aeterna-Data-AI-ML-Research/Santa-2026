@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Santa 2026 search farm</title>
+<style>
+:root{color-scheme:light;--page:#f9f9f9;--surface:#ffffff;--ink:#191919;--ink2:#666666;--grid:#e7e7e7;--axis:#c2c2c2;--ring:rgba(11,11,11,.10);
+  --s1:#257de0;--s2:#f47230;--s3:#00b894;--good:#0aac23;--goodtext:#006c10;--warn:#fbb315;--crit:#dc3c3d;--track:#ececec}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--page:#0b0b0b;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--axis:#474747;--ring:rgba(255,255,255,.10);
+  --s1:#338ced;--s2:#e76624;--s3:#00a888;--good:#0aac23;--goodtext:#53c556;--warn:#fbb315;--crit:#eb6263;--track:#2a2a2a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1320px;margin:0 auto;padding:20px 20px 40px}
+header{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+h1{font-size:20px;font-weight:650;margin:0;letter-spacing:-.01em}
+.live{display:inline-flex;align-items:center;gap:6px;color:var(--ink2);font-size:13px}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--good);display:inline-block}
+.live.off i{background:var(--crit)}
+.spacer{flex:1}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.card{min-width:0;background:var(--surface);border:1px solid var(--ring);border-radius:10px;padding:14px 16px}
+.kpi .lab{color:var(--ink2);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .val{font-size:26px;font-weight:650;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.2;margin-top:2px}
+.kpi .sub{color:var(--ink2);font-size:12px;margin-top:2px;min-height:17px}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;padding:1px 8px 1px 6px;border-radius:999px;border:1px solid var(--ring);white-space:nowrap}
+.chip.good{color:var(--goodtext)}.chip.bad{color:var(--crit)}.chip.warn{color:var(--ink)}
+.grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:12px;margin-bottom:12px}
+.card h2{font-size:14px;font-weight:650;margin:0}
+.card .note{color:var(--ink2);font-size:12px;margin:1px 0 8px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--ink2);font-size:12px;margin:0 0 4px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.key{width:14px;height:0;border-top:2px solid var(--ink2);display:inline-block}
+.key.dash{border-top:1.5px dashed var(--ink2)}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+.dot.ring{background:var(--surface);border:1.5px solid var(--ink2)}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{fill:var(--ink2);font-size:11px;font-variant-numeric:tabular-nums}
+svg text.strong{fill:var(--ink);font-weight:600}
+.empty{color:var(--ink2);font-size:13px;padding:26px 0;text-align:center}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--grid);white-space:nowrap}
+th{color:var(--ink2);font-weight:500;font-size:12px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+.meter{display:inline-block;width:84px;height:6px;border-radius:3px;background:var(--track);vertical-align:middle;margin-right:8px;overflow:hidden}
+.meter i{display:block;height:6px;border-radius:3px;background:var(--s1)}
+.mname{display:inline-flex;align-items:center;gap:8px;font-weight:600;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#machines td:last-child,#machines th:last-child{padding-right:0}#machines table{table-layout:fixed}#machines th:nth-child(1){width:46%}.msub{display:flex;align-items:center;gap:8px;margin-top:4px;font-size:12px}#machines td{vertical-align:top;padding-top:9px;padding-bottom:9px}#machines .meter{width:44px;margin-right:6px}
+.muted{color:var(--ink2)}
+details{margin-top:10px}summary{cursor:pointer;color:var(--ink2);font-size:12px}
+.scroll{max-height:300px;overflow:auto}
+#tip{position:fixed;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--ring);border-radius:8px;padding:8px 10px;font-size:12px;box-shadow:0 6px 24px rgba(0,0,0,.16);display:none;z-index:9;min-width:130px}
+#tip .t{color:var(--ink2);margin-bottom:4px}
+#tip .r{display:flex;align-items:center;gap:8px;justify-content:space-between}
+#tip .r b{font-variant-numeric:tabular-nums}
+#tip .r span{display:inline-flex;align-items:center;gap:6px;color:var(--ink2)}
+.hit{cursor:default}
+@media (max-width:1100px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head>
+<body><div class="wrap">
+<header><h1>Santa 2026 search farm</h1><span class="live" id="live"><i></i><span id="upd">connecting</span></span><span class="spacer"></span><span class="muted" id="lbage"></span></header>
+
+<section class="kpis" id="kpis"></section>
+
+<section class="grid">
+  <div class="card"><h2>Our score against the top 5% cutoff</h2><div class="note">Lower is better. We are inside the top 5% while our line is below the cutoff.</div>
+    <div class="legend"><span><i class="key" style="border-color:var(--s1)"></i>Our submitted score</span><span><i class="key dash"></i>Top 5% cutoff</span></div><div id="c_score"></div></div>
+  <div class="card"><h2>How farm runs ended</h2><div class="note">All finished runs on the joined machines since the farm started.</div><div id="c_out"></div></div>
+</section>
+
+<section class="grid">
+  <div class="card"><h2>Searches running now</h2><div class="note">Each dot is one search. It moves right as it cools and must reach the record line to win. Runs still above the two markers at 40% and 60% are stopped early.</div>
+    <div class="legend" id="lg_jobs"></div><div id="c_jobs"></div>
+    <details><summary>Show as table</summary><div class="scroll"><table id="t_jobs"></table></div></details></div>
+  <div class="card"><h2>Machines</h2><div class="note">Slots in use and CPU load as each machine reports it.</div><div id="machines"></div></div>
+</section>
+
+<section class="grid">
+  <div class="card"><h2>CPU load by machine</h2><div class="note">Load as a share of each machine's CPUs, last 6 hours. Above 100% means more work than CPUs.</div>
+    <div class="legend" id="lg_load"></div><div id="c_load"></div></div>
+  <div class="card"><h2>Records beaten by the farm</h2><div class="note">Checked and merged on the main Mac before they count.</div><div id="wins"></div>
+    <h2 style="margin-top:16px">Latest finished runs</h2><div class="note">Result is the final length against the record.</div><div class="scroll"><table id="t_runs"></table></div></div>
+</section>
+</div><div id="tip"></div>
+
+<script>
+const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const fmt=n=>n==null?'–':Number(n).toLocaleString('en-US');
+const hm=t=>{const d=new Date(t*1000);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const ago=s=>s<90?Math.round(s)+' s':s<5400?Math.round(s/60)+' min':(s/3600).toFixed(1)+' h';
+function el(tag,attrs,text){const e=document.createElementNS(NS,tag);for(const k in attrs||{})e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;return e}
+function h(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function clear(n){while(n.firstChild)n.removeChild(n.firstChild);return n}
+const tip=$('tip');
+function showTip(ev,title,rows){clear(tip);if(title)tip.appendChild(h('div','t',title));
+  for(const r of rows){const d=h('div','r'),s=h('span');if(r.color){const k=h('i','key');k.style.borderColor=r.color;if(r.dash)k.classList.add('dash');s.appendChild(k)}s.appendChild(document.createTextNode(r.label));d.appendChild(s);d.appendChild(h('b',null,r.value));tip.appendChild(d)}
+  tip.style.display='block';const w=tip.offsetWidth,hh=tip.offsetHeight;let x=ev.clientX+14,y=ev.clientY+14;if(x+w>innerWidth-8)x=ev.clientX-w-14;if(y+hh>innerHeight-8)y=ev.clientY-hh-14;tip.style.left=x+'px';tip.style.top=y+'px'}
+function hideTip(){tip.style.display='none'}
+function niceTicks(lo,hi,n){const span=hi-lo||1,step0=span/n,mag=Math.pow(10,Math.floor(Math.log10(step0))),f=step0/mag,step=(f<1.5?1:f<3.5?2:f<7.5?5:10)*mag,out=[];for(let v=Math.ceil(lo/step)*step;v<=hi+1e-9;v+=step)out.push(Math.round(v*1e6)/1e6);return out}
+function empty(node,msg){clear(node).appendChild(h('div','empty',msg))}
+let COLORS={};
+function colorOf(name){return COLORS[name]||css('--ink2')}
+
+function kpis(d){const k=clear($('kpis')),lb=d.lb||{},sub=d.sub;
+  const add=(lab,val,subNode)=>{const c=h('div','card kpi');c.appendChild(h('div','lab',lab));c.appendChild(h('div','val',val));const s=h('div','sub');if(subNode)typeof subNode==='string'?s.textContent=subNode:s.appendChild(subNode);c.appendChild(s);k.appendChild(c)};
+  const first=d.score_hist.length?d.score_hist[0][1]:null;
+  add('Submitted score',fmt(sub),first&&sub&&first>sub?(first-sub)+' steps better than '+hm(d.score_hist[0][0]):'lower is better');
+  let chip=null;if(lb.rank){const inside=lb.rank<=lb.cut_rank;chip=h('span','chip '+(inside?'good':'bad'),(inside?'✓ Inside top 5%':'✕ Outside top 5%'))}
+  add('Leaderboard rank',lb.rank?fmt(lb.rank)+' of '+fmt(lb.teams):'–',chip);
+  const m=lb.cut&&sub?lb.cut-sub:null;
+  add('Margin to the cutoff',m==null?'–':(m>=0?m+' steps':'−'+(-m)+' steps'),lb.cut?'cutoff '+fmt(lb.cut)+' at rank '+fmt(lb.cut_rank):'');
+  add('To the top 2% line',lb.top2&&sub?fmt(Math.max(0,sub-lb.top2))+' steps':'–',lb.top3&&sub?'top 3% is '+fmt(Math.max(0,sub-lb.top3))+' away':'');
+  const farm=d.jobs.filter(j=>j.group==='farm').length,mac=(d.machines.find(x=>x.kind==='main')||{}).running||0;
+  add('Searches running',fmt(farm+mac+d.kaggle_n),'farm '+farm+' · this Mac '+mac+' · Kaggle '+d.kaggle_n);
+  add('Submissions used',d.subs==null?'–':d.subs+' of '+d.cap,'records from the farm: '+d.wins.length);
+  $('lbage').textContent=lb.t?'Leaderboard read '+ago(d.ts-lb.t)+' ago':'';
+}
+
+function lineChart(node,opt){ // opt: series[{name,color,dash,step,pts[[t,v]]}], t0,t1, ymin,ymax, yfmt, refs[{v,label}]
+  const W=820,H=250,m={l:58,r:16,t:10,b:26},pw=W-m.l-m.r,ph=H-m.t-m.b;clear(node);
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img'});node.appendChild(svg);
+  const x=t=>m.l+(t-opt.t0)/(opt.t1-opt.t0)*pw,y=v=>m.t+(opt.ymax-v)/(opt.ymax-opt.ymin)*ph;
+  for(const v of niceTicks(opt.ymin,opt.ymax,4)){svg.appendChild(el('line',{x1:m.l,x2:W-m.r,y1:y(v),y2:y(v),stroke:css('--grid'),'stroke-width':1}));svg.appendChild(el('text',{x:m.l-8,y:y(v)+4,'text-anchor':'end'},opt.yfmt(v)))}
+  const span=opt.t1-opt.t0,st=span>8*3600?7200:span>3*3600?3600:span>5400?1800:span>2400?900:300,off=new Date().getTimezoneOffset()*60;let t=Math.ceil((opt.t0-off)/st)*st+off;
+  for(;t<=opt.t1;t+=st){svg.appendChild(el('line',{x1:x(t),x2:x(t),y1:H-m.b,y2:H-m.b+4,stroke:css('--axis')}));svg.appendChild(el('text',{x:x(t),y:H-8,'text-anchor':'middle'},hm(t)))}
+  svg.appendChild(el('line',{x1:m.l,x2:W-m.r,y1:H-m.b,y2:H-m.b,stroke:css('--axis'),'stroke-width':1}));
+  for(const r of opt.refs||[]){svg.appendChild(el('line',{x1:m.l,x2:W-m.r,y1:y(r.v),y2:y(r.v),stroke:css('--ink2'),'stroke-width':1.5,'stroke-dasharray':'6 4'}));svg.appendChild(el('text',{x:m.l+6,y:y(r.v)-5},r.label))}
+  for(const s of opt.series){const p=s.pts.filter(q=>q[0]>=opt.t0-1);if(!p.length)continue;let dd='';
+    p.forEach((q,i)=>{const X=x(Math.max(q[0],opt.t0)),Y=y(q[1]);dd+=i?(s.step?`H${X}V${Y}`:`L${X} ${Y}`):`M${X} ${Y}`});
+    if(s.extend)dd+=`H${x(opt.t1)}`;
+    svg.appendChild(el('path',{d:dd,fill:'none',stroke:s.color,'stroke-width':s.dash?1.5:2,'stroke-linejoin':'round','stroke-linecap':'round','stroke-dasharray':s.dash?'6 4':''}));
+    const last=p[p.length-1];svg.appendChild(el('circle',{cx:s.extend?x(opt.t1):x(last[0]),cy:y(last[1]),r:4,fill:s.color,stroke:css('--surface'),'stroke-width':2}))}
+  const cross=el('line',{y1:m.t,y2:H-m.b,stroke:css('--axis'),'stroke-width':1,visibility:'hidden'});svg.appendChild(cross);
+  const hit=el('rect',{x:m.l,y:m.t,width:pw,height:ph,fill:'transparent',class:'hit'});svg.appendChild(hit);
+  const valAt=(s,tt)=>{let v=null;for(const q of s.pts){if(q[0]<=tt)v=q[1];else break}if(v==null&&s.pts.length&&!s.step)v=null;return v};
+  hit.addEventListener('pointermove',ev=>{const b=svg.getBoundingClientRect(),px=(ev.clientX-b.left)/b.width*W,tt=opt.t0+(Math.min(Math.max(px,m.l),W-m.r)-m.l)/pw*(opt.t1-opt.t0);
+    cross.setAttribute('x1',x(tt));cross.setAttribute('x2',x(tt));cross.setAttribute('visibility','visible');
+    showTip(ev,hm(tt),opt.series.map(s=>({label:s.name,color:s.color,dash:s.dash,value:valAt(s,tt)==null?'–':opt.yfmt(valAt(s,tt))})))});
+  hit.addEventListener('pointerleave',()=>{cross.setAttribute('visibility','hidden');hideTip()});
+}
+
+function scoreChart(d){const node=$('c_score'),sp=d.score_hist,lb=d.lb_hist;if(!sp.length&&!lb.length)return empty(node,'No score history yet.');
+  const t1=d.ts,t0=Math.max(t1-12*3600,Math.min(...sp.map(p=>p[0]).concat(lb.map(p=>p[0])))-600);
+  const vis=sp.filter(p=>p[0]>=t0).concat(lb.filter(p=>p[0]>=t0)).map(p=>p[1]);const before=sp.filter(p=>p[0]<t0).pop();if(before)vis.push(before[1]);
+  let lo=Math.min(...vis),hi=Math.max(...vis);const pad=Math.max(4,(hi-lo)*.12);lo-=pad;hi+=pad;
+  const ours=sp.filter(p=>p[0]>=t0);if(before)ours.unshift([t0,before[1]]);
+  lineChart(node,{t0,t1,ymin:lo,ymax:hi,yfmt:v=>fmt(Math.round(v)),series:[{name:'Top 5% cutoff',color:css('--ink2'),dash:true,pts:lb,extend:true},{name:'Our submitted score',color:css('--s1'),step:true,extend:true,pts:ours}]})}
+
+function loadChart(d){const node=$('c_load'),lg=clear($('lg_load')),t1=d.ts,t0=t1-6*3600,hs=d.hist.filter(p=>p.t>=t0);
+  const names=[];for(const p of hs)for(const n in p.m)if(!names.includes(n)&&p.m[n][1]!=null&&p.m[n][2])names.push(n);
+  if(!names.length)return empty(node,'Load history appears here within a few minutes.');
+  names.sort((a,b)=>(a==='This Mac'?-1:b==='This Mac'?1:a.localeCompare(b)));
+  const series=names.map(n=>({name:n,color:colorOf(n),pts:hs.filter(p=>p.m[n]&&p.m[n][1]!=null&&p.m[n][2]).map(p=>[p.t,Math.round(100*p.m[n][1]/p.m[n][2])])}));
+  let hi=Math.max(120,...series.flatMap(s=>s.pts.map(q=>q[1])));hi=Math.ceil(hi/50)*50;
+  for(const s of series){const sp=h('span');const k=h('i','key');k.style.borderColor=s.color;sp.appendChild(k);sp.appendChild(document.createTextNode(s.name));lg.appendChild(sp)}
+  lineChart(node,{t0:Math.max(t0,Math.min(t1-3600,Math.min(...series.flatMap(s=>s.pts.map(q=>q[0])))-120)),t1,ymin:0,ymax:hi,yfmt:v=>Math.round(v)+'%',series,refs:[{v:100,label:'all CPUs busy'}]})}
+
+function outcomes(d){const node=$('c_out'),o=d.outcomes,rows=[['New record',o.record],['Within 3 steps of the record',o.near],['4 or more steps above',o.far],['Stopped early at 40%',o.stop40],['Stopped early at 60%',o.stop60]],tot=rows.reduce((a,r)=>a+r[1],0);
+  if(!tot)return empty(node,'No run has finished yet. A run takes 40 to 100 minutes; most are stopped early when they are far above the record.');
+  const W=440,rh=40,H=rows.length*rh+6,mx=Math.max(...rows.map(r=>r[1])),bw=W-70;clear(node);const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img'});node.appendChild(svg);
+  rows.forEach((r,i)=>{const y0=i*rh+4,w=Math.max(r[1]?4:0,r[1]/mx*bw);svg.appendChild(el('text',{x:0,y:y0+11,class:'strong'},r[0]));
+    svg.appendChild(el('rect',{x:0,y:y0+17,width:bw,height:12,rx:4,fill:css('--track')}));
+    if(w){const b=el('path',{d:`M0 ${y0+17}H${w-4}a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4H0Z`,fill:css('--s1'),class:'hit'});svg.appendChild(b);
+      b.addEventListener('pointermove',ev=>showTip(ev,r[0],[{label:'runs',value:String(r[1])},{label:'share',value:Math.round(100*r[1]/tot)+'%'}]));b.addEventListener('pointerleave',hideTip)}
+    svg.appendChild(el('text',{x:bw+10,y:y0+27,class:'strong'},String(r[1])))})}
+
+function jobsChart(d){const node=$('c_jobs'),lg=clear($('lg_jobs')),all=d.jobs,J=all.filter(j=>j.above!=null),blind=all.length-J.length;
+  const groups=[];for(const j of J){const g=j.group==='kaggle'?'Kaggle notebooks':j.name;if(!groups.includes(g))groups.push(g)}
+  groups.sort((a,b)=>a==='Kaggle notebooks'?1:b==='Kaggle notebooks'?-1:a.localeCompare(b));
+  for(const g of groups){const sp=h('span'),k=h('i','dot'+(g==='Kaggle notebooks'?' ring':''));if(g!=='Kaggle notebooks')k.style.background=colorOf(g);sp.appendChild(k);sp.appendChild(document.createTextNode(g+' ('+J.filter(j=>(j.group==='kaggle'?'Kaggle notebooks':j.name)===g).length+')'));lg.appendChild(sp)}
+  if(blind){lg.appendChild(h('span',null,blind+' more on machines that do not report progress yet'))}
+  const tb=clear($('t_jobs'));const hd=h('tr');['Puzzle','Record','Where','Progress','Above record'].forEach((t,i)=>hd.appendChild(h('th',i==1||i>2?'n':null,t)));tb.appendChild(hd);
+  for(const j of all.slice().sort((a,b)=>(a.above==null)-(b.above==null)||a.above-b.above)){const r=h('tr');r.appendChild(h('td',null,j.id));r.appendChild(h('td','n',j.best==null?'':String(j.best)));r.appendChild(h('td',null,j.name));r.appendChild(h('td','n',j.above==null?'–':j.pct+'%'));r.appendChild(h('td','n',j.above==null?'–':(j.above>0?'+':'')+j.above.toFixed(1)));tb.appendChild(r)}
+  if(!J.length)return empty(node,all.length?'Searches are running, but none has reported progress yet. The first report comes about five minutes into a run.':'No search is running right now.');
+  const W=820,H=300,m={l:58,r:16,t:12,b:34},pw=W-m.l-m.r,ph=H-m.t-m.b,ylo=-4,yhi=24,x=p=>m.l+p/100*pw,y=v=>m.t+(yhi-Math.max(ylo,Math.min(yhi,v)))/(yhi-ylo)*ph;
+  clear(node);const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img'});node.appendChild(svg);
+  for(const v of [0,8,16,24]){svg.appendChild(el('line',{x1:m.l,x2:W-m.r,y1:y(v),y2:y(v),stroke:css('--grid'),'stroke-width':1}));svg.appendChild(el('text',{x:m.l-8,y:y(v)+4,'text-anchor':'end'},v?'+'+v:'0'))}
+  svg.appendChild(el('line',{x1:m.l,x2:W-m.r,y1:y(0),y2:y(0),stroke:css('--ink2'),'stroke-width':1.5,'stroke-dasharray':'6 4'}));svg.appendChild(el('text',{x:W-m.r,y:y(0)+14,'text-anchor':'end'},'record: below this line is a win'));
+  for(const p of [0,20,40,60,80,100]){svg.appendChild(el('line',{x1:x(p),x2:x(p),y1:H-m.b,y2:H-m.b+4,stroke:css('--axis')}));svg.appendChild(el('text',{x:x(p),y:H-m.b+17,'text-anchor':'middle'},p+'%'))}
+  svg.appendChild(el('line',{x1:m.l,x2:W-m.r,y1:H-m.b,y2:H-m.b,stroke:css('--axis')}));
+  svg.appendChild(el('text',{x:m.l+pw/2,y:H-2,'text-anchor':'middle'},'progress of the run'));
+  const yt=el('text',{x:12,y:m.t+ph/2,'text-anchor':'middle',transform:`rotate(-90 12 ${m.t+ph/2})`},'steps above the record');svg.appendChild(yt);
+  for(const [p,v] of [[40,17],[60,8]]){svg.appendChild(el('line',{x1:x(p)-14,x2:x(p)+14,y1:y(v),y2:y(v),stroke:css('--ink2'),'stroke-width':1.5,'stroke-dasharray':'4 3'}));svg.appendChild(el('text',{x:x(p)+18,y:y(v)+4},'stop if above +'+v))}
+  for(const j of J){const g=j.group==='kaggle'?'Kaggle notebooks':j.name,kg=j.group==='kaggle',jit=((parseInt(j.id,10)*37)%21-10)/10*1.4,cx=x(Math.max(0,Math.min(100,j.pct+jit))),cy=y(j.above);
+    svg.appendChild(el('circle',{cx,cy,r:kg?4.5:5,fill:kg?css('--surface'):colorOf(g),stroke:kg?css('--ink2'):css('--surface'),'stroke-width':kg?1.5:2}));
+    const hit=el('circle',{cx,cy,r:13,fill:'transparent',class:'hit'});svg.appendChild(hit);
+    hit.addEventListener('pointermove',ev=>showTip(ev,'Puzzle '+j.id,[{label:'where',value:j.name},{label:'record',value:String(j.best)},{label:'progress',value:j.pct+'%'},{label:'above record',value:(j.above>0?'+':'')+j.above.toFixed(1)}]));hit.addEventListener('pointerleave',hideTip)}
+}
+
+function machines(d){const node=clear($('machines'));const t=h('table');const hd=h('tr');['Machine','Searches / slots','Load / CPUs'].forEach(x=>hd.appendChild(h('th',null,x)));t.appendChild(hd);
+  for(const m of d.machines){const r=h('tr');const n=h('td');const nm=h('span','mname');const k=h('i','dot');k.style.background=colorOf(m.name);nm.appendChild(k);nm.appendChild(document.createTextNode(m.name));n.appendChild(nm);
+    const st=h('div','msub');const age=d.ts-m.last;if(m.kind==='main')st.appendChild(h('span','chip good','✓ job server'));else if(age>900&&m.load!=null)st.appendChild(h('span','chip bad','✕ silent '+ago(age)));else if(m.old)st.appendChild(h('span','chip warn','↻ older worker'));else st.appendChild(h('span','chip good','✓ online'));
+    if(m.kind==='farm')st.appendChild(h('span','muted',m.done+' runs · '+m.wins+' records'));n.appendChild(st);r.appendChild(n);
+    const s=h('td');const me=h('span','meter');const bar=h('i');bar.style.width=Math.min(100,100*m.running/Math.max(1,m.slots))+'%';me.appendChild(bar);s.appendChild(me);s.appendChild(document.createTextNode(m.running+' / '+m.slots));r.appendChild(s);
+    const l=h('td');if(m.load==null||!m.ncpu){l.appendChild(h('span','muted','not reported'))}else{const me2=h('span','meter');const b2=h('i');b2.style.width=Math.min(100,100*m.load/m.ncpu)+'%';me2.appendChild(b2);l.appendChild(me2);l.appendChild(document.createTextNode(m.load.toFixed(1)+' / '+m.ncpu))}r.appendChild(l);
+    t.appendChild(r)}
+  node.appendChild(t);if(d.machines.some(m=>m.old))node.appendChild(h('div','note','Machines marked "older worker" keep searching, but only report load and progress after their join line is run again.'))}
+
+function lists(d){const w=clear($('wins'));if(!d.wins.length)w.appendChild(h('div','empty','None yet.'));else{const t=h('table');for(const x of d.wins){const r=h('tr');r.appendChild(h('td','muted',x.t));r.appendChild(h('td',null,'Puzzle '+x.id));r.appendChild(h('td','n',x.old!=null?x.old+' → '+x.new:''));r.appendChild(h('td',null,x.name));t.appendChild(r)}w.appendChild(t)}
+  const tb=clear($('t_runs'));if(!d.runs.length){const r=h('tr');const c=h('td','muted','None yet.');r.appendChild(c);tb.appendChild(r);return}
+  const hd=h('tr');['Time','Puzzle','Record','Result','Machine'].forEach((x,i)=>hd.appendChild(h('th',i==2?'n':null,x)));tb.appendChild(hd);
+  for(const x of d.runs){const r=h('tr');r.appendChild(h('td','muted',x.t));r.appendChild(h('td',null,x.id));r.appendChild(h('td','n',String(x.best)));r.appendChild(h('td',null,x.res));r.appendChild(h('td',null,x.name));tb.appendChild(r)}}
+
+let last=null;
+function render(d){last=d;COLORS={'This Mac':css('--s1')};const farm=d.machines.filter(m=>m.kind==='farm').map(m=>m.name).sort();const hn=[...new Set(d.hist.flatMap(p=>Object.keys(p.m)))].filter(n=>n!=='This Mac'&&!farm.includes(n)).sort();
+  farm.concat(hn).forEach((n,i)=>{COLORS[n]=i==0?css('--s2'):i==1?css('--s3'):css('--ink2')});
+  kpis(d);scoreChart(d);outcomes(d);jobsChart(d);machines(d);loadChart(d);lists(d)}
+async function tick(){try{const r=await fetch('/api',{cache:'no-store'});if(!r.ok)throw 0;const d=await r.json();render(d);$('live').classList.remove('off');$('upd').textContent='Live · updated '+new Date().toLocaleTimeString('en-GB')}catch(e){$('live').classList.add('off');$('upd').textContent='No answer from the job server, retrying'}}
+tick();setInterval(tick,10000);matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>last&&render(last));
+</script></body></html>

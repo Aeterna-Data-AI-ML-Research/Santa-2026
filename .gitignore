@@ -32,6 +32,12 @@ register_wall/
 ._*
 .DS_Store
 elfsearch/cpp/kaggle/*search*/
+elfsearch/cpp/kaggle/slow*/
+elfsearch/cpp/kaggle/stest1/
+elfsearch/cpp/backup/
+# farm worker image and dashboard (not covered by the source-extension allowlist)
+!elfsearch/cpp/farm/Dockerfile
+!elfsearch/cpp/farm/dash.html
 elfsearch/cpp/kaggle/tprobe/
 elfsearch/cpp/notebook/tmp*/
 elfsearch/cpp/notebook/upload/

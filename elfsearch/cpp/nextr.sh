@@ -12,6 +12,7 @@ while pgrep -f 'livelog.sh|merge_wins.py' >/dev/null; do sleep 3; done
 [ -n "$PRE" ] && $PRE
 H=$(python3 -c "import time;print(round((time.mktime((2026,12,27,$2,$3,0,0,0,-1))-time.time()-150)/3600,2))")
 PLAN=$S/plan_r$N.json ENG=vslow OUT=slow${N}_ python3 kaggle/build_slow.py $H | tail -4
+for q in 1 2 3 4; do [ -s $S/plan_r${N}_$q.json ] && { PLAN=$S/plan_r${N}_$q.json ENG=vslow OUT=slow${N}x${q}_ python3 kaggle/build_slow.py $H | tail -1 | cut -c1-150; cp kaggle/slow${N}x${q}_1/run.py kaggle/slow${N}_$q/run.py; }; done   # optional own plan (other run count) per notebook
 for q in 1 2 3 4; do d=kaggle/slow${N}_$q
   n=$(grep -v '^POOL=' $d/run.py | grep -ciE 'moran[^z]|gmail|/Users/|/Volumes/'); p=$(grep -c '"is_private": true' $d/kernel-metadata.json)
   [ "$n" != 0 -o "$p" != 1 ] && echo "$q NOT pushed: privacy $n private $p" && continue
