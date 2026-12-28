@@ -207,7 +207,7 @@ static void twoStep(u64 x,const vector<u64>&Y,vector<Hit>&hits,size_t lim){ // x
     for(int q=kn-1;q>=0&&kv[q]>=2*y;q--){u64 k=dv(kv[q],kd[q],y,1.0/yd);if(k&&bf(k))hit(k,y);}}}
 // ---- remainder search (our own): x = y*d +- e. For a multiplier d the remainder x mod d says which correction e makes the division exact, so every pair (d,e) is found
 // without trying all corrections. d and e are stored values or pair results; y must then be a stored value, a pair result, or one step away from a pair result.
-struct Nd{u64 v[6];int n;u64 y;};static vector<Nd> ndV,ndP,ndR;static u64 VF[64];
+struct Nd{u64 v[8];int n;u64 y;};static vector<Nd> ndV,ndP,ndR;static u64 VF[64];
 static int O_MS=getenv("VSA_MS")?atoi(getenv("VSA_MS")):50,O_MR=getenv("VSA_MR")?atoi(getenv("VSA_MR")):8,O_MW=getenv("VSA_MW")?atoi(getenv("VSA_MW")):60,O_MP=getenv("VSA_MP")?atoi(getenv("VSA_MP")):1500;
 static double O_YC=getenv("VSA_YC")?atof(getenv("VSA_YC")):1e9,O_YF=getenv("VSA_YF")?atof(getenv("VSA_YF")):.1; // a small y is much more likely to be one step from a pair result, so larger ones are tested less often
 static inline bool vf(u64 v){u64 h=hh(v)>>52;return VF[h>>6]>>(h&63)&1;}

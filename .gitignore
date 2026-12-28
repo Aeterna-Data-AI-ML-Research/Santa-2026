@@ -38,6 +38,8 @@ elfsearch/cpp/backup/
 # farm worker image and dashboard (not covered by the source-extension allowlist)
 !elfsearch/cpp/farm/Dockerfile
 !elfsearch/cpp/farm/dash.html
+# the rebuild-plan search shared by vslow.cpp and pse.cpp
+!elfsearch/cpp/pse_rb.inc
 elfsearch/cpp/kaggle/tprobe/
 elfsearch/cpp/notebook/tmp*/
 elfsearch/cpp/notebook/upload/

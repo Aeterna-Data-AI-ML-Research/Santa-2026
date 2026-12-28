@@ -11,7 +11,7 @@ from urllib.parse import urlsplit,parse_qs
 HERE=os.path.dirname(os.path.abspath(__file__)); CPP=os.path.dirname(HERE); sys.path.insert(0,CPP)
 from run_vsa import P,rd,feed_x,replay
 S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'; F=S+'farm/'; LIVE=S+'live/'
-PORT=int(sys.argv[1]) if len(sys.argv)>1 else 8766; SECS=int(os.environ.get('SECS',5500)); END=float(os.environ.get('END',0)); AWSEND=float(os.environ.get('AWSEND',1798477920))   # 28 Dec 19:12: the rented machine switches itself off at about 19:16
+PORT=int(sys.argv[1]) if len(sys.argv)>1 else 8766; SECS=int(os.environ.get('SECS',5500)); END=float(os.environ.get('END',0)); AWSEND=float(os.environ.get('AWSEND',1798531020))   # 29 Dec 09:57: the rented machine switches itself off at 10:03 (extended by the user on 28 Dec 18:10)
 if not os.path.exists(F+'token'): open(F+'token','w').write(secrets.token_hex(8))
 TOKEN=open(F+'token').read().strip(); L=threading.Lock(); FIT=threading.Lock(); W={}; N=[int(time.time())%10**8,0,0,0,0]; JOBS={}   # job numbers start from the clock, so they stay unique across restarts
 import hashlib
@@ -69,17 +69,17 @@ def next_id():
         d=[l.split() for l in open(F+'default.txt')] if os.path.exists(F+'default.txt') else []; d=[x for x in d if x]
         if not d: return None
         N[1]+=1; c=N[1]%22      # 28 Dec 10:00 mix: of 22 jobs 8 reheats, 12 standard from-scratch runs, 2 long runs: reheat only pays on young records, and from-scratch runs make them
-        if c not in (0,1,4,7,10,14,17,20): return ('reheat',)      # 15:00: one long run per 22 (they held 15 of the rented machine's 64 slots for 0.95 steps per 10 CPU h)
+        if c%2: return ('reheat',)      # 28 Dec 18:30 (user: focus on long jobs): per 22 jobs 11 exploring reheats, 7 long runs on recently fallen puzzles, 2 long runs from long.txt, 2 standard = about 80 % of machine time on long runs (was 60 %). Exploring keeps 12 %: it finds the puzzles the long runs then work on (0410 168->164 at 18:12); standard is the weakest arm (0.85 steps per 10 CPU h)      # 15:00: one long run per 22 (they held 15 of the rented machine's 64 slots for 0.95 steps per 10 CPU h)
         if False: pass      # (12:25: 13 reheats, 7 from-scratch, 2 long (from-scratch runs with full work on the rented machine won 4 of ~20: 8 steps)
-        elif c==0:
+        elif c in (0,10):
             lg=[l.split()[0] for l in open(F+'long.txt') if l.strip()] if os.path.exists(F+'long.txt') else []
             x=[lg[(N[1]//11)%len(lg)],'14000'] if lg else d[N[1]%len(d)]
         else:
             N[3]+=1; x=d[N[3]%len(d)]
-            if N[3]%2==0:      # 15:00: every second from-scratch run goes to a puzzle that fell in the last 60 wins (a record that just fell is soft: 0054 168->164, 0853 163->159, 0935 153->148); the wide list (records of 110-121 steps) ended level 14 times of 14
-                try: sf=list(dict.fromkeys(json.loads(l)['id'] for l in reversed(open(CPP+'/wins.jsonl').read().splitlines()[-60:]) if l.strip()))
+            if N[3]%4:      # 15:00: every second from-scratch run goes to a puzzle that fell in the last 60 wins (a record that just fell is soft: 0054 168->164, 0853 163->159, 0935 153->148); the wide list (records of 110-121 steps) ended level 14 times of 14
+                try: sf=list(dict.fromkeys(json.loads(l)['id'] for l in reversed(open(CPP+'/wins.jsonl').read().splitlines()[-100:]) if l.strip()))
                 except Exception: sf=[]
-                if sf: x=[sf[(N[3]//2)%len(sf)][-4:],'14000','soft=1']      # 15:55: long runs on puzzles that fell before are the best arm once their 4-5 hour batches are counted (7 wins, 17 steps in 25 runs today; 5 of 15 last night)
+                if sf: x=[sf[(N[3]-N[3]//4)%len(sf)][-4:],'14000','soft=1']      # 15:55: long runs on puzzles that fell before are the best arm once their 4-5 hour batches are counted (7 wins, 17 steps in 25 runs today; 5 of 15 last night)
     return 'scored_'+x[0][-4:],(int(x[1]) if len(x)>1 and x[1].isdigit() else SECS),('pool' in x),dict(t.split('=') for t in x[1:] if '=' in t),('stage' in x)   # options: pool, stage, hi=1.5 lo=.25 a40=9 a60=6
 def pool_of(k,have):
     """values of other good solutions of puzzle k (the record itself, the file before the last public merge, end sets of our runs up to 6 above the record):
@@ -104,6 +104,7 @@ def job(name,slots,wver=''):
         s2=take_stage2() if not (END and END-time.time()<1500) else None
         if not s2:
             x0=next_id()
+            if x0 and x0!=('reheat',) and name.startswith('aws') and AWSEND and AWSEND-time.time()<8000 and 'big' not in x0[3]: x0=('reheat',)      # too little time left on the rented machine for a from-scratch run: reheat instead
             if x0==('reheat',): s2=reheat_job(); x0=None
         x=(s2['id'],int(s2.get('secs',2200)),False,{'hi':str(s2.get('hi','0.68')),'lo':'0.25','up':str(s2.get('up','.0375')),'a40':str(s2.get('a40',6)),'a60':str(s2.get('a60',4.5)),s2.get('kind','stage2'):'%+d'%s2['from']},False) if s2 else x0      # up: the growth rule follows run time, not temperature; a run that starts at s 0.68 needs the growth a standard run has there (.6*(1-.6/.8)^2)
         if not x: return {'wait':120}
