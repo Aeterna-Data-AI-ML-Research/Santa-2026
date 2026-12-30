@@ -29,6 +29,7 @@ h1{font-size:20px;font-weight:650;margin:0;letter-spacing:-.01em}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .key{width:14px;height:0;border-top:2px solid var(--ink2);display:inline-block}
 .key.dash{border-top:1.5px dashed var(--ink2)}
+.key.dots{border-top:2px dotted var(--ink2)}
 .dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
 .dot.ring{background:var(--surface);border:1.5px solid var(--ink2)}
 svg{display:block;width:100%;height:auto;overflow:visible}
@@ -61,8 +62,8 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--ink2);font-size:12px}
 <section class="kpis" id="kpis"></section>
 
 <section class="grid">
-  <div class="card"><h2>Our score against the top 5% cutoff</h2><div class="note">Lower is better. We are inside the top 5% while our line is below the cutoff.</div>
-    <div class="legend"><span><i class="key" style="border-color:var(--s1)"></i>Our submitted score</span><span><i class="key dash"></i>Top 5% cutoff</span></div><div id="c_score"></div></div>
+  <div class="card"><h2>Our score against the medal lines</h2><div class="note">Lower is better. Silver is the top 5% of teams (the cutoff shown before), bronze the top 10%. We hold a medal while our line is below its line.</div>
+    <div class="legend"><span><i class="key" style="border-color:var(--s1)"></i>Our submitted score</span><span><i class="key dash"></i>Silver medal line (top 5%)</span><span><i class="key dots" style="border-color:var(--s2)"></i>Bronze medal line (top 10%)</span></div><div id="c_score"></div></div>
   <div class="card"><h2>How farm runs ended</h2><div class="note">All finished runs on the joined machines since the farm started.</div><div id="c_out"></div></div>
 </section>
 
@@ -92,7 +93,7 @@ function h(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=
 function clear(n){while(n.firstChild)n.removeChild(n.firstChild);return n}
 const tip=$('tip');
 function showTip(ev,title,rows){clear(tip);if(title)tip.appendChild(h('div','t',title));
-  for(const r of rows){const d=h('div','r'),s=h('span');if(r.color){const k=h('i','key');k.style.borderColor=r.color;if(r.dash)k.classList.add('dash');s.appendChild(k)}s.appendChild(document.createTextNode(r.label));d.appendChild(s);d.appendChild(h('b',null,r.value));tip.appendChild(d)}
+  for(const r of rows){const d=h('div','r'),s=h('span');if(r.color){const k=h('i','key');k.style.borderColor=r.color;if(r.dash){k.classList.add(r.dash==='dots'?'dots':'dash');k.style.borderColor=r.color}s.appendChild(k)}s.appendChild(document.createTextNode(r.label));d.appendChild(s);d.appendChild(h('b',null,r.value));tip.appendChild(d)}
   tip.style.display='block';const w=tip.offsetWidth,hh=tip.offsetHeight;let x=ev.clientX+14,y=ev.clientY+14;if(x+w>innerWidth-8)x=ev.clientX-w-14;if(y+hh>innerHeight-8)y=ev.clientY-hh-14;tip.style.left=x+'px';tip.style.top=y+'px'}
 function hideTip(){tip.style.display='none'}
 function niceTicks(lo,hi,n){const span=hi-lo||1,step0=span/n,mag=Math.pow(10,Math.floor(Math.log10(step0))),f=step0/mag,step=(f<1.5?1:f<3.5?2:f<7.5?5:10)*mag,out=[];for(let v=Math.ceil(lo/step)*step;v<=hi+1e-9;v+=step)out.push(Math.round(v*1e6)/1e6);return out}
@@ -104,10 +105,11 @@ function kpis(d){const k=clear($('kpis')),lb=d.lb||{},sub=d.sub;
   const add=(lab,val,subNode)=>{const c=h('div','card kpi');c.appendChild(h('div','lab',lab));c.appendChild(h('div','val',val));const s=h('div','sub');if(subNode)typeof subNode==='string'?s.textContent=subNode:s.appendChild(subNode);c.appendChild(s);k.appendChild(c)};
   const first=d.score_hist.length?d.score_hist[0][1]:null;
   add('Submitted score',fmt(sub),first&&sub&&first>sub?(first-sub)+' steps better than '+hm(d.score_hist[0][0]):'lower is better');
-  let chip=null;if(lb.rank){const inside=lb.rank<=lb.cut_rank;chip=h('span','chip '+(inside?'good':'bad'),(inside?'✓ Inside top 5%':'✕ Outside top 5%'))}
+  let chip=null;if(lb.rank){const silver=lb.rank<=lb.cut_rank,bronze=lb.bronze_rank&&lb.rank<=lb.bronze_rank;chip=h('span','chip '+(silver?'good':bronze?'warn':'bad'),silver?'✓ Silver zone (top 5%)':bronze?'▲ Bronze zone (top 10%)':'✕ Outside the medals')}
   add('Leaderboard rank',lb.rank?fmt(lb.rank)+' of '+fmt(lb.teams):'–',chip);
   const m=lb.cut&&sub?lb.cut-sub:null;
-  add('Margin to the cutoff',m==null?'–':(m>=0?m+' steps':'−'+(-m)+' steps'),lb.cut?'cutoff '+fmt(lb.cut)+' at rank '+fmt(lb.cut_rank):'');
+  const mb=lb.bronze&&sub?lb.bronze-sub:null,sg=v=>v>=0?v+' steps':'−'+(-v)+' steps';
+  add('Margin to the silver line',m==null?'–':sg(m),mb==null?(lb.cut?'silver '+fmt(lb.cut)+' at rank '+fmt(lb.cut_rank):''):mb>=0?'bronze line is '+mb+' steps behind us':'bronze line is '+(-mb)+' steps ahead of us');
   add('To the top 2% line',lb.top2&&sub?fmt(Math.max(0,sub-lb.top2))+' steps':'–',lb.top3&&sub?'top 3% is '+fmt(Math.max(0,sub-lb.top3))+' away':'');
   const farm=d.jobs.filter(j=>j.group==='farm').length,mac=(d.machines.find(x=>x.kind==='main')||{}).running||0;
   add('Searches running',fmt(farm+mac+d.kaggle_n),'farm '+farm+' · this Mac '+mac+' · Kaggle '+d.kaggle_n);
@@ -127,8 +129,9 @@ function lineChart(node,opt){ // opt: series[{name,color,dash,step,pts[[t,v]]}],
   for(const s of opt.series){const p=s.pts.filter(q=>q[0]>=opt.t0-1);if(!p.length)continue;let dd='';
     p.forEach((q,i)=>{const X=x(Math.max(q[0],opt.t0)),Y=y(q[1]);dd+=i?(s.step?`H${X}V${Y}`:`L${X} ${Y}`):`M${X} ${Y}`});
     if(s.extend)dd+=`H${x(opt.t1)}`;
-    svg.appendChild(el('path',{d:dd,fill:'none',stroke:s.color,'stroke-width':s.dash?1.5:2,'stroke-linejoin':'round','stroke-linecap':'round','stroke-dasharray':s.dash?'6 4':''}));
-    const last=p[p.length-1];svg.appendChild(el('circle',{cx:s.extend?x(opt.t1):x(last[0]),cy:y(last[1]),r:4,fill:s.color,stroke:css('--surface'),'stroke-width':2}))}
+    svg.appendChild(el('path',{d:dd,fill:'none',stroke:s.color,'stroke-width':s.dash?1.5:2,'stroke-linejoin':'round','stroke-linecap':'round','stroke-dasharray':s.dash==='dots'?'1 5':s.dash?'6 4':''}));
+    const last=p[p.length-1];svg.appendChild(el('circle',{cx:s.extend?x(opt.t1):x(last[0]),cy:y(last[1]),r:4,fill:s.color,stroke:css('--surface'),'stroke-width':2}));
+    if(s.tag){const ty=y(last[1])+(s.tagBelow?16:-8);svg.appendChild(el('text',{x:W-m.r-10,y:Math.min(H-m.b-4,Math.max(m.t+10,ty)),'text-anchor':'end',class:'strong'},s.tag+' '+opt.yfmt(last[1])))}}
   const cross=el('line',{y1:m.t,y2:H-m.b,stroke:css('--axis'),'stroke-width':1,visibility:'hidden'});svg.appendChild(cross);
   const hit=el('rect',{x:m.l,y:m.t,width:pw,height:ph,fill:'transparent',class:'hit'});svg.appendChild(hit);
   const valAt=(s,tt)=>{let v=null;for(const q of s.pts){if(q[0]<=tt)v=q[1];else break}if(v==null&&s.pts.length&&!s.step)v=null;return v};
@@ -138,12 +141,12 @@ function lineChart(node,opt){ // opt: series[{name,color,dash,step,pts[[t,v]]}],
   hit.addEventListener('pointerleave',()=>{cross.setAttribute('visibility','hidden');hideTip()});
 }
 
-function scoreChart(d){const node=$('c_score'),sp=d.score_hist,lb=d.lb_hist;if(!sp.length&&!lb.length)return empty(node,'No score history yet.');
+function scoreChart(d){const node=$('c_score'),sp=d.score_hist,lb=d.lb_hist,br=d.lb_bronze||[];if(!sp.length&&!lb.length)return empty(node,'No score history yet.');
   const t1=d.ts,t0=Math.max(t1-12*3600,Math.min(...sp.map(p=>p[0]).concat(lb.map(p=>p[0])))-600);
-  const vis=sp.filter(p=>p[0]>=t0).concat(lb.filter(p=>p[0]>=t0)).map(p=>p[1]);const before=sp.filter(p=>p[0]<t0).pop();if(before)vis.push(before[1]);
+  const vis=sp.filter(p=>p[0]>=t0).concat(lb.filter(p=>p[0]>=t0),br.filter(p=>p[0]>=t0)).map(p=>p[1]);const before=sp.filter(p=>p[0]<t0).pop();if(before)vis.push(before[1]);
   let lo=Math.min(...vis),hi=Math.max(...vis);const pad=Math.max(4,(hi-lo)*.12);lo-=pad;hi+=pad;
   const ours=sp.filter(p=>p[0]>=t0);if(before)ours.unshift([t0,before[1]]);
-  lineChart(node,{t0,t1,ymin:lo,ymax:hi,yfmt:v=>fmt(Math.round(v)),series:[{name:'Top 5% cutoff',color:css('--ink2'),dash:true,pts:lb,extend:true},{name:'Our submitted score',color:css('--s1'),step:true,extend:true,pts:ours}]})}
+  lineChart(node,{t0,t1,ymin:lo,ymax:hi,yfmt:v=>fmt(Math.round(v)),series:[{name:'Bronze medal line (top 10%)',tag:'Bronze',color:css('--s2'),dash:'dots',pts:br,extend:true},{name:'Silver medal line (top 5%)',tag:'Silver',color:css('--ink2'),dash:true,pts:lb,extend:true},{name:'Our submitted score',tag:'Us',tagBelow:true,color:css('--s1'),step:true,extend:true,pts:ours}]})}
 
 function loadChart(d){const node=$('c_load'),lg=clear($('lg_load')),t1=d.ts,t0=t1-6*3600,hs=d.hist.filter(p=>p.t>=t0);
   const names=[];for(const p of hs)for(const n in p.m)if(!names.includes(n)&&p.m[n][1]!=null&&p.m[n][2])names.push(n);

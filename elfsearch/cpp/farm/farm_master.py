@@ -16,6 +16,7 @@ if not os.path.exists(F+'token'): open(F+'token','w').write(secrets.token_hex(8)
 TOKEN=open(F+'token').read().strip(); L=threading.Lock(); FIT=threading.Lock(); W={}; N=[int(time.time())%10**8,0,0,0,0]; JOBS={}   # job numbers start from the clock, so they stay unique across restarts
 import hashlib
 VER=hashlib.sha256(open(HERE+'/worker.py','rb').read()).hexdigest()[:8]
+RESEARCH=os.environ.get('RESEARCH')=='1'      # 29 Dec (user: "can you use the farm to make the research for improving the engines faster ?"): test bench only. Queue lines are handed out, nothing else; no record hunting.
 def save():
     """keep machines, running jobs and the rotation position across restarts (call with L held)"""
     try:
@@ -42,6 +43,7 @@ def take_stage2():
 WALKF=F+'walk.json'      # chained reheat (28 Dec): the last reheat end set of a puzzle that is at most 1 above the record; half the reheats start from it
 try: WALK=json.load(open(WALKF))      # instead of the record, so equal-length relatives of a record are explored too (a walk over the plateau)
 except Exception: WALK={}
+FU=('arm=hot hi=0.68 lo=0.25 up=.0375',)   # 30 Dec: cold follow-ups won 0 of 21 (hot 1 of 21), so follow-ups are hot only      # 30 Dec: the two follow-up schedules compared on the bench
 RH={'0.68':{'hi':0.68,'up':.0375,'secs':2200},'0.5':{'hi':0.5,'up':.011,'secs':1700}}   # reheat: the growth a standard run has at that temperature
 def reheat_job(hi=None):
     """next reheat of the rotation: the puzzles our engine improved, most recent win first (wins.jsonl), start temperature alternating 0.68 / 0.5"""
@@ -60,16 +62,19 @@ def reheat_job(hi=None):
     if sum(1 for d in JOBS.values() if d.get('id')==k)>=2 and ex:      # (review) no third copy of a puzzle that two machines are already working on: take the next exploring record instead
         N[4]+=1; k='scored_'+e[N[4]%len(e)][-4:]
     return {'id':k,'vals':None,'from':0,'kind':'reheat','walk':True,'a40':99,'a60':99,**RH[hi or ('0.5' if N[2]%4==1 else '0.68')],**ex}      # walk: start from the last equal-length relative if there is one (2 wins of 2 steps in the first 21 such runs)
-def next_id():
+LONGOK=False      # set True to hand out 14000 s runs again
+def next_id(cur=True):
     """(id, seconds) from the queue file, else from the cycled default list, else None"""
     q=[l.split() for l in open(F+'queue.txt')] if os.path.exists(F+'queue.txt') else []; q=[x for x in q if x]
-    if q:
-        open(F+'queue.tmp','w').write('\n'.join(' '.join(x) for x in q[1:])+('\n' if len(q)>1 else '')); os.replace(F+'queue.tmp',F+'queue.txt'); x=q[0]
+    qi=next((i for i,x in enumerate(q) if cur or not any(t.startswith('eng=') for t in x)),None)      # a worker on an older worker.py cannot build an engine variant: it takes the first line without eng=
+    if qi is None and RESEARCH: return None
+    if qi is not None:
+        x=q.pop(qi); open(F+'queue.tmp','w').write('\n'.join(' '.join(y) for y in q)+('\n' if q else '')); os.replace(F+'queue.tmp',F+'queue.txt')
     else:
         d=[l.split() for l in open(F+'default.txt')] if os.path.exists(F+'default.txt') else []; d=[x for x in d if x]
         if not d: return None
         N[1]+=1; c=N[1]%22      # 28 Dec 10:00 mix: of 22 jobs 8 reheats, 12 standard from-scratch runs, 2 long runs: reheat only pays on young records, and from-scratch runs make them
-        if c%2: return ('reheat',)      # 28 Dec 18:30 (user: focus on long jobs): per 22 jobs 11 exploring reheats, 7 long runs on recently fallen puzzles, 2 long runs from long.txt, 2 standard = about 80 % of machine time on long runs (was 60 %). Exploring keeps 12 %: it finds the puzzles the long runs then work on (0410 168->164 at 18:12); standard is the weakest arm (0.85 steps per 10 CPU h)      # 15:00: one long run per 22 (they held 15 of the rented machine's 64 slots for 0.95 steps per 10 CPU h)
+        if LONGOK is False or c not in (0,7,14): return ('reheat',)      # 29 Dec 11:20: no new 4-hour runs today (LONGOK): the farm ends at 19:00 and a worker can only take a new engine build when all its runs have ended      # 29 Dec 09:35: 19 of 22 jobs are exploring reheats (about half the machine time, was a fifth): since 28 Dec 07:20 they gave 0.82 steps per 10 CPU h against 0.55 for long runs and 0.50 for standard ones; job 0 is a long-list run, jobs 7 and 14 soft long / standard      # 28 Dec 18:30 (user: focus on long jobs): per 22 jobs 11 exploring reheats, 7 long runs on recently fallen puzzles, 2 long runs from long.txt, 2 standard = about 80 % of machine time on long runs (was 60 %). Exploring keeps 12 %: it finds the puzzles the long runs then work on (0410 168->164 at 18:12); standard is the weakest arm (0.85 steps per 10 CPU h)      # 15:00: one long run per 22 (they held 15 of the rented machine's 64 slots for 0.95 steps per 10 CPU h)
         if False: pass      # (12:25: 13 reheats, 7 from-scratch, 2 long (from-scratch runs with full work on the rented machine won 4 of ~20: 8 steps)
         elif c in (0,10):
             lg=[l.split()[0] for l in open(F+'long.txt') if l.strip()] if os.path.exists(F+'long.txt') else []
@@ -100,14 +105,17 @@ def pool_of(k,have):
 def job(name,slots,wver=''):
     with L:
         W.setdefault(name,{'slots':slots,'jobs':0,'done':0,'wins':0})['last']=time.time(); W[name]['slots']=slots; W[name]['ver']=wver
-        if wver and wver!=VER and os.path.exists(F+'force_update'): return {'update':True,'wait':60}
-        s2=take_stage2() if not (END and END-time.time()<1500) else None
+        if wver!=VER and os.path.exists(F+'force_update'): return {'update':True,'wait':60}      # also a worker too old to report its version: it must update before it gets a job (a job sent along with the update order was dropped)
+        if RESEARCH and not (os.path.exists(F+'queue.txt') and open(F+'queue.txt').read().strip()): return {'wait':60}      # test bench: an empty queue means idle
+        if name.startswith('aws') and AWSEND and AWSEND-time.time()<900: return {'wait':600}      # 29 Dec: checked before a queue line is taken (41 queued lines were lost to this at 09:50)
+        s2=take_stage2() if not (RESEARCH or (END and END-time.time()<1500)) else None
         if not s2:
-            x0=next_id()
+            x0=next_id(wver==VER)
             if x0 and x0!=('reheat',) and name.startswith('aws') and AWSEND and AWSEND-time.time()<8000 and 'big' not in x0[3]: x0=('reheat',)      # too little time left on the rented machine for a from-scratch run: reheat instead
+            if x0==('reheat',) and RESEARCH: return {'wait':60}
             if x0==('reheat',): s2=reheat_job(); x0=None
         x=(s2['id'],int(s2.get('secs',2200)),False,{'hi':str(s2.get('hi','0.68')),'lo':'0.25','up':str(s2.get('up','.0375')),'a40':str(s2.get('a40',6)),'a60':str(s2.get('a60',4.5)),s2.get('kind','stage2'):'%+d'%s2['from']},False) if s2 else x0      # up: the growth rule follows run time, not temperature; a run that starts at s 0.68 needs the growth a standard run has there (.6*(1-.6/.8)^2)
-        if not x: return {'wait':120}
+        if not x: return {'wait':60 if RESEARCH else 120}
         if s2 and s2.get('kind') in ('reheat','explore'):      # 28 Dec 13:15 test: reheats on the rented machine (0.74 of the work in the same seconds) won 10 %, at home 2 % - is the shorter reheat the better one?
             wk=random.choice((0.5,0.74)); x=(x[0],int(x[1]*wk/(0.74 if name.startswith('aws') else 1.0)),x[2],dict(x[3],w=str(wk)),x[4])
         k,secs,usepool,opt,stage=x; hi=float(opt.get('hi',5)); lo=float(opt.get('lo',.25))
@@ -121,12 +129,37 @@ def job(name,slots,wver=''):
             secs=min(secs,int((AWSEND-time.time())/1.08))
         N[0]+=1; seed=30000+(N[0]%100000)*7+random.randrange(5); B=rd(LIVE+'best.csv'); p=P[k]; b=len(B[k])
         v=A[k][0][3] if A.get(k) else [y for y in dict.fromkeys(replay(p,B[k])) if y not in p.start_set]
+        if 'rec' in opt: v=[y for y in dict.fromkeys(replay(p,B[k])) if y not in p.start_set]      # 30 Dec: queue option rec=1 = start from the live record as it is now. Without it a plain queue line starts from A, a DIVERSE start set that is longer than the record for 763 of 846 puzzles (found 30 Dec 00:55: the first production test on the bench ran from those)
         if s2: v=[y for y in s2['vals'] if y not in p.start_set and 0<y<=p.limit] if s2.get('vals') else [y for y in dict.fromkeys(replay(p,B[k])) if y not in p.start_set]      # no vals: the record as it is now
         if s2 and s2.get('walk') and k in WALK and WALK[k][0]<=b+1 and set(WALK[k][1])!=set(v): v=[y for y in WALK[k][1] if y not in p.start_set and 0<y<=p.limit]; opt=dict(opt,walk='%+d'%(WALK[k][0]-b))
-        n=len(v)+len(p.starts)+60; w=3 if n<=192 else 4 if n<=256 else 5 if n<=320 else 6
+        n=len(v)+len(p.starts)+60; w=3 if n<=192 else 4 if n<=256 else 5 if n<=320 else 6 if n<=384 else 7
         pool=pool_of(k,set(v)|set(p.starts)) if usepool else []
-        W[name]['jobs']+=1; JOBS[N[0]]={'id':k,'name':name,'t0':time.time(),'best':b,'secs':secs,'seed':seed,'pct':0,'above':None,'beat':time.time(),'pool':len(pool),'tag':('pool ' if pool else '')+('long ' if secs>10000 else '')+' '.join('%s=%s'%i for i in sorted(opt.items()))}; save()
-        return {'ver':VER,'update':os.path.exists(F+'force_update') and wver!=VER,'job':N[0],'id':k,'w':w,'argv':[secs,seed,hi,lo,.8,b,10,.3 if pool else 0],'env':dict(ENV,VSA_UP=opt['up']) if 'up' in opt else ENV,'feed':feed_x(p,v,pool),'pool':len(pool),'best':b,'a40':float(opt.get('a40',17)),'a60':float(opt.get('a60',8))}
+        lm=None
+        if 'lns' in opt:      # 29 Dec: partial re-solve (lns.py; queue option lns=MODE:G): the group's private cone is solved from scratch, every kept value is a free start value; 'best' is the old cone size
+            import lns
+            md,g=opt['lns'].split(':'); lfeed,lm=lns.make(k,int(g),md,seed,B); n=lm['cone']+lm['keep']+len(p.starts)+60; w=3 if n<=192 else 4 if n<=256 else 5 if n<=320 else 6 if n<=384 else 7; b=lm['cone']
+            if lm['cone']<6 or n>440: return {'wait':5}
+        sj=None
+        if 'st1' in opt or 'st2' in opt:      # 29 Dec: staged solve (staged.py; queue options st1=CUT, then st2=CUT sid=JOB queued by the stage-1 result): the small targets alone, then the large ones with every stage-1 value as a free start
+            import staged
+            cut=int(opt.get('st1') or opt['st2'])
+            if 'st1' in opt:
+                lfeed,b,n1,n2=staged.line1(k,cut,B); n=b+len(p.starts)+60; sj={'cut':cut,'s2':int(opt.get('s2',2400))}
+                if n1<4 or n2<4: return {'wait':5}
+            else:
+                V1=next((d['vals'] for d in map(json.loads,open(F+'st1.jsonl')) if str(d.get('sid'))==opt.get('sid')),None) if os.path.exists(F+'st1.jsonl') else None
+                if not V1: return {'wait':5}
+                lfeed,b,V1,nr=staged.line2(k,cut,V1,B); n=nr+len(V1)+len(p.starts)+60; lm={'cone':b,'keep':len(V1),'keepvals':V1}
+                if n>440: return {'wait':5}
+            w=staged.width(n)
+        fj=None
+        if 'feed' in opt:      # test bench: a prepared input line (farm/feeds/NAME.txt, e.g. the union of two value sets); b= sets the engine's 'best'; raw=1 = the result is logged only, never fitted
+            lfeed=open(F+'feeds/'+''.join(c for c in opt['feed'] if c.isalnum() or c in '_-')+'.txt').read().strip(); t=lfeed.split(); ns=int(t[2]); nt=int(t[3+ns]); nv=int(t[4+ns+nt]); n=nv+ns+60; b=int(opt.get('b',b)); fj=True
+            if n>440: return {'wait':5}
+            w=3 if n<=192 else 4 if n<=256 else 5 if n<=320 else 6 if n<=384 else 7
+        xenv=dict(x.split(':',1) for x in opt['env'].split('+') if ':' in x) if 'env' in opt else {}      # test bench: extra engine options, env=VSA_LA:1+VSA_LAN:4
+        W[name]['jobs']+=1; JOBS[N[0]]={'id':k,'name':name,'t0':time.time(),'best':b,'secs':secs,'seed':seed,'pct':0,'above':None,'beat':time.time(),'pool':len(pool),'tag':('pool ' if pool else '')+('long ' if secs>10000 else '')+' '.join('%s=%s'%i for i in sorted(opt.items())),**({'lns':{'keep':lm['keepvals'],'rec':len(B[k])}} if lm else {}),**({'st1':sj} if sj else {})}; save()
+        return {'ver':VER,'update':os.path.exists(F+'force_update') and wver!=VER,'job':N[0],'id':k,'w':w,'argv':[secs,seed,hi,lo,.8,b,10,.3 if pool else 0],'env':{**(dict(ENV,VSA_UP=opt['up']) if 'up' in opt else ENV),**xenv},**({'eng':''.join(c for c in opt['eng'] if c.isalnum() or c=='_')} if 'eng' in opt else {}),'feed':(lfeed+'\n') if (lm or sj or fj) else feed_x(p,v,pool),'pool':len(pool),'best':b,'a40':float(opt.get('a40',17)),'a60':float(opt.get('a60',8))}
 def result(r,name):
     k=r['id']; b=int(r['best']); v=[l for l in r.get('v',[]) if l[:2]=='V ' and l.split()[1]==k and all(t.lstrip('-').isdigit() for t in l.split()[2:])][:40]
     s=r.get('s','').split(); m=min([int(l.split()[2]) for l in v]+([int(s[2])] if len(s)>3 and s[2].isdigit() else [])+[999])
@@ -139,6 +172,20 @@ def result(r,name):
             if o: JOBS.pop(o[0][1])
         save()
     log('run',k,b,(r.get('stop') or 'end %+d'%(m-b))+(' ['+r['tag']+']' if r.get('tag') else ''),'seed',r.get('seed'),'wall',r.get('wall'),str(r.get('tr',''))[:90],'@'+name)
+    if r.get('x'): log('x',k,'job',r.get('job'),('['+str(r.get('tag'))+']') if r.get('tag') else '',' | '.join(str(l)[:170] for l in r['x'][:3]),'@'+name)
+    if 'raw=1' in str(r.get('tag','')): return
+    sj=(jb or {}).get('st1')
+    if sj:      # stage 1 of a staged solve: keep its end set, queue stage 2 at the front
+        if len(s)>3 and all(t.isdigit() for t in s[2:]) and not r.get('stop'):
+            with L:
+                open(F+'st1.jsonl','a').write(json.dumps({'id':k,'cut':sj['cut'],'sid':r.get('job'),'n':int(s[2]),'rec1':b,'vals':list(map(int,s[3:]))})+'\n')
+                q=open(F+'queue.txt').read() if os.path.exists(F+'queue.txt') else ''
+                open(F+'queue.tmp','w').write('%s %d big=1 st2=%d sid=%s a40=99 a60=99\n'%(k[-4:],sj['s2'],sj['cut'],r.get('job'))+q); os.replace(F+'queue.tmp',F+'queue.txt')
+        return
+    lj=(jb or {}).get('lns')
+    if lj and len(s)>3 and all(t.isdigit() for t in s[2:]): open(F+'lns_ends.jsonl','a').write(json.dumps({'id':k,'tag':r.get('tag'),'b':b,'keep':lj['keep'],'n':int(s[2]),'vals':list(map(int,s[3:]))})+'\n')      # the run's own end set of the dropped part, for study
+    if lj: kp=[str(x) for x in lj['keep']]; v=['V %s %d %s'%(k,len(kp)+len(l.split())-3,' '.join(kp+l.split()[3:])) for l in v]      # partial re-solve: whole program = kept values + new cone
+    elif 'lns=' in str(r.get('tag','')) or b<len(rd(LIVE+'best.csv')[k])-25: return      # a sub-problem whose job record is gone: its sets cannot be used
     if v:
         f=LIVE+f'farm_{k}_{r.get("seed")}.txt'; open(f,'w').write('\n'.join(v)+'\n')
         with FIT:
@@ -148,6 +195,10 @@ def result(r,name):
             if name in W and 'kaggle win' in c: W[name]['wins']+=1
             if 'kaggle win' in c:      # a new record pays again when reheated at once (0117, 0257, 0854, 0530 on 28 Dec)
                 open(ST2,'a').write(''.join(json.dumps({'id':k,'vals':None,'from':0,'kind':'reheat','a40':99,'a60':99,**RH[h]})+'\n' for h in ('0.68','0.5','0.68','0.68','0.68')))
+                if RESEARCH and 'bench=' in str(r.get('tag','')):      # 30 Dec, test bench: a fresh record is where reheats win most (28 % each), so it is the place to compare schedules: six follow-ups go to the front of the queue, three hot (0.68 -> 0.25) and three cold (0.32 -> 0.25, no growth), batch f1
+                    fu=''.join('%s 2200 a40=99 a60=99 rec=1 bench=f1 eng=el1 %s\n'%(k[-4:],a) for a in FU*4); q=open(F+'queue.txt').read() if os.path.exists(F+'queue.txt') else ''
+                    open(F+'queue.tmp','w').write(fu+q); os.replace(F+'queue.tmp',F+'queue.txt'); log('follow',k,'4 follow-ups queued (bench f1)')
+    if lj: return      # a sub-set is not an end set of the puzzle
     if 'stage1' in str(r.get('tag','')) and not r.get('stop') and len(s)>3 and all(t.isdigit() for t in s[2:]) and m-b<=3:
         n=4 if m-b<=1 else 3; open(ST2,'a').write(''.join(json.dumps({'id':k,'vals':list(map(int,s[3:])),'from':m-b})+'\n' for i in range(n))); log('branch',k,b,'stage 1 best %+d ->'%(m-b),n,'copies queued','@'+name)
     if 'reheat' in str(r.get('tag','')) and len(s)>3 and all(t.isdigit() for t in s[2:]):
@@ -232,7 +283,7 @@ def lb_points():
         if not m or f in LBC: continue
         try:
             sc=[float(x['Score']) for x in csv.DictReader(open(f))]; n=len(sc)
-            LBC[f]={'t':calendar.timegm(time.strptime(m[1],'%Y-%m-%dT%H:%M:%S')),'teams':n,'cut_rank':int(n*.05),'cut':int(sc[int(n*.05)-1]),'top3':int(sc[int(n*.03)-1]),'top2':int(sc[int(n*.02)-1]),'sc':sc}
+            LBC[f]={'t':calendar.timegm(time.strptime(m[1],'%Y-%m-%dT%H:%M:%S')),'teams':n,'cut_rank':int(n*.05),'cut':int(sc[int(n*.05)-1]),'bronze_rank':int(n*.10),'bronze':int(sc[int(n*.10)-1]),'gold_rank':10+int(n*.002),'gold':int(sc[10+int(n*.002)-1]),'top3':int(sc[int(n*.03)-1]),'top2':int(sc[int(n*.02)-1]),'sc':sc}
         except Exception: LBC[f]=None
     p={x['t']:x for x in LBC.values() if x and x['t']>time.time()-86400}
     return [p[t] for t in sorted(p)]
@@ -250,7 +301,7 @@ def score_points():
     return out
 def kaggle_jobs():
     out=[]
-    for q in '1234':
+    for q in '12345678':      # 30 Dec: notebooks 5-8 exist too (the account runs five batch sessions at most)
         f=LIVE+'logs/s%s.txt'%q
         try:
             if time.time()-os.path.getmtime(f)>2400: continue
@@ -289,7 +340,7 @@ def api():
     except OSError: pass
     sub=rd1('last_total'); lb=lb_points(); cur=None
     if lb:
-        x=lb[-1]; cur={k:x[k] for k in ('t','teams','cut_rank','cut','top3','top2')}
+        x=lb[-1]; cur={k:x[k] for k in ('t','teams','cut_rank','cut','bronze_rank','bronze','gold_rank','gold','top3','top2')}
         if sub: cur['rank']=sum(1 for v in x['sc'] if v<sub)+1
     ms=[]
     try: la=round(os.getloadavg()[0],1)
@@ -304,7 +355,7 @@ def api():
     fj=[{'id':d['id'][-4:],'best':d.get('best'),'name':d['name'],'group':'farm','pct':d.get('pct') or 0,'above':d.get('above'),'t0':d['t0'],'secs':d['secs']} for d in jobs]
     with HL: hist=[h for h in HIST if h['t']>now-43200]
     sp=score_points()
-    return {'ts':now,'sub':sub,'subs':rd1('sub_count_d26'),'cap':160 if now>=1798416000 else 80,'lb':cur,'lb_hist':[[x['t'],x['cut']] for x in lb],'score_hist':sp,'machines':ms,'jobs':fj+kj,'kaggle_n':len(kj),
+    return {'ts':now,'sub':sub,'subs':rd1('sub_count_d26'),'cap':160 if now>=1798416000 else 80,'lb':cur,'lb_hist':[[x['t'],x['cut']] for x in lb],'lb_bronze':[[x['t'],x['bronze']] for x in lb],'score_hist':sp,'machines':ms,'jobs':fj+kj,'kaggle_n':len(kj),
             'outcomes':oc,'wins':winl[-12:][::-1],'runs':runs[-14:][::-1],'hist':hist,'rotation':len([1 for l in open(F+'default.txt') if l.strip()]) if os.path.exists(F+'default.txt') else 0}
 def sampler():
     """once a minute: keep a load history for the page; every 20 minutes: a fresh leaderboard"""
@@ -365,6 +416,9 @@ class H(BaseHTTPRequestHandler):
         if u.path=='/join.sh': return self.out(200,JOIN.replace('__M__',host).replace('__T__',TOKEN).replace('__K__','pc'),'text/x-shellscript')
         if u.path=='/bundle.tgz': return self.out(200,bundle(),'application/gzip')
         if u.path=='/worker.py': return self.out(200,open(HERE+'/worker.py').read())
+        if u.path.startswith('/eng/') and u.path.endswith('.cpp'):      # test bench: the source of an engine variant, built by the worker for its own processor
+            f=F+'eng/'+''.join(c for c in u.path[5:-4] if c.isalnum() or c=='_')+'.cpp'
+            return self.out(200,open(f,'rb').read()) if os.path.exists(f) else self.out(404,'no such engine\n')
         if u.path=='/status':
             with L: w=dict(W); j=dict(JOBS)
             q=len([l for l in open(F+'queue.txt') if l.strip()]) if os.path.exists(F+'queue.txt') else 0

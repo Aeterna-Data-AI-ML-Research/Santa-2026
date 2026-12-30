@@ -19,7 +19,7 @@ def to_prog(p,vals,secs,seed):       # annealing scheduler: order and recipes un
     return q if is_valid(p,q) else None
 FRESH={}; F={}; NEAREST={}; J=int(os.environ.get('JOBS',os.cpu_count())); pool=ThreadPoolExecutor(J)
 PLANS={'8-6-3':((8,3,1),(6,1,1),(3,1,2)),'4-4-2':((4,1,2),(4,1,2),(2,1,2)),'12-4-2':((12,2,.5),(4,1,1.5),(2,1,4)),'single':((1,1,20),)}   # (runs, kept, units of time); 20 units in all
-QUEUE=[]; LOCK=threading.Lock(); HIS=float(os.environ.get('HIS',HIS)); LOS=float(os.environ.get('LOS',LOS))
+QUEUE=[]; WON=set(); FOLLOW=int(os.environ.get('FOLLOW',3)); LOCK=threading.Lock(); HIS=float(os.environ.get('HIS',HIS)); LOS=float(os.environ.get('LOS',LOS))
 def report(k,vals,tag):              # schedule and referee a shorter value set, then print the program at once
     p=P[k]
     if len(vals)>=BEST[k]: return
@@ -27,6 +27,8 @@ def report(k,vals,tag):              # schedule and referee a shorter value set,
     if q and len(q)<BEST[k]:
         with LOCK:
             print('WIN',k,BEST[k],len(q),tag,flush=True); print('PROGRAM',json.dumps({'id':k,'old':BEST[k],'new':len(q),'p':q},separators=(',',':')),flush=True); BEST[k]=len(q)
+            if FOLLOW>0:      # 30 Dec: a fresh record pays again when reheated at once (farm, 28-29 Dec: 24 shorter sets per 100 CPU h on fresh own records against 5 on records never improved): the next FOLLOW runs go to this puzzle, from the new set
+                POOL[k]=[list(vals)]; WON.add(k); QUEUE[:0]=[k]*max(0,FOLLOW-QUEUE.count(k)); print('follow',k,'queued',QUEUE.count(k),flush=True)
     elif not q: print('UNFIT',json.dumps({'id':k,'n':len(vals),'best':BEST[k],'vals':vals},separators=(',',':')),flush=True)
 def feed(k,v):
     p=P[k]; t=sorted(p.targets); return ' '.join(map(str,[k,p.limit,len(p.starts),*p.starts,len(t),*t,len(v),*v,0]))+'\n'
@@ -47,13 +49,13 @@ def slow(n):                         # one slow cooling run from scratch per cor
     while True:
         with LOCK:
             if not QUEUE: return
-            k=QUEUE.pop(0)
+            k=QUEUE.pop(0); fu=k in WON
         left=END-time.time()-240*(SCALE>99); secs=left if RUNS<=1 else min(left,3600*HOURS/RUNS-60*(SCALE>99))
         if secs<(.55*(3600*HOURS/RUNS-60) if SCALE>99 else 2): return
         b=BEST[k]; v=r.choice(POOL[k]); w=width(k,v); t0=time.time()
         inp=feed(k,v)
-        q=subprocess.Popen([f'./eng{w}',str(round(secs*CPUF)),str(r.randrange(10**9)),str(HIS),str(LOS),'.8',str(b),'10','0'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True,env={**os.environ,**OPT})
-        q.stdin.write(inp); q.stdin.close(); s0=None; tr=[]; stop=''; won=False
+        q=subprocess.Popen([f'./eng{w}',str(round(secs*CPUF)),str(r.randrange(10**9)),str(HIS),str(LOS),'.8',str(b),'10','0'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True,env={**os.environ,**OPT,**({'VSA_SCAP':str(SCAPS[k])} if k in SCAPS else {})})
+        q.stdin.write(inp); q.stdin.close(); s0=None; tr=[]; stop=''; won=False; ev=0
         for l in q.stdout:
             a=l.split()
             if l[:2]=='V ' and int(a[2])<BEST[k]: won=True; report(k,list(map(int,a[3:])),f'slow {round(secs)} s')
@@ -62,11 +64,15 @@ def slow(n):                         # one slow cooling run from scratch per cor
                 if not won and not stop and ((len(tr)==8 and d>A40) or (len(tr)==12 and d>A60)): stop='stopped at %d%% %+.1f'%(5*len(tr),d); q.terminate()   # far above the record at 40% or 60% of the time: the end is predictable (correlation .65 and .84), so the time goes to the next puzzle
                 if len(tr)%4==0: print('trace',k,b,'s %.2f above record %+.1f'%tr[-1],'at %.2f h'%((time.time()-t0)/3600),flush=True)
             elif l[:2]=='S ': s0=(int(a[2]),list(map(int,a[3:])))
+            elif l[:2]=='E ' and ' ev ' in l: ev=int(l.split(' ev ')[1].split()[0])      # 30 Dec: search steps of the run, to compare Kaggle's speed with the home machines
+            elif l[:3]=='LA ': print('la',k,l.strip(),flush=True)
+            elif l[:3] in ('DP ','DW ','DQ '): print('dp',k,l.strip(),flush=True)
         q.wait(); m=s0[0] if s0 else 999
         if stop: print('run',k,b,stop,'wall',round(time.time()-t0),flush=True); continue
-        print('run',k,b,'slow single up',OPT['VSA_UP'],2,1,'start',len(v),'unit',round(secs/20),'ms 50 hi',HIS,'lengths',[m],'min',m,'wall',round(time.time()-t0),flush=True)
+        print('runf' if fu else 'run',k,b,'slow single up',OPT['VSA_UP'],2,1,'start',len(v),'unit',round(secs/20),'ms 50 hi',HIS,'lengths',[m],'min',m,'ev',ev,'wall',round(time.time()-t0),flush=True)
         if s0 and m<=b+6: print('END_SET',json.dumps({'id':k,'n':m,'vals':s0[1]},separators=(',',':')),flush=True)
 OPT={'VSA_NM':'600','VSA_STAGE':'1','VSA_MS':'50','VSA_RL':'0','VSA_UP':'.6','VSA_PW':'2','VSA_CY':'1','VSA_TR':'1',**XOPT}
+SCAPS=OPT.pop('SCAPS',{})   # 29 Dec: per-puzzle cap on the number of values of up to 20 bits (engine option VSA_SCAP), for the base-economy test
 A40=float(os.environ.get('A40',OPT.pop('A40',14.5))); A60=float(os.environ.get('A60',OPT.pop('A60',6))); QUEUE+=ORDER; print('queue',QUEUE,'cores',J,flush=True)
 CPUF=float(os.environ.get('CPUF',.97))   # the engine counts CPU time; keep a margin for shared cores
 if os.environ.get('PGO'):

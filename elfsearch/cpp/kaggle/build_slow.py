@@ -13,13 +13,14 @@ def weight(k): return 0 if k not in ST else ((min(3,G0[k]) if len(B[k])>60 else 
 def weight_old(k): return min(3,G0.get(k,0))+(.7 if len(B[k])<len(OLD[k]) else 0)+(base(len(B[k])) if k in RG else 0)
 CFG=json.loads(open(os.environ['PLAN']).read())   # {"order":[[ids of notebook 1],..], "his":..,"los":..,"runs":..,"opt":{..}}
 files={'elfsearch/__init__.py':'','engine.cpp':open(CPP+'/'+os.environ.get('ENG','vsa')+'.cpp').read(),'sched.cpp':open(CPP+'/sched.cpp').read(),**{f'elfsearch/{m}.py':open(f'{E}/{m}.py').read() for m in ('core','valueset','schedule')}}
-for q,ids in enumerate(CFG['order']):
-    enc={}
+NB0=int(os.environ.get('NB0',0))   # 30 Dec: notebooks 5..8 (user: "Create them"): NB0=4 numbers the plan's lists 5,6,7,8; number 4 stays the value-set annealer notebook
+for q0,ids in enumerate(CFG['order']):
+    q=q0+NB0; enc={}
     for k in dict.fromkeys(ids):
         cur=[x for x in dict.fromkeys(replay(P[k],B[k])) if x not in P[k].start_set]; v=[cur] if CFG.get('reheat') else [cur]+RG.get(k,[])[:4]; u=list(dict.fromkeys(x for z in v for x in z)); ix={x:i for i,x in enumerate(u)}
         enc[k]=[len(B[k]),1,u,[[ix[x] for x in z] for z in v],1,[1]*len(v),0]
     blob=base64.b64encode(gzip.compress(json.dumps(enc,separators=(',',':')).encode(),9,mtime=0)).decode()
     src=f'"""Santa 2026: our value-set annealer, slow cooling from scratch, part {q+1}. Rebuild idea with near-miss products credited to fleongg; the code is our own."""\nFILES={files!r}\nPOOL={blob!r}\nHOURS={float(sys.argv[1])}\nORDER={ids!r}; HIS={CFG["his"]}; LOS={CFG["los"]}; RUNS={CFG["runs"]}; XOPT={CFG["opt"]!r}\n'+open(H+'/search_body_slow.py').read()
     D=f'{H}/'+os.environ.get('OUT','slow')+f'{q+1}'; os.makedirs(D,exist_ok=True); open(D+'/run.py','w').write(src)
-    json.dump({**KB,'is_private':True,'id':f'moranzavdi/santa-2026-engine-search-{q+1}' if q<3 else KB['id'],'title':f'Santa 2026 Engine Search {q+1}' if q<3 else KB['title'],'dataset_sources':[]},open(D+'/kernel-metadata.json','w'),indent=1)
+    json.dump({**KB,'is_private':True,'id':f'moranzavdi/santa-2026-engine-search-{q+1}' if q!=3 else KB['id'],'title':f'Santa 2026 Engine Search {q+1}' if q!=3 else KB['title'],'dataset_sources':[]},open(D+'/kernel-metadata.json','w'),indent=1)
     print(D[-7:],'bytes',len(src),'runs',ids)
