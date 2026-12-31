@@ -203,6 +203,7 @@ md("## Credits\n\nPublic starting programs, with thanks to everyone whose work i
    "* [Santa 2026 triwalk live annealing](https://www.kaggle.com/code/gamerdsinghvi/santa-2026-triwalk-live-annealing-lb-123-887) by gamerdsinghvi\n"
    "* [Long GPU walks from other lineages](https://www.kaggle.com/code/xaxipirulazo/santa-2026-long-gpu-walks-from-other-lineages) by xaxipirulazo\n"
    "* [Public frontier](https://www.kaggle.com/code/ozertuu/santa-2026-public-frontier-lb-123-898) by ozertuu\n"
+   "* [2026santakaggle](https://github.com/PGKM16/2026santakaggle) by PGKM16: shorter programs taken from data/best.csv of its branches, first on 30 Dec (68 puzzles; commits fe2c71b, 5489fe2, e950a41, bee4184) and re-checked every 12 hours since\n"
    "* [Santa 2026 Frontier Programs](https://www.kaggle.com/datasets/ishankarnick/santa-2026-frontier-programs) by ishankarnick, with the original authors listed there\n\n"
    "Per-puzzle lengths published by pawekonrad, yashashmathur01, liuzewen123, englishpatient and mfurkanyumsak show where shorter programs exist. "
    "**Ideas.** The engine code here was written from scratch, but it builds on published ideas: "
@@ -221,8 +222,11 @@ cells_hash = lambda f: hashlib.sha256(json.dumps([''.join(c['source']).strip() f
 if a.push:
     # never overwrite edits made on Kaggle since our last push, and keep the visibility chosen there
     K = glob.glob(os.path.expanduser('~/Library/Python/*/bin/kaggle'))[0]; tmp = tempfile.mkdtemp(dir=H)
-    subprocess.run([K, 'kernels', 'pull', SLUG, '-p', tmp, '-m'], capture_output=True, text=True)
-    live = [f for f in glob.glob(tmp + '/*.ipynb') if not os.path.basename(f).startswith('._')]
+    for _try in range(4):      # a pull that returns nothing (seen on 30 Dec 19:20) is tried again before giving up
+        subprocess.run([K, 'kernels', 'pull', SLUG, '-p', tmp, '-m'], capture_output=True, text=True)
+        live = [f for f in glob.glob(tmp + '/*.ipynb') if not os.path.basename(f).startswith('._')]
+        if live: break
+        __import__('time').sleep(20)
     if not live: sys.exit('could not read the live notebook; not pushing')
     state = os.path.join(H, 'last_push.txt'); known = open(state).read().split() if os.path.exists(state) else []
     if cells_hash(live[0]) not in known: sys.exit(f'the live notebook has edits this generator does not know about; compare {live[0]} first')

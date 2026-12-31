@@ -154,12 +154,33 @@ def job(name,slots,wver=''):
             w=staged.width(n)
         fj=None
         if 'feed' in opt:      # test bench: a prepared input line (farm/feeds/NAME.txt, e.g. the union of two value sets); b= sets the engine's 'best'; raw=1 = the result is logged only, never fitted
+            if 'b' in opt and int(opt['b'])>b: log('stale',k,'feed line for length',opt['b'],'dropped: the record is',b); return {'wait':1}      # 31 Dec: a prepared start that is now LONGER than the record never wins (1 of 90 at +1, 0 of 84 at +2/+3)
             lfeed=open(F+'feeds/'+''.join(c for c in opt['feed'] if c.isalnum() or c in '_-')+'.txt').read().strip(); t=lfeed.split(); ns=int(t[2]); nt=int(t[3+ns]); nv=int(t[4+ns+nt]); n=nv+ns+60; b=int(opt.get('b',b)); fj=True
             if n>440: return {'wait':5}
             w=3 if n<=192 else 4 if n<=256 else 5 if n<=320 else 6 if n<=384 else 7
         xenv=dict(x.split(':',1) for x in opt['env'].split('+') if ':' in x) if 'env' in opt else {}      # test bench: extra engine options, env=VSA_LA:1+VSA_LAN:4
         W[name]['jobs']+=1; JOBS[N[0]]={'id':k,'name':name,'t0':time.time(),'best':b,'secs':secs,'seed':seed,'pct':0,'above':None,'beat':time.time(),'pool':len(pool),'tag':('pool ' if pool else '')+('long ' if secs>10000 else '')+' '.join('%s=%s'%i for i in sorted(opt.items())),**({'lns':{'keep':lm['keepvals'],'rec':len(B[k])}} if lm else {}),**({'st1':sj} if sj else {})}; save()
         return {'ver':VER,'update':os.path.exists(F+'force_update') and wver!=VER,'job':N[0],'id':k,'w':w,'argv':[secs,seed,hi,lo,.8,b,10,.3 if pool else 0],'env':{**(dict(ENV,VSA_UP=opt['up']) if 'up' in opt else ENV),**xenv},**({'eng':''.join(c for c in opt['eng'] if c.isalnum() or c=='_')} if 'eng' in opt else {}),'feed':(lfeed+'\n') if (lm or sj or fj) else feed_x(p,v,pool),'pool':len(pool),'best':b,'a40':float(opt.get('a40',17)),'a60':float(opt.get('a60',8))}
+def chain_step(k,b,s,r,n):
+    """31 Dec, test bench: CHAINED WALKS (queue option chain=N). Another lineage's equal-length program that shares under 60 % of the values with our record wins 24 % of
+    reheats; near relatives (60 %+ shared) win none. A 300 s walk comes back to record length in about 4 of 10 tries and keeps about 88 % of the values, so N walks in a
+    row, each from the last equal-length end state, should reach a FAR state of our own. A walk that does not come back is tried again (try= counts all walks, limit 60).
+    At 5 links left and at the end the state is saved and standard reheats from it are queued (bench cw, arms far5 / far10). Every link is logged to farm/chain.jsonl."""
+    tag=str(r.get('tag','')); tm=re.search(r'\btry=(\d+)',tag); tries=int(tm.group(1)) if tm else 0; p=P[k]; fn='cw_%s_%d'%(k[-4:],b)
+    if b!=len(rd(LIVE+'best.csv')[k]): log('chain',k,'ended: the record changed'); return
+    lines=[]
+    if len(s)>3 and s[2].isdigit() and int(s[2])==b and not r.get('stop') and all(x.isdigit() for x in s[3:]):
+        v=[int(x) for x in s[3:] if int(x) not in p.start_set]; ss=list(p.starts); tt=list(p.targets); n-=1
+        txt="%s %s %d %s %d %s %d %s\n"%(p.id,p.limit,len(ss),' '.join(map(str,ss)),len(tt),' '.join(map(str,tt)),len(v),' '.join(map(str,v)))
+        open(F+'feeds/'+fn+'.txt','w').write(txt); open(F+'chain.jsonl','a').write(json.dumps({'id':k,'b':b,'left':n,'try':tries,'vals':v})+'\n')
+        if n in (5,0):
+            arm='far5' if n else 'far10'; open(F+'feeds/'+fn+'_'+arm+'.txt','w').write(txt)
+            lines+=['%s 2200 a40=99 a60=99 hi=0.68 lo=0.25 up=.0375 bench=cw arm=%s feed=%s_%s b=%d eng=el1'%(k[-4:],arm,fn,arm,b)]*(2 if n else 3)
+    if n>0 and tries<60: lines=['%s 300 a40=99 a60=99 hi=0.68 lo=0.25 up=.0375 bench=cw arm=walk chain=%d try=%d eng=el1 %s'%(k[-4:],n,tries+1,('feed=%s b=%d'%(fn,b)) if os.path.exists(F+'feeds/'+fn+'.txt') else 'rec=1')]+lines
+    elif n>0: log('chain',k,'gave up after',tries,'walks with',n,'links left')
+    if lines:
+        with L:
+            q=open(F+'queue.txt').read() if os.path.exists(F+'queue.txt') else ''; open(F+'queue.tmp','w').write('\n'.join(lines)+'\n'+q); os.replace(F+'queue.tmp',F+'queue.txt')
 def result(r,name):
     k=r['id']; b=int(r['best']); v=[l for l in r.get('v',[]) if l[:2]=='V ' and l.split()[1]==k and all(t.lstrip('-').isdigit() for t in l.split()[2:])][:40]
     s=r.get('s','').split(); m=min([int(l.split()[2]) for l in v]+([int(s[2])] if len(s)>3 and s[2].isdigit() else [])+[999])
@@ -172,6 +193,11 @@ def result(r,name):
             if o: JOBS.pop(o[0][1])
         save()
     log('run',k,b,(r.get('stop') or 'end %+d'%(m-b))+(' ['+r['tag']+']' if r.get('tag') else ''),'seed',r.get('seed'),'wall',r.get('wall'),str(r.get('tr',''))[:90],'@'+name)
+    if RESEARCH and len(s)>3 and s[2].isdigit() and int(s[2])==b and not r.get('stop') and all(x.isdigit() for x in s[3:]): open(F+'ends0.jsonl','a').write(json.dumps({'id':k,'b':b,'tag':r.get('tag'),'seed':r.get('seed'),'vals':list(map(int,s[3:]))})+'\n')      # 31 Dec, test bench: the run's first equal-length state of its cooled half is kept, to test own end states as fresh starting points (scratchpad mkown0.py)
+    _cm=re.search(r'\bchain=(\d+)',str(r.get('tag',''))) if RESEARCH else None
+    if _cm:
+        try: chain_step(k,b,s,r,int(_cm.group(1)))
+        except Exception as e: log('chain',k,'error',str(e)[:120])
     if r.get('x'): log('x',k,'job',r.get('job'),('['+str(r.get('tag'))+']') if r.get('tag') else '',' | '.join(str(l)[:170] for l in r['x'][:3]),'@'+name)
     if 'raw=1' in str(r.get('tag','')): return
     sj=(jb or {}).get('st1')

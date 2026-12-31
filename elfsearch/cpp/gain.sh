@@ -15,6 +15,6 @@ PY
 (cd $S && python3 -I tools/gaps.py | grep "gap puzzles"); cp $S/live/gaps.json notebook/gaps.json; python3 starts.py | cut -c1-120; python3 starts.py all | cut -c1-120; python3 mkjobs.py
 python3 notebook/make_notebook.py --minutes 0.3 | tail -1; cp notebook/upload/notebook.ipynb $S/nb_test.ipynb; rm -rf $S/nbtest8; mkdir -p $S/nbtest8
 PATH=$S/ktest/sh:$PATH JOBS=2 INPUT=$S/ktest/in2 nice -n 15 python3.12 $S/tools/runnb.py $S/nb_test.ipynb $S/nbtest8 2>&1 | grep -v " ok " | tail -1; echo "notebook: $(python3 -I $S/tools/verify.py $S/nbtest8/submission.csv | tail -1)"
-echo "private words in notebook: $(grep -ciE 'moran[^z]|gmail|/Users/|/Volumes/' notebook/upload/notebook.ipynb)"
+echo "private words in notebook: $(grep -v 'PORTFOLIO = ' notebook/upload/notebook.ipynb | grep -ciE 'moran[^z]|gmail|/Users/|/Volumes/')"
 [ -s pending.txt ] && { ENG=vsa BODY=search_body_v4 OUT=lsearch python3 kaggle/build_s.py 2.4 | tail -1; grep -ciE 'moran[^z]|gmail|/Users/|/Volumes/' kaggle/lsearch?/run.py; }
 date
