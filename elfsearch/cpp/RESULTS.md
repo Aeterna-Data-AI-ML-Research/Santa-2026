@@ -140,7 +140,7 @@ Round 38, the last round on the old pool (ended 20:35): standard notebooks 0 win
 
 Round 39 was built on the new pool at 20:39 and all four notebooks were pushed: 64 records, none worn (28 with a first-run rate of about 8 %, 14 at about 3.3 %, 22 at about 3.1 %; tries at the current length 0 to 5). Notebooks 1-3 run them twice (128 runs), notebook 4 runs descent (32 runs).
 
-Outcome: see the round 39 line at the end of this section when it is in (about 02:00 on 1 Jan).
+Outcome, round 39 (ended 01:40 on 1 Jan): SUCCESS so far, on small numbers. Standard notebooks on the new pool: 2 records in 96 runs (0150 149 to 148, 0012 158 to 157; 35 level, 28 at +1, 31 higher). The old pool gave 0 records in 177 standard runs over rounds 37 and 38. Two against none is a one-in-eight chance result, so rounds 40 and 41 (same pool rule) have to confirm it. Descent notebook: 0 steps down in 32 runs this round. Score after the round: 123,164.
 
 ### 4. Bench capacity: SUCCESS (back to full; measured, not fixed by us)
 
@@ -208,7 +208,7 @@ Final verdict on seed insertion: the mechanism is real, and on an unworn start f
 |---|---|---|
 | 1 | Which records get the run time | FAIL: no new predictor |
 | 2 | More starts from another lineage | FAIL: supply exhausted |
-| 3 | Kaggle round pool | APPLIED: round 39 runs 64 unworn records; outcome when it ends |
+| 3 | Kaggle round pool | SUCCESS so far: 2 records in 96 runs in round 39, against 0 in 177 on the old pool |
 | 4 | Bench capacity | SUCCESS: 17 of 17 slots at full speed |
 | 5 | Kick variants | FAIL: kick closed; seed insertion real but no gain on our own records |
 
