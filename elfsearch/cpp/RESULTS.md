@@ -136,7 +136,11 @@ Change: only the first 200 bench lines (what the bench reaches during one round)
 
 Expected effect by today's own table (runs 1-5 at a length win about 3 % per run, runs 6-9 about 1.9 %): roughly one and a half times the wins per round on the standard notebooks. Round layout from round 39: notebooks 1-2 standard on the new pool, notebook 3 base kick, notebook 4 descent.
 
-Outcome: see the round 39 line at the end of this section when it is in.
+Round 38, the last round on the old pool (ended 20:35): standard notebooks 0 wins in 50 runs (7 level, 22 at +1, 21 higher); kick notebook 0 wins in 24; descent notebook 6 steps down in 32 runs, one of them a real record (0150, 150 to 149).
+
+Round 39 was built on the new pool at 20:39 and all four notebooks were pushed: 64 records, none worn (28 with a first-run rate of about 8 %, 14 at about 3.3 %, 22 at about 3.1 %; tries at the current length 0 to 5). Notebooks 1-3 run them twice (128 runs), notebook 4 runs descent (32 runs).
+
+Outcome: see the round 39 line at the end of this section when it is in (about 02:00 on 1 Jan).
 
 ### 4. Bench capacity: SUCCESS (back to full; measured, not fixed by us)
 
@@ -176,3 +180,36 @@ New lead found on the way, SEED INSERTION (`scratchpad_tools/seedtest.py`, `seed
 | Can the right seed be ranked in advance? | score = program values that can be rebuilt in one step from the seed | 19,000-35,000 candidates per program; about 750 have a score of 1 or more and hold 5 of the 11 winning seeds; 6 winning seeds score 0 |
 
 Reading: the mechanism is real, the ranking is weak. Real test started 19:42: scan every candidate with a score of 1 or more (4 s each) on one start known to be improvable and on four worn records. Result below when it is in.
+
+Seed scan, first real test (31 Dec 19:42 to 21:04; every candidate with a score of 1 or more, 4 s each, about 0.85 CPU-hours per program):
+
+| Program | Seeds scanned | Wins | Seeds absorbed at no cost |
+|---|---|---|---|
+| 0632, a start known to be improvable | 789 | 2 (two seeds that the earlier test did not have) | 204 (26 %) |
+| 0900, worn record | 679 | 0 | 65 (10 %) |
+| 0483, worn record | 766 | 0 | 48 (6 %) |
+| 0239, worn record | 660 | 0 | 46 (7 %) |
+| 0551, worn record | 756 | 0 | 41 (5 %) |
+
+Verdict so far: PARTLY. On the improvable start the scan costs about 0.45 CPU-hours per win, against about 2.7 for plain runs on such starts (one program only). On worn records: 0 wins in 2,861 seeds. It does not open worn records. Two follow-ups started 21:06: the scan on the ten most recently improved live records, and the share of absorbed seeds (26 % against 5-10 % above) as a sign of an improvable program.
+
+Seed scan, follow-ups (31 Dec 21:06 to 22:23): FAIL on our own records.
+
+| Test | Result |
+|---|---|
+| Scan (score 2 or more, 4 s per seed) on the ten most recently improved live records | 0 wins in 1,925 seeds (2.1 CPU-hours); 1-8 % of seeds absorbed at no cost |
+| Share of absorbed seeds as a sign of an improvable program (60 sampled seeds each) | 12 programs that were later improved: median 7.5 of 60; 12 worn records: median 4 of 60; the two groups overlap almost fully |
+
+Final verdict on seed insertion: the mechanism is real, and on an unworn start from another lineage the scan found 2 wins in 0.9 CPU-hours. On our own records, fresh or worn, it found 0 wins in 4,786 seeds (5.3 CPU-hours), and the absorbed share does not rank records. Not rolled out to the other machines. Kept as a tool (`scratchpad_tools/seedscan.py`) for the day a new equal-length program of another lineage appears: one scan costs under one CPU-hour.
+
+### Summary of the five items
+
+| # | Item | Verdict |
+|---|---|---|
+| 1 | Which records get the run time | FAIL: no new predictor |
+| 2 | More starts from another lineage | FAIL: supply exhausted |
+| 3 | Kaggle round pool | APPLIED: round 39 runs 64 unworn records; outcome when it ends |
+| 4 | Bench capacity | SUCCESS: 17 of 17 slots at full speed |
+| 5 | Kick variants | FAIL: kick closed; seed insertion real but no gain on our own records |
+
+Score during the run: 123,173 to 123,167 (0150 from the descent notebook, the rest from follow-ups on records that public files had just made shorter).
