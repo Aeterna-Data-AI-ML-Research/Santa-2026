@@ -63,10 +63,10 @@ for k in sorted(B):
     cand[d].append((runs['dz_%s_%d' % (k[-4:], L)], k, min(L, len(v)), v))
 order = []; starts = {}
 for r, k, bl, v in sorted(cand[0])[:4]: order += [k] * 4; starts[k] = [bl, v]
-for d in (1, 2, 3, 4):
-    for r, k, bl, v in sorted(cand[d], key=lambda x: (x[0], x[1])):
-        if len(order) >= RUNS: break
-        order.append(k); starts[k] = [bl, v]
+_q = {d: sorted(cand[d], key=lambda x: (x[0], x[1])) for d in (1, 2, 3, 4)}      # round robin over the gaps, fewest runs first (31 Dec 14:00, bench: ORIGINAL public programs
+while len(order) < RUNS and any(_q.values()):                                       # at +1 gave 0 of 9, at +2..+4 9 of 23, so the round must not be all +1)
+    for d in (1, 2, 3, 4):
+        if _q[d] and len(order) < RUNS: r, k, bl, v = _q[d].pop(0); order.append(k); starts[k] = [bl, v]
 _pf = S + 'plan_r%d_%d.json' % (N, Q)
 if len(order) < 8 and not DRY and os.path.exists(_pf) and 'starts' in json.load(open(_pf)): os.remove(_pf)      # no stale descent plan for this round
 if len(order) < 8: say('descent plan for round', N, ': too few starts (%d), notebook %d keeps the normal plan' % (len(order), Q)); sys.exit(0)
