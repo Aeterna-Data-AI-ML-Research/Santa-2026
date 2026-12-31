@@ -27,8 +27,10 @@ for f in glob.glob(S+'r[0-9]*logs/s*.txt')+glob.glob(S+'live/logs/s[1-8].txt'):
 for txt,n in list(saved.items())+[(x,n) for x,n in live.items() if x not in saved]:
     k,b=txt.split()[1:3]; tot[k]+=n
     if k in B and int(b)==len(B[k]): same[k]+=n
-for l in open(S+'farm/queue.txt'):
-    if l.strip(): busy.add('scored_'+l.split()[0])       # today's bench lines keep their puzzles
+BUSYN=int(open(S+'roundbusy').read().split()[0]) if os.path.exists(S+'roundbusy') else 1<<30   # 31 Dec 18:15: only the first BUSYN bench lines (what the bench reaches during the round) keep their puzzles; before, all 1,000+ queued lines did and Kaggle was left with 40 mostly worn records
+for _i,l in enumerate(l for l in open(S+'farm/queue.txt') if l.strip()):
+    if _i>=BUSYN: break
+    busy.add('scored_'+l.split()[0])
 def tier(k):   # 30 Dec 15:20, from yield4.py / yield5.py (home runs): 100-119 steps never wins (0 of 122) -> left out; 6+ runs at the current length 1.4%;
     L=len(B[k]); n=same[k]   # 160+ with under 6 runs 8%; 140-159 with under 3 runs 6.7%, with 3-5 runs 3.3%; 120-139 3.1%
     if MODE=='long': return 0 if L>=140 else 1

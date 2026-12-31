@@ -81,3 +81,75 @@ The Mac hunter (`hunt.py`, low priority, pauses when the user's own jobs need th
 
 - Round 6 (same setup as round 5) was started on Kaggle at 05:32 on 24 Dec and runs until about 11:30. Collect its logs with `livelog.sh` and merge any gains with `gain.sh`.
 - Gains per CPU-hour are the limit: about 1 per 17 h on Kaggle. Rounds should stay on arm B starts and 125+ puzzles. More ideas should be judged on `bed3.py` with three or more puzzle sets before they reach production.
+
+## 31 Dec: five improvements, executed one after another
+
+Each item states what was tried, the number that decided it, and SUCCESS or FAIL.
+
+### 1. Which records get the run time: FAIL (no new predictor), one side finding applied
+
+Goal: find a sign, visible before a run, that a record can still be improved, and give those records the run time.
+
+Data: 1,649 plain record-start runs (Kaggle rounds and home bench), grouped by puzzle and record length.
+
+| Candidate sign | Result | Verdict |
+|---|---|---|
+| Share of earlier runs that ended exactly level | all level 3 wins in 111 runs (2.7 %), rest 9 in 547 (1.6 %), one-sided p = 0.33 | not significant |
+| Mean end height of earlier runs | no trend (0.7 % to 2.8 % with no order) | no |
+| Equal-cost base moves kept in 60 s (new tool `bmrun.py tb=0.01`) | later improved programs median 30, worn records median 32.5 (18 each) | no |
+| Number of earlier runs at that length | runs 1-2: 3.4 %, runs 3-5: 2.9 %, runs 6-9: 1.9 % | already used by the round planner |
+
+Nothing beats the rule already in use (fresh and little-tried records first).
+
+Side finding, applied: the round planner kept every puzzle of the bench queue out of the Kaggle pool. The queue holds about 1,000 lines (30 hours of bench work), so Kaggle was left with 40 records, 33 of them worn. Now only the first 200 bench lines reserve their puzzle (scratchpad file `roundbusy`). The pool grows to 156 records and the 64 that a round runs hold 15 worn ones. By the measured rates that is about 3.6 % per run in place of 2.0 %. First round with it: 39 (result in item 3).
+
+Tools: `scratchpad_tools/softness.py`, `alloc1.py`, `softset.py`.
+
+### 2. More starts from another lineage: FAIL (supply is exhausted)
+
+Goal: more starts of the one kind that wins often. Equal-length programs of another lineage that share under 60 % of their values with our record won 10 of 41 runs (24 %).
+
+| Source of new starts | Result | Verdict |
+|---|---|---|
+| Public banks and pools, rescanned 31 Dec 18:08 (44,081 program rows, `bankscan.py`) | equal-length far starts at 120+ steps exist on 4 puzzles, all used already; 0 new | empty |
+| Running a used start again (bench arm eq1 a1) | 0 wins in 32 runs | a start wears out after its first runs |
+| Our own far states at record length, made by the base kick (bench kbe) | 0 wins in 14 runs | no |
+| Descent of longer public programs to record length (bench dz eq) | 0 wins in 6 runs; 11 of 77 descent runs went down one step, 2 puzzles reached record length | no win yet |
+| Our own walks back to record length (own0) | near relatives only (median 88 % shared) | no |
+
+Reading: a far start wins because another engine built it and ours looks at it with a fresh eye. A far state that our own engine produced has already been relaxed by that engine, so nothing is left in it. New supply can only come from outside: the 12-hourly check of the public repository and the public-file watch keep running, and records they make shorter get follow-up runs at once (3 wins in 20 such runs today).
+
+Left running: descent on one Kaggle notebook per round and 400 bench lines; they cost nothing extra and are the only open own source.
+
+### 3. The Kaggle round pool: APPLIED 31 Dec 18:15, outcome open until round 39 ends (about 02:15 on 1 Jan)
+
+Goal: stop spending Kaggle rounds on worn records. Round 37 ran 127 standard runs on the old pool: 0 wins (58 level, 40 at +1, 29 higher).
+
+Cause found in item 1: the planner excluded every puzzle that had a line anywhere in the bench queue, which left 40 records, 33 of them with 6 or more runs at their current length.
+
+Change: only the first 200 bench lines (what the bench reaches during one round) reserve their puzzle. Planner dry run for the same moment:
+
+| | Records in the pool | Of the records a round runs: worn (6+ runs) | Little-tried (under 6 runs) |
+|---|---|---|---|
+| Before | 40 | 33 of 40 | 7 |
+| After | 156 | 15 of 64 | 49 |
+
+Expected effect by today's own table (runs 1-5 at a length win about 3 % per run, runs 6-9 about 1.9 %): roughly one and a half times the wins per round on the standard notebooks. Round layout from round 39: notebooks 1-2 standard on the new pool, notebook 3 base kick, notebook 4 descent.
+
+Outcome: see the round 39 line at the end of this section when it is in.
+
+### 4. Bench capacity: SUCCESS (back to full; measured, not fixed by us)
+
+Goal: get the home bench back to its 17 slots. On the morning of 31 Dec the second Mac ran at about 6 % of its usual speed and its runs were thrown away by the weak-run guard.
+
+Measured with `scratchpad_tools/benchcap.py` at 18:10:
+
+| Machine | Slots | Runs in the last 2 hours | Flagged slow | Full-speed CPU-hours per hour |
+|---|---|---|---|---|
+| Second Mac | 10 | 41 | 0 | 9.7 |
+| Windows machine | 6 | 22 | 0 | 5.8 |
+| This Mac | 1 | 4 | 0 | 1.1 |
+
+The second Mac's slow runs stop at 13:00 (10 flagged between 12:00 and 13:59, none in 79 runs since 15:00). The heavy load on that machine ended by itself. The bench now delivers about 16.6 CPU-hours per hour against about 7 in the morning.
+
+What stays in place: the weak-run guard (a run at under a quarter of the machine's usual speed is discarded and its line goes back in the queue), so a slow spell costs time and no false results.
