@@ -5,7 +5,8 @@
 # fetch and merge newer public programs once (pubhour.sh, one pass), record, test the notebook, then publish and submit it at once (user rule of 27 Dec 07:53)
 S=/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad; cd /Volumes/pics/kaggle/santa/elfsearch/cpp; R=0
 late() { [ $(date +%s) -ge 1798416000 ]; }   # after 02:00 on 28 Dec the user allows another 80 submissions
-cap() { late && echo 160 || echo 80; }; gap() { cat $S/live/gap 2>/dev/null || echo 600; }   # seconds between submissions, so each budget lasts its part of the night
+cap() { cat $S/live/cap 2>/dev/null || echo 160; };   # 31 Dec: the allowance is read from scratchpad live/cap (250 since the user added 90 on 31 Dec)
+ gap() { cat $S/live/gap 2>/dev/null || echo 600; }   # seconds between submissions, so each budget lasts its part of the night
 tot() { python3 -I $S/tools/verify.py $S/live/best.csv | sed -n 's/^VALID \([0-9]*\).*/\1/p'; }
 echo "$(date +%H:%M) autopilot6 start, submitted $(cat $S/live/last_total), ready $(tot)"
 while [ $(date +%s) -lt $1 ]; do

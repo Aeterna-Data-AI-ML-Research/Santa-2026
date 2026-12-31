@@ -153,3 +153,26 @@ Measured with `scratchpad_tools/benchcap.py` at 18:10:
 The second Mac's slow runs stop at 13:00 (10 flagged between 12:00 and 13:59, none in 79 runs since 15:00). The heavy load on that machine ended by itself. The bench now delivers about 16.6 CPU-hours per hour against about 7 in the morning.
 
 What stays in place: the weak-run guard (a run at under a quarter of the machine's usual speed is discarded and its line goes back in the queue), so a slow spell costs time and no false results.
+
+### 5. The kick variants: FAIL for the kick itself; one new lead (seed insertion) under test
+
+Goal: make the base kick (ban a few shared values for the run, then cool) win more often than a plain run.
+
+| Variant | Test | Result | Verdict |
+|---|---|---|---|
+| Cool restart (0.40) after the kick | 300 s local, six records, 0 / 2 / 4 / 8 banned values | plain cool run: 4 of 6 level; 2 banned: 1 of 6 level; 4: 2 of 6; 8: 0 of 6; no win in 18 kick runs | FAIL |
+| Kick at full run length on Kaggle | round 38, notebook 3, 3 banned values, 24 runs | 0 wins, 5 level, 16 ended 2 or more above | FAIL |
+| Kick on the home bench | 600 s and 1,500 s runs | 0 wins in 41 runs | FAIL |
+| Aim the ban by value features | 13 exact wins: values the win removed against the other shared values | same targets served, size and depth (mean rank 41-45 %) | cannot be aimed |
+
+All kick wins remain the two on puzzle 0346 (156 to 155 to 153). The kick notebook is switched off from round 39 (scratchpad `roundkick` moved to `roundkick.off`); the engine code `vkb.cpp` stays.
+
+New lead found on the way, SEED INSERTION (`scratchpad_tools/seedtest.py`, `seedrank.py`, `seedtime.py`, `seedscan.py`):
+
+| Question | Test | Result |
+|---|---|---|
+| Is a win "one new value, then a short cold search"? | pin one of the win's own new values on the start program, cold anneal 0.35 to 0.25 for 20 s | shorter program in 11 of 247 cases (5 of 13 wins); random new values: 0 of 52. Greedy polish in place of the anneal: 0 of 247 |
+| How reliable is a winning seed? | the 11 winning seeds again, three random seeds each | 3 s: 5 of 33, 6 s: 7 of 33, 12 s: 10 of 33, 20 s: 12 of 33. Two seeds win every time, most win now and then |
+| Can the right seed be ranked in advance? | score = program values that can be rebuilt in one step from the seed | 19,000-35,000 candidates per program; about 750 have a score of 1 or more and hold 5 of the 11 winning seeds; 6 winning seeds score 0 |
+
+Reading: the mechanism is real, the ranking is weak. Real test started 19:42: scan every candidate with a score of 1 or more (4 s each) on one start known to be improvable and on four worn records. Result below when it is in.
