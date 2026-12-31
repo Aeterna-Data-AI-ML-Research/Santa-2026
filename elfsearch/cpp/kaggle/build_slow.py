@@ -12,7 +12,7 @@ use=lambda k:min(1,sum(x[2] for x in ST.get(k,[])))   # chance of a useful start
 def weight(k): return 0 if k not in ST else ((min(3,G0[k]) if len(B[k])>60 else .4) if k in KN else .035 if 125<=len(B[k])<=200 else .03 if 200<len(B[k])<=280 else .012 if 75<=len(B[k])<125 else 0)*(.4 if len(B[k])<125 else .5 if len(B[k])>=150 else 1)*(5 if k in ('scored_0016','scored_0079') else 1)*(.05+use(k))   # round 4: 95-124 gave 0 gains in 34 h, 150+ gave 2 in 6 h
 def weight_old(k): return min(3,G0.get(k,0))+(.7 if len(B[k])<len(OLD[k]) else 0)+(base(len(B[k])) if k in RG else 0)
 CFG=json.loads(open(os.environ['PLAN']).read())   # {"order":[[ids of notebook 1],..], "his":..,"los":..,"runs":..,"opt":{..}}
-files={'elfsearch/__init__.py':'','engine.cpp':open(CPP+'/'+os.environ.get('ENG','vsa')+'.cpp').read(),'sched.cpp':open(CPP+'/sched.cpp').read(),**{f'elfsearch/{m}.py':open(f'{E}/{m}.py').read() for m in ('core','valueset','schedule')}}
+files={'elfsearch/__init__.py':'','engine.cpp':open(CPP+'/'+CFG.get('eng',os.environ.get('ENG','vsa'))+'.cpp').read(),'sched.cpp':open(CPP+'/sched.cpp').read(),**{f'elfsearch/{m}.py':open(f'{E}/{m}.py').read() for m in ('core','valueset','schedule')}}
 NB0=int(os.environ.get('NB0',0))   # 30 Dec: notebooks 5..8 (user: "Create them"): NB0=4 numbers the plan's lists 5,6,7,8; number 4 stays the value-set annealer notebook
 for q0,ids in enumerate(CFG['order']):
     q=q0+NB0; enc={}

@@ -65,3 +65,11 @@ if os.path.exists(S+'rounddz'):      # 31 Dec: one notebook of the round runs th
         import subprocess
         _o=subprocess.run([sys.executable,'-I',S+'mkround_dz.py',str(N)],capture_output=True,text=True,timeout=900); print((_o.stdout+_o.stderr)[-700:])
     except Exception as e: print('descent plan failed:',e)
+if os.path.exists(S+'roundkick'):      # 31 Dec: notebooks of the round that run their records with the BASE KICK (engine vkb.cpp: a few shared values replaced and banned for the run, then the usual cooling). File content: NOTEBOOKS KICKS, e.g. "1,3 3". Kick runs are half as long and twice as many (a 300 s run on the Mac found 0346 156 -> 155 -> 153). A notebook that already has its own plan (descent) is left alone; any failure leaves the normal plan.
+    try:
+        _w=open(S+'roundkick').read().split(); _kk=_w[1] if len(_w)>1 else '3'; _b=json.load(open(S+'plan_r%s.json'%N))
+        for _q in [int(x) for x in _w[0].split(',')]:
+            _f=S+'plan_r%s_%d.json'%(N,_q)
+            if os.path.exists(_f): print('kick plan: notebook',_q,'already has its own plan'); continue
+            _l=_b['order'][_q-1]; json.dump(dict(_b,order=[_l+_l],runs=2*int(_b.get('runs',8)),eng='vkb',opt=dict(_b.get('opt',{}),VSA_KICK=_kk,VSA_KD='2',VSA_ED='2',VSA_KB='1')),open(_f,'w')); print('kick plan: round',N,'notebook',_q,'kicks',_kk,'runs',2*len(_l),'half length')
+    except Exception as e: print('kick plan failed:',e)
