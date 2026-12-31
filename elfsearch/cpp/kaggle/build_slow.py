@@ -17,8 +17,10 @@ NB0=int(os.environ.get('NB0',0))   # 30 Dec: notebooks 5..8 (user: "Create them"
 for q0,ids in enumerate(CFG['order']):
     q=q0+NB0; enc={}
     for k in dict.fromkeys(ids):
-        cur=[x for x in dict.fromkeys(replay(P[k],B[k])) if x not in P[k].start_set]; v=[cur] if CFG.get('reheat') else [cur]+RG.get(k,[])[:4]; u=list(dict.fromkeys(x for z in v for x in z)); ix={x:i for i,x in enumerate(u)}
-        enc[k]=[len(B[k]),1,u,[[ix[x] for x in z] for z in v],1,[1]*len(v),0]
+        cur=[x for x in dict.fromkeys(replay(P[k],B[k])) if x not in P[k].start_set]; v=[cur] if CFG.get('reheat') else [cur]+RG.get(k,[])[:4]; bl=len(B[k])
+        if k in CFG.get('starts',{}): bl,cur=CFG['starts'][k]; v=[cur]      # 31 Dec: descent start = another lineage's LONGER program, judged against its own length (scratchpad mkround_dz.py)
+        u=list(dict.fromkeys(x for z in v for x in z)); ix={x:i for i,x in enumerate(u)}
+        enc[k]=[bl,1,u,[[ix[x] for x in z] for z in v],1,[1]*len(v),0]
     blob=base64.b64encode(gzip.compress(json.dumps(enc,separators=(',',':')).encode(),9,mtime=0)).decode()
     src=f'"""Santa 2026: our value-set annealer, slow cooling from scratch, part {q+1}. Rebuild idea with near-miss products credited to fleongg; the code is our own."""\nFILES={files!r}\nPOOL={blob!r}\nHOURS={float(sys.argv[1])}\nORDER={ids!r}; HIS={CFG["his"]}; LOS={CFG["los"]}; RUNS={CFG["runs"]}; XOPT={CFG["opt"]!r}\n'+open(H+'/search_body_slow.py').read()
     D=f'{H}/'+os.environ.get('OUT','slow')+f'{q+1}'; os.makedirs(D,exist_ok=True); open(D+'/run.py','w').write(src)

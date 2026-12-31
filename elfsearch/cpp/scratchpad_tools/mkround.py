@@ -60,3 +60,8 @@ elif MODE=='long':
 else:
     A=pool[:128]; show('round-robin',A); json.dump(dict(base,runs=8,order=[A[q::4] for q in range(4)]),open(S+'plan_r%s.json'%N,'w'))
 print('round',N,'mode',MODE,'pool',len(pool))
+if os.path.exists(S+'rounddz'):      # 31 Dec: one notebook of the round runs the DESCENT of other lineages' longer programs (mkround_dz.py writes plan_rN_Q.json; any failure leaves the normal plan in place)
+    try:
+        import subprocess
+        _o=subprocess.run([sys.executable,'-I',S+'mkround_dz.py',str(N)],capture_output=True,text=True,timeout=900); print((_o.stdout+_o.stderr)[-700:])
+    except Exception as e: print('descent plan failed:',e)
