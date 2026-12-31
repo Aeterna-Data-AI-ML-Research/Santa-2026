@@ -4,8 +4,10 @@ import re, json, os, collections
 S = '/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
 PK = json.load(open(S + 'dz_pick.json')) if os.path.exists(S + 'dz_pick.json') else {}
 n = collections.Counter(); g = collections.Counter(); per = collections.defaultdict(list); eq = collections.defaultdict(list)
+WK = {(x[0], x[1], x[2]) for x in json.load(open(S + 'dz_weak.json'))} if os.path.exists(S + 'dz_weak.json') else set(); nweak = 0      # runs at a fraction of the worker's speed, found before the server marked them
 for l in open(S + 'farm/farm.log', errors='replace'):
     if ' run ' not in l[:12] or 'bench=dz' not in l: continue
+    if ' WEAK' in l or (l[:5], l.split()[2], (re.search(r'\[(.*?)\]', l) or [0, ''])[1]) in WK: nweak += 1; continue
     k = l.split()[2][-4:]; a = re.search(r'arm=(\w+)', l).group(1); e = re.search(r' end ([+-]\d+)', l)
     if not e: continue
     e = int(e.group(1))
@@ -22,3 +24,4 @@ print('puzzles started', len(per), '| with at least one step down', len(D), '| r
 for k in sorted(D): print('  %s start +%s: %s%s' % (k, PK.get('scored_' + k, ['', '?'])[1], ' '.join(D[k]), (' | runs from record length: ' + ' '.join('%+d' % x for x in eq[k])) if eq[k] else ''))
 ne = sum(len(v) for v in eq.values()); print('runs from record length (arm eq):', ne, '| wins', sum(x < 0 for v in eq.values() for x in v))
 gu = [l for l in open(S + 'farm/farm.log', errors='replace') if ' desc ' in l[:12] and 'gave up' in l]; print('branches that gave up:', len(gu))
+print('weak runs left out (a worker far below its usual speed):', nweak)

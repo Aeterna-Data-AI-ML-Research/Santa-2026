@@ -10,7 +10,7 @@ for l in open(S + '/farm/farm.log', errors='replace'):
     t = m.group(1)
     if p > '20:00' and t < '04:00': L = []
     p = t
-    if ' run ' in l[:12] and t >= since: L.append(l)
+    if ' run ' in l[:12] and t >= since and ' WEAK' not in l: L.append(l)
 n = collections.Counter(); w = collections.Counter(); wn = collections.Counter(); wl = collections.defaultdict(list)
 for l in L:
     a = re.search(r'arm=(\w+)', l); b = re.search(r'bench=(\w+)', l)

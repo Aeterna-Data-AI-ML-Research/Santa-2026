@@ -63,10 +63,11 @@ def reheat_job(hi=None):
         N[4]+=1; k='scored_'+e[N[4]%len(e)][-4:]
     return {'id':k,'vals':None,'from':0,'kind':'reheat','walk':True,'a40':99,'a60':99,**RH[hi or ('0.5' if N[2]%4==1 else '0.68')],**ex}      # walk: start from the last equal-length relative if there is one (2 wins of 2 steps in the first 21 such runs)
 LONGOK=False      # set True to hand out 14000 s runs again
-def next_id(cur=True):
+def next_id(cur=True,tail=False):
     """(id, seconds) from the queue file, else from the cycled default list, else None"""
     q=[l.split() for l in open(F+'queue.txt')] if os.path.exists(F+'queue.txt') else []; q=[x for x in q if x]
     qi=next((i for i,x in enumerate(q) if cur or not any(t.startswith('eng=') for t in x)),None)      # a worker on an older worker.py cannot build an engine variant: it takes the first line without eng=
+    if tail and qi is not None: qi=max([i for i,x in enumerate(q) if (cur or not any(y.startswith('eng=') for y in x)) and not any(y.startswith(('desc=','chain=','wk=')) for y in x)] or [qi])      # 31 Dec: a probe job for a machine that runs far below its usual speed is the LAST plain line; the front is kept for full-strength runs
     if qi is None and RESEARCH: return None
     if qi is not None:
         x=q.pop(qi); open(F+'queue.tmp','w').write('\n'.join(' '.join(y) for y in q)+('\n' if q else '')); os.replace(F+'queue.tmp',F+'queue.txt')
@@ -108,9 +109,11 @@ def job(name,slots,wver=''):
         if wver!=VER and os.path.exists(F+'force_update'): return {'update':True,'wait':60}      # also a worker too old to report its version: it must update before it gets a job (a job sent along with the update order was dropped)
         if RESEARCH and not (os.path.exists(F+'queue.txt') and open(F+'queue.txt').read().strip()): return {'wait':60}      # test bench: an empty queue means idle
         if name.startswith('aws') and AWSEND and AWSEND-time.time()<900: return {'wait':600}      # 29 Dec: checked before a queue line is taken (41 queued lines were lost to this at 09:50)
+        _slow=bool(RESEARCH and time.time()-W[name].get('weakt',0)<5400)
+        if _slow and sum(1 for d in JOBS.values() if d.get('name')==name and time.time()-d.get('t0',0)<7200)>=1: return {'wait':300}      # 31 Dec: weak machine = one probe job at a time
         s2=take_stage2() if not (RESEARCH or (END and END-time.time()<1500)) else None
         if not s2:
-            x0=next_id(wver==VER)
+            x0=next_id(wver==VER,_slow)
             if x0 and x0!=('reheat',) and name.startswith('aws') and AWSEND and AWSEND-time.time()<8000 and 'big' not in x0[3]: x0=('reheat',)      # too little time left on the rented machine for a from-scratch run: reheat instead
             if x0==('reheat',) and RESEARCH: return {'wait':60}
             if x0==('reheat',): s2=reheat_job(); x0=None
@@ -159,7 +162,7 @@ def job(name,slots,wver=''):
             if n>440: return {'wait':5}
             w=3 if n<=192 else 4 if n<=256 else 5 if n<=320 else 6 if n<=384 else 7
         xenv=dict(x.split(':',1) for x in opt['env'].split('+') if ':' in x) if 'env' in opt else {}      # test bench: extra engine options, env=VSA_LA:1+VSA_LAN:4
-        W[name]['jobs']+=1; JOBS[N[0]]={'id':k,'name':name,'t0':time.time(),'best':b,'secs':secs,'seed':seed,'pct':0,'above':None,'beat':time.time(),'pool':len(pool),'tag':('pool ' if pool else '')+('long ' if secs>10000 else '')+' '.join('%s=%s'%i for i in sorted(opt.items())),**({'lns':{'keep':lm['keepvals'],'rec':len(B[k])}} if lm else {}),**({'st1':sj} if sj else {})}; save()
+        W[name]['jobs']+=1; JOBS[N[0]]={'id':k,'name':name,'t0':time.time(),'best':b,'secs':secs,'seed':seed,'pct':0,'above':None,'beat':time.time(),'pool':len(pool),'tag':('pool ' if pool else '')+('long ' if secs>10000 else '')+' '.join('%s=%s'%i for i in sorted(opt.items())),**({'lns':{'keep':lm['keepvals'],'rec':len(B[k])}} if lm else {}),**({'st1':sj} if sj else {})}; JOBS[N[0]]['tail']=_slow; save()
         return {'ver':VER,'update':os.path.exists(F+'force_update') and wver!=VER,'job':N[0],'id':k,'w':w,'argv':[secs,seed,hi,lo,.8,b,10,.3 if pool else 0],'env':{**(dict(ENV,VSA_UP=opt['up']) if 'up' in opt else ENV),**xenv},**({'eng':''.join(c for c in opt['eng'] if c.isalnum() or c=='_')} if 'eng' in opt else {}),'feed':(lfeed+'\n') if (lm or sj or fj) else feed_x(p,v,pool),'pool':len(pool),'best':b,'a40':float(opt.get('a40',17)),'a60':float(opt.get('a60',8))}
 def chain_step(k,b,s,r,n):
     """31 Dec, test bench: CHAINED WALKS (queue option chain=N). Another lineage's equal-length program that shares under 60 % of the values with our record wins 24 % of
@@ -219,7 +222,25 @@ def result(r,name):
             o=sorted((d['t0'],j) for j,d in JOBS.items() if d['name']==name and d['id']==k)
             if o: JOBS.pop(o[0][1])
         save()
-    log('run',k,b,(r.get('stop') or 'end %+d'%(m-b))+(' ['+r['tag']+']' if r.get('tag') else ''),'seed',r.get('seed'),'wall',r.get('wall'),str(r.get('tr',''))[:90],'@'+name)
+    weak=False; _sec=float((jb or {}).get('secs') or 0); _t=str(r.get('tag',''))
+    try:
+        _e=next((str(l) for l in r.get('x',[]) if str(l)[:2]=='E ' and ' ev ' in str(l)),None)
+        if RESEARCH and _e and _sec>=600 and 'bench=' in _t and not r.get('stop') and name in W:
+            with L:
+                _rt=int(re.search(r' ev (\d+)',_e).group(1))/_sec; _h=W[name].setdefault('evr',[]); _ref=sorted(_h)[int(len(_h)*.75)] if len(_h)>=12 else 0
+                weak=_ref>0 and _rt<.25*_ref
+                if weak: W[name]['weakt']=time.time()
+                else: _h.append(round(_rt)); del _h[:-200]; W[name].pop('weakt',None)
+    except Exception as e: log('weak',k,'check failed',str(e)[:80])
+    log('run',k,b,(r.get('stop') or 'end %+d'%(m-b))+(' WEAK' if weak else '')+(' ['+r['tag']+']' if r.get('tag') else ''),'seed',r.get('seed'),'wall',r.get('wall'),str(r.get('tr',''))[:90],'@'+name)
+    if weak and m>=b:      # 31 Dec: a nearly empty run tells nothing: the line goes back (front; a probe line to the end), no chain or descent step, no end state kept
+        _n=int((re.search(r'\bwk=(\d+)',_t) or [0,0])[1]); _tl=bool((jb or {}).get('tail')); _ln='%s %d %s'%(k[-4:],int(_sec),re.sub(r'\s*\bwk=\d+','',_t).strip())
+        if _tl or _n<2:
+            with L:
+                q=open(F+'queue.txt').read() if os.path.exists(F+'queue.txt') else ''; open(F+'queue.tmp','w').write((q+('' if q.endswith('\n') or not q else '\n')+_ln+'\n') if _tl else (_ln+' wk=%d\n'%(_n+1)+q)); os.replace(F+'queue.tmp',F+'queue.txt')
+        log('weak',k,'run at under a quarter of the usual speed of','@'+name,'| line put back at the',('end' if _tl else 'front') if (_tl or _n<2) else 'nowhere (third time)')
+        if r.get('x'): log('x',k,'job',r.get('job'),('['+_t+']') if _t else '',' | '.join(str(l)[:170] for l in r['x'][:3]),'@'+name)
+        return
     if RESEARCH and len(s)>3 and s[2].isdigit() and int(s[2])==b and not r.get('stop') and all(x.isdigit() for x in s[3:]): open(F+'ends0.jsonl','a').write(json.dumps({'id':k,'b':b,'tag':r.get('tag'),'seed':r.get('seed'),'vals':list(map(int,s[3:]))})+'\n')      # 31 Dec, test bench: the run's first equal-length state of its cooled half is kept, to test own end states as fresh starting points (scratchpad mkown0.py)
     _cm=re.search(r'\bchain=(\d+)',str(r.get('tag',''))) if RESEARCH else None
     if _cm:
