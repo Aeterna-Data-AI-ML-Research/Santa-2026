@@ -9,7 +9,7 @@ slow=lambda l:('bench=dz' in l and 'arm=eq' not in l) or 'bench=gr1 ' in l      
 def rate(l):
     k='scored_'+l.split()[0][-4:]; a=re.search(r'arm=(\w+)',l); a=a.group(1) if a else ''
     if 'bench=gap2 ' in l: return .06      # 1 Jan: a published length proves a shorter program; batch under test
-    if 'bench=f2 ' in l or ('bench=eq1' in l and a=='n1') or 'bench=ex1 ' in l: return .09      # new programs from another engine: first standard runs won 4 of 45 (Kaggle round 35)
+    if 'bench=f2 ' in l or ('bench=eq1' in l and a=='n1') or 'bench=ex1 ' in l or 'bench=gh1 ' in l: return .09      # new programs from another engine: first standard runs won 4 of 45 (Kaggle round 35)
     if 'feed=' in l: return .05 if a in ('s30','s60','far','mid','bank','n1','eq') else .005
     r=PR.get(k,.02)
     return r*(.5 if 'bench=h1' in l else 1)      # hot 1.2 runs were never better than standard

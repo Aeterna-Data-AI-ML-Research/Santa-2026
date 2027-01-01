@@ -284,3 +284,10 @@ Rule fixed before our run: polish only if at least 3 of 24 grown ends are within
 
 Read and not built: parallel tempering (two one-step gains, no control, settings not published), recombination of several programs by exact solvers (0 on 1,000 puzzles by another
 team, negative here too), deep rebuild on a GPU (5 wins in 68 runs of 15 islands x 1,800 s, far below a reheat per CPU hour; closed on CPU here), ranking filters, MAP-Elites, learned priors.
+
+## 1 Jan, 16:30: two more public repositories in the 12-hour check
+
+github.com/ppx16/santa2026-engines and github.com/codzze/santa-2026-elf-calculator are now read next to PGKM16/2026santakaggle (`ghmore.py`, `ghwatch2.sh`; data files only,
+nothing from them is run). First reading: 42,558 programs, 8,196 valid ones at our length, none shorter. Their best tables stand at 123,248 and 123,591 against our 123,138.
+Control: against our own table of 30 Dec the same check does find shorter programs (`--base=FILE`). Yield: 7 equal-length programs of another lineage
+(0037, 0038, 0157, 0290, 0508, 0653, 0860) -> bench batch `gh1`, 4 runs each.
