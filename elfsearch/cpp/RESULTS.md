@@ -213,3 +213,29 @@ Final verdict on seed insertion: the mechanism is real, and on an unworn start f
 | 5 | Kick variants | FAIL: kick closed; seed insertion real but no gain on our own records |
 
 Score during the run: 123,173 to 123,167 (0150 from the descent notebook, the rest from follow-ups on records that public files had just made shorter).
+
+## 1 Jan: win rate by puzzle class and run history
+
+Item 1 (above) looked for a predictor of soft records and found none, but never split the history by puzzle class.
+Split that way, 1,769 plain record-start runs on records of 120+ steps give:
+
+| record kind | live records | wins / runs | per run |
+|---|---|---|---|
+| eq39, puzzle won a plain run at an earlier record | 13 | 9 / 118 | 7.6 % |
+| mix40, won before | 9 | 5 / 97 | 5.2 % |
+| mix30 / mix40 never won, runs 1-2 at the current length | 24 | 20 / 448 | 4.5 % |
+| eq39 never won (flat over run number) | 64 | 17 / 451 | 3.8 % |
+| mix30 / mix40 never won, runs 3+ | 134 | 4 / 447 | 0.9 % |
+| mix30 won before | 10 | 0 / 71 | 0 |
+| mix50, eq49, eq59, under 120 steps | 746 | 0 / 400+ | 0 |
+
+Rounds 39 and 40 ran mostly the 0.9 % row (3 records in 192 runs).
+
+Applied: `prio.py` writes a rate per record; `mkround.py` ranks the Kaggle pool by it from round 42 (dry run: 49 of the
+64 records are eq39, expected 4.1 wins per 100 runs); `qorder.py` ranks the bench queue by the same rates with descent
+lines as every fourth; bench batch p1 (22 won-before puzzles x 6 runs, 24 fresh mix records x 2).
+
+First reading of the two "won before" rows (10:35): bench 0 wins in 35 runs (2,200 s), local 1 win in 22 runs (900 s,
+0685 161 -> 160) = 1 of 57 = 1.8 %. The 7.6 % and 5.2 % rest on 118 and 97 runs and look like an overestimate; the rows
+to rely on are the class rates with 450 runs each (eq39 3.8 %, mix first two runs 4.5 %). Verdict on the ranking: OPEN
+until round 42 and the rest of batch p1 are read.
