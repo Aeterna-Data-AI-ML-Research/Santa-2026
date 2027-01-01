@@ -44,6 +44,10 @@ if os.path.exists(PF):
     pf=['scored_'+x for l in open(S+'night/chain.log',errors='replace') if 'public-fresh records queued' in l for x in _re.findall(r'\b\d{4}\b',l.split(':',2)[-1])]
     fr+=[k for k in dict.fromkeys(pf) if k in B and k not in fr and len(B[k])>=120 and same[k]<6]; fr.sort(key=lambda k:(same[k],-len(B[k])))
     pool=fr+[k for k in pool if k not in fr]; print('fresh records from round_pool.txt in front:',len(fr))
+try:      # 1 Jan: rank by the measured win rate per run (prio.py: class, earlier wins of the puzzle, tries at the current length); the order above is kept inside equal rates
+    os.system('cd %s && python3 -I softness.py >/dev/null 2>&1 && python3 -I prio.py >/dev/null 2>&1'%S); _pr=json.load(open(S+'prio.json')); pool.sort(key=lambda k:-_pr.get(k,0))
+    print('priority ranking: pool records at 3 % or more per run:',sum(1 for k in pool if _pr.get(k,0)>=.03),'| expected wins per 100 runs on the first 48 records: %.1f'%(100*sum(_pr.get(k,0) for k in pool[:48])/max(1,len(pool[:48]))))
+except Exception as e: print('priority ranking failed:',e)
 print('pool by yield tier (0 best, 4 = worn):',sorted(collections.Counter(tier(k) for k in pool).items()))
 base={'his':0.68,'los':0.25,'reheat':1,'opt':{'VSA_UP':'.0375','A40':'99','A60':'99'}}
 for q in '1234':
