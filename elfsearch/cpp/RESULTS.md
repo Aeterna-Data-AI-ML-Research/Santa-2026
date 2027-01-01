@@ -239,3 +239,25 @@ First reading of the two "won before" rows (10:35): bench 0 wins in 35 runs (2,2
 0685 161 -> 160) = 1 of 57 = 1.8 %. The 7.6 % and 5.2 % rest on 118 and 97 runs and look like an overestimate; the rows
 to rely on are the class rates with 450 runs each (eq39 3.8 %, mix first two runs 4.5 %). Verdict on the ranking: OPEN
 until round 42 and the rest of batch p1 are read.
+
+## 1 Jan: the public file moved from 123,518 to 123,268 (and our public check was blind for 13 hours)
+
+At 10:24 UTC the author of the repository PGKM16/2026santakaggle published the Kaggle notebook "Cool Santa": their own
+programs merged with the public best, 123,268 steps. Within half an hour at least ten other public notebooks carried the
+same table, and 353 teams dropped to 123,268 or below within an hour.
+
+| Part of the 250 steps | Puzzles | Steps |
+|---|---|---|
+| identical to a program in the repository (merged by us on 30 Dec) | 88 | 236 |
+| new | 6 | 14 |
+
+Merged as public gains: 0208 201 -> 200, 0292 46 -> 45, 0397 166 -> 165, 0412 162 -> 160 (5 steps).
+
+Bug: `poll.py` matched dates with `2026-`, so from 00:00 UTC on 1 Jan it skipped every file updated in 2027 and every pass
+reported "no shorter public program". Fixed (any year); the first repaired pass fetched 44 updates. No other live script
+had the same pattern (`cover.py`, a manual tool, was fixed as well).
+
+Medal lines (`linefc.py`): teams that have merged kept 59 % of the lead they had over the old public file. If every team
+within 300 steps of it merges, silver settles near 123,100 and bronze near 123,200.
+
+Queued: 12 standard reheats on the merged records (bench f2) and 8 on two new equal-length programs of another lineage (eq1).
