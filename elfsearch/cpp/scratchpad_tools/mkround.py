@@ -61,6 +61,8 @@ if MODE=='len':
     json.dump(dict(base,runs=8,order=[h[0]*2,h[1]*2,h[0]*2,h[1]*2]),open(S+'plan_r%s.json'%N,'w'))
     for q,(runs,ids) in enumerate(((4,h[0]),(4,h[1]),(8,h[0]*2),(8,h[1]*2)),1): json.dump(dict(base,runs=runs,order=[ids]),open(S+'plan_r%s_%d.json'%(N,q),'w'))
     json.dump({'round':N,'mode':'len','long':{'1':h[0],'2':h[1]},'std':{'3':h[0],'4':h[1]}},open(S+'lentest_r%s.json'%N,'w'))
+elif MODE=='short':     # 2 Jan 01:35: runs stop at 40 % of the cooling (VSA_STRETCH): 20 runs per core instead of 8; the 128 best-ranked records, the best 64 three times, the next 64 twice
+    A=pool[:128]; show('short runs',A); json.dump(dict(base,opt=dict(base['opt'],VSA_STRETCH='2.5'),runs=20,order=[A[q::4]+A[:64][q::4]+A[q::4]+A[:64][q::4][:0]+A[:64][q::4][:0] for q in range(4)]),open(S+'plan_r%s.json'%N,'w'))
 elif MODE=='top2':     # 31 Dec 03:40: the 64 best-ranked records (fresh ones first), TWO standard runs each: a second run on a fresh record (about 8 % per run) beats a first run on a worn one (1-3 %)
     A=pool[:64]; show('top 64 twice',A); json.dump(dict(base,runs=8,order=[A[q::4]*2 for q in range(4)]),open(S+'plan_r%s.json'%N,'w'))
 elif MODE=='long':
@@ -81,3 +83,10 @@ if os.path.exists(S+'roundkick'):      # 31 Dec: notebooks of the round that run
             if os.path.exists(_f): print('kick plan: notebook',_q,'already has its own plan'); continue
             _l=_b['order'][_q-1]; json.dump(dict(_b,order=[_l+_l],runs=2*int(_b.get('runs',8)),eng='vkb',opt=dict(_b.get('opt',{}),VSA_KICK=_kk,VSA_KD='2',VSA_ED='2',VSA_KB='1')),open(_f,'w')); print('kick plan: round',N,'notebook',_q,'kicks',_kk,'runs',2*len(_l),'half length')
     except Exception as e: print('kick plan failed:',e)
+
+if os.path.exists(S+'roundswap'):      # 2 Jan: PAIRED ENGINE TEST, costs no record hunting. File content (json): {"new":1,"old":2,"eng":"me3","opt":{"VSA_PM":"25",...}}: the records of both notebooks run ONCE with the new engine (notebook new) and once with the usual one (notebook old)
+    try:
+        _w=json.load(open(S+'roundswap')); _b=json.load(open(S+'plan_r%s.json'%N)); _l=list(dict.fromkeys(_b['order'][_w['new']-1]+_b['order'][_w['old']-1]))
+        for _q,_x in ((_w['new'],dict(eng=_w['eng'],opt=dict(_b.get('opt',{}),**_w['opt']))),(_w['old'],{})): json.dump(dict(_b,order=[_l],**_x),open(S+'plan_r%s_%d.json'%(N,_q),'w'))
+        json.dump({'round':N,'ids':_l,**_w},open(S+'swaptest_r%s.json'%N,'w')); print('engine pair: round',N,'notebook',_w['new'],_w['eng'],'against notebook',_w['old'],'on',len(_l),'records')
+    except Exception as e: print('engine pair plan failed:',e)

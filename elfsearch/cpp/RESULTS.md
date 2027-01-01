@@ -331,3 +331,9 @@ Question: which change to the search itself gives shorter programs at equal runn
 | The same at low temperature | | -0.07 ± 0.12 | no gain |
 
 The swap (`methods/me.py`, engine `methods/me2.cpp`, options `VSA_PM=25 VSA_ME=4`) is the cheap move for shared numbers that the engine lacked: thousands of them per 20 s. Now on the home machines: old and new engine on the same records for the full 2,200 s (`bench=mr`), and 600 s runs from the 27 December programs (`bench=ms3`).
+
+### 2 Jan, 01:35: where in a run the wins happen, and shorter runs
+
+- The gain of the shared-number swap on our real programs did not repeat: -0.25 to -0.35 ± 0.14 in the first test, +0.07 to +0.38 ± 0.14 in the second. From nothing it held three times (-1.2 to -2.2). It speeds up the disordered part of a cooling only. Not rolled out.
+- `methods/wintime2.py`: all time-stamped Kaggle reheats, 2,019 runs, 62 separate wins. First shorter program by tenth of the run: 18, 9, 4, 10, 5, 2, 4, 6, 3, 1. So 41 of 62 (66 %) come in the first 40 % of the run (temperature 0.68 to 0.44); repeat runs on a record 15 of 23. Wins per hour would be 1.65 times as high (about 1.35 to 1.95) if runs stopped there.
+- Rolled out: `VSA_STRETCH=2.5` in `vslow.cpp` and `methods/el2.cpp` (the run ends at 40 % of the same cooling), 880 s instead of 2,200 s, on the home machines from 01:35 and in Kaggle rounds from 45 (20 runs per core instead of 8). With the option off both engines give the old results exactly.
