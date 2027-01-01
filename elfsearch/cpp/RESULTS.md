@@ -261,3 +261,26 @@ Medal lines (`linefc.py`): teams that have merged kept 59 % of the lead they had
 within 300 steps of it merges, silver settles near 123,100 and bronze near 123,200.
 
 Queued: 12 standard reheats on the merged records (bench f2) and 8 on two new equal-length programs of another lineage (eq1).
+
+## 1 Jan, afternoon: all public notebooks run in 2027, read one by one
+
+All 37 public notebooks with a run in 2027 were read, and every program they carry was refereed: nothing public is shorter than our record on any puzzle.
+Most are merges or replays of public files; the others are analyses, constructors far behind the front (174k and more), and a few small searches of their own.
+
+Already in use here: merging every public file, slow cooling, reheats from the record, starts from another lineage, fresh records searched again at once, lineage banks.
+
+Added today:
+
+| What | Before | Now | State |
+|---|---|---|---|
+| Puzzles where a published length table proves a shorter program | 17 | 65 (91 steps) | batch `gap2`: 19 puzzles x 6 standard reheats. Earlier runs on such puzzles won 3 of 70, no better than their class |
+| Equal-length programs of another lineage found in public work logs | - | 5 programs on 3 puzzles (0407, 0426, 0739) | batch `ex1`, 20 runs; 16,397 programs read, none shorter than ours |
+| Growth from nothing (targets join four at a time, then one last cooling) | not built | engine `gr1` (`scratchpad_tools/gr_tail.cpp`) | batch `gr1`: growth against one cooling in the same 2,200 s, 24 puzzles |
+
+Growth is the method of the PGKM16 repository (github.com/PGKM16/2026santakaggle, `grow/grow.py`), behind its notebook "Cool Santa"; the driver here is our own code around
+our own engine. What its author measured: on mixed 12-digit puzzles 4 instructions in about 48 core hours, on independent ones 11 in 28; later batches 0 in 14.3 and 3 in 8.2
+core hours; polishing pays only from ends within one step of the record (5 of 8, against 0 of about 35). Those were records of 26 Dec, longer than ours today.
+Rule fixed before our run: polish only if at least 3 of 24 grown ends are within +1 of the record, otherwise the method is closed. A shorter mean than the control alone is not a gain.
+
+Read and not built: parallel tempering (two one-step gains, no control, settings not published), recombination of several programs by exact solvers (0 on 1,000 puzzles by another
+team, negative here too), deep rebuild on a GPU (5 wins in 68 runs of 15 islands x 1,800 s, far below a reheat per CPU hour; closed on CPU here), ranking filters, MAP-Elites, learned priors.

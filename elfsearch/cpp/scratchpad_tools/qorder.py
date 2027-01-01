@@ -5,14 +5,15 @@ lineage 5 % when they share under 60 % of the values (arms s30 s60 far mid bank 
 import os,sys,re,json
 S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'; p=S+'farm/queue.txt'; q=[l for l in open(p).read().split('\n') if l.strip()]
 PR=json.load(open(S+'prio.json')) if os.path.exists(S+'prio.json') else {}
-slow=lambda l:'bench=dz' in l and 'arm=eq' not in l
+slow=lambda l:('bench=dz' in l and 'arm=eq' not in l) or 'bench=gr1 ' in l      # gr1 (1 Jan): from-nothing runs, research share
 def rate(l):
     k='scored_'+l.split()[0][-4:]; a=re.search(r'arm=(\w+)',l); a=a.group(1) if a else ''
-    if 'bench=f2 ' in l or ('bench=eq1' in l and a=='n1'): return .09      # new programs from another engine: first standard runs won 4 of 45 (Kaggle round 35)
+    if 'bench=gap2 ' in l: return .06      # 1 Jan: a published length proves a shorter program; batch under test
+    if 'bench=f2 ' in l or ('bench=eq1' in l and a=='n1') or 'bench=ex1 ' in l: return .09      # new programs from another engine: first standard runs won 4 of 45 (Kaggle round 35)
     if 'feed=' in l: return .05 if a in ('s30','s60','far','mid','bank','n1','eq') else .005
     r=PR.get(k,.02)
     return r*(.5 if 'bench=h1' in l else 1)      # hot 1.2 runs were never better than standard
-A=[l for l in q if not slow(l)]; Dz=[l for l in q if slow(l)]; A=[l for _,_,l in sorted((-rate(l),i,l) for i,l in enumerate(A))]
+A=[l for l in q if not slow(l)]; Dz=sorted([l for l in q if slow(l)],key=lambda l:'bench=gr1 ' not in l); A=[l for _,_,l in sorted((-rate(l),i,l) for i,l in enumerate(A))]
 out=[]; i=j=0
 while i<len(A) or j<len(Dz):
     for _ in range(3):
