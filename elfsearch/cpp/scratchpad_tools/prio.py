@@ -21,8 +21,8 @@ pr={}; grp=collections.defaultdict(list)
 for k in B:
     L=len(B[k]); c=cls(k); n=len(R.get('%s_%d'%(k,L),[]))
     if L<120 or L>230 or c not in ('eq39','mix30','mix40'): r,g=0.0,'other'
-    elif c=='eq39': r,g=(.076,'eq39 won before') if won[k] else (.038,'eq39 never won')
-    elif c=='mix40' and won[k]: r,g=.052,'mix40 won before'
+    elif c=='eq39': r,g=(.055,'eq39 won before') if won[k] else (.038,'eq39 never won')   # 1 Jan 11:00: 7.6 % shrunk with today's 1 win in 49 runs and 50 runs at the class rate
+    elif c=='mix40' and won[k]: r,g=.044,'mix40 won before'
     elif c=='mix30' and won[k]: r,g=0.0,'mix30 won before'
     else: r,g=(.045,'mix first two runs') if n<2 else (.009,'mix tried 2+ times')
     pr[k]=r; grp[g].append(k)

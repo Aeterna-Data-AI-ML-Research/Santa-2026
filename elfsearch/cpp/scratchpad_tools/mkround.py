@@ -35,6 +35,8 @@ def tier(k):   # 30 Dec 15:20, from yield4.py / yield5.py (home runs): 100-119 s
     L=len(B[k]); n=same[k]   # 160+ with under 6 runs 8%; 140-159 with under 3 runs 6.7%, with 3-5 runs 3.3%; 120-139 3.1%
     if MODE=='long': return 0 if L>=140 else 1
     return 4 if n>=6 else 0 if L>=160 else (1 if n<3 else 2) if L>=140 else 3
+_bf=open(S+'roundbusy').read().split() if os.path.exists(S+'roundbusy') else []; BUSYF=float(_bf[1]) if len(_bf)>1 else None; softbusy=set()   # 1 Jan: second number in roundbusy = the bench's puzzles are not excluded, their rate is multiplied by it (the good pool is about 100 records; bench and Kaggle must share it)
+if BUSYF is not None: softbusy=set(busy); busy=set()
 pool=[k for k in sorted(B) if k not in busy and cls(k) in ('eq39','mix30','mix40') and 120<=len(B[k])<=230]
 random.seed(int(re.sub(r'\D','',N) or 0)*7919+len(pool)); random.shuffle(pool); pool.sort(key=lambda k:(tier(k),same[k],tot[k]))
 PF=S+'round_pool.txt'     # 30 Dec 19:20: records made shorter by a public merge (first runs at a new length) go first, least-tried and longest first, until they have 6 runs
@@ -45,7 +47,7 @@ if os.path.exists(PF):
     fr+=[k for k in dict.fromkeys(pf) if k in B and k not in fr and len(B[k])>=120 and same[k]<6]; fr.sort(key=lambda k:(same[k],-len(B[k])))
     pool=fr+[k for k in pool if k not in fr]; print('fresh records from round_pool.txt in front:',len(fr))
 try:      # 1 Jan: rank by the measured win rate per run (prio.py: class, earlier wins of the puzzle, tries at the current length); the order above is kept inside equal rates
-    os.system('cd %s && python3 -I softness.py >/dev/null 2>&1 && python3 -I prio.py >/dev/null 2>&1'%S); _pr=json.load(open(S+'prio.json')); pool.sort(key=lambda k:-_pr.get(k,0))
+    os.system('cd %s && python3 -I softness.py >/dev/null 2>&1 && python3 -I prio.py >/dev/null 2>&1'%S); _pr=json.load(open(S+'prio.json')); pool.sort(key=lambda k:-_pr.get(k,0)*(BUSYF if k in softbusy else 1))
     print('priority ranking: pool records at 3 % or more per run:',sum(1 for k in pool if _pr.get(k,0)>=.03),'| expected wins per 100 runs on the first 48 records: %.1f'%(100*sum(_pr.get(k,0) for k in pool[:48])/max(1,len(pool[:48]))))
 except Exception as e: print('priority ranking failed:',e)
 print('pool by yield tier (0 best, 4 = worn):',sorted(collections.Counter(tier(k) for k in pool).items()))

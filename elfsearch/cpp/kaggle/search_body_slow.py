@@ -58,6 +58,7 @@ def slow(n):                         # one slow cooling run from scratch per cor
         q.stdin.write(inp); q.stdin.close(); s0=None; tr=[]; stop=''; won=False; ev=0
         for l in q.stdout:
             a=l.split()
+            if l[:2]=='W ': print('WAT',l.strip(),'start',b,'after %.0f s of %d'%(time.time()-t0,round(secs)),flush=True); continue   # 1 Jan: when in the run a shorter set appeared (temperature, fraction)
             if l[:2]=='V ' and int(a[2])<BEST[k]: won=True; report(k,list(map(int,a[3:])),f'slow {round(secs)} s')
             elif l[:3]=='TR ':
                 tr.append((float(a[2]),float(a[8])-b)); d=tr[-1][1]
