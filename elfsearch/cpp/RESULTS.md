@@ -306,3 +306,6 @@ Bug in the growth test `gr1`: the engine reports the steps of its last stage onl
 Fixed (rule off for `eng=gr1`). First runs so far: 9 of 24 puzzles, best +3 above the record, none within +1; the rule needs 3 of 24 (`grread.py`).
 
 Who moved on 1 Jan (`moved.py`, 12:00 to 20:23): 1,208 teams improved, 538 of them landed on a copy of the public table (123,244-123,269), 82 passed us.
+
+20:31, second effect of the drive: a stall of a minute or two made the workers time out and ask again, so 20 queue lines were handed out without ever running. The job server
+now puts a line back when its machine has not reported the job for 15 minutes.

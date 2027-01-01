@@ -302,6 +302,12 @@ def beat(r,name):
         for j in r.get('jobs',[]):
             d=JOBS.setdefault(j['job'],{'id':j['id'],'name':name,'t0':time.time()-j.get('wall',0),'best':j.get('best'),'secs':j.get('secs',SECS),'seed':j.get('seed'),'pct':0,'above':None})
             d.update(pct=j.get('pct',0),above=j.get('above'),beat=time.time(),name=name)
+        lost=[(k,d) for k,d in JOBS.items() if RESEARCH and 'jobs' in r and d['name']==name and time.time()-max(d.get('beat',0),d['t0'])>900 and 'bench=' in str(d.get('tag',''))]      # 1 Jan: handed out while the server was stalled by the drive, so the answer never arrived: the line goes back to the front
+        if lost:
+            q=open(F+'queue.txt').read() if os.path.exists(F+'queue.txt') else ''
+            open(F+'queue.tmp','w').write(''.join('%s %d %s\n'%(d['id'][-4:],d['secs'],d['tag']) for _,d in lost)+q); os.replace(F+'queue.tmp',F+'queue.txt')
+            for k,_ in lost: JOBS.pop(k)
+            save(); log('lost',len(lost),'jobs never reported by','@'+name,'| lines put back at the front:',' '.join(d['id'][-4:] for _,d in lost))
     try: n=json.load(open(F+'slots.json')).get(name)      # 1 Jan: slots wanted per machine, {name: number}; the worker follows it without a restart
     except Exception: n=None
     return {'ver':VER,**({'slots':n} if isinstance(n,int) and n>0 else {})}
