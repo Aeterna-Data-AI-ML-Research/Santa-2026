@@ -28,7 +28,11 @@ except Exception: pass
 ENV={'VSA_NM':'600','VSA_STAGE':'1','VSA_UP':'.6','VSA_PW':'2','VSA_RL':'0','VSA_TR':'1'}
 A=json.load(open(LIVE+'starts_all.json')) if os.path.exists(LIVE+'starts_all.json') else {}
 def log(*a):
-    with open(F+'farm.log','a') as f: f.write(time.strftime('%H:%M ')+' '.join(map(str,a))+'\n')
+    for i in range(5):      # 1 Jan: a short failure of the external drive made this raise inside the sampler's own error handler and ended the leaderboard updates for two hours
+        try:
+            with open(F+'farm.log','a') as f: f.write(time.strftime('%H:%M ')+' '.join(map(str,a))+'\n')
+            return
+        except OSError: time.sleep(2)
 ARM_B='5500 hi=2.6 up=.34 a40=11 a60=7'      # 27 Dec: runs are identical above s~2.6 (winners and losers both +16), so start there and cool 1.4x slower through the range that matters
 ARM_C='5500 stage'      # 27 Dec: stage 1 cools 5 -> 0.68 in 60% of the time; if its best set is within 3 of the record, 3-4 copies cool 0.68 -> 0.25 on separate slots (go with the winners)
 ST2=F+'stage2.jsonl'
@@ -225,7 +229,7 @@ def result(r,name):
     weak=False; _sec=float((jb or {}).get('secs') or 0); _t=str(r.get('tag',''))
     try:
         _e=next((str(l) for l in r.get('x',[]) if str(l)[:2]=='E ' and ' ev ' in str(l)),None)
-        if RESEARCH and _e and _sec>=600 and 'bench=' in _t and not r.get('stop') and name in W:
+        if RESEARCH and _e and _sec>=600 and 'bench=' in _t and not r.get('stop') and name in W and 'eng=gr1' not in _t:      # 1 Jan: the growth engine reports the steps of its LAST stage only (about a third of the run), so every full run looked weak and was repeated
             with L:
                 _rt=int(re.search(r' ev (\d+)',_e).group(1))/_sec; _h=W[name].setdefault('evr',[]); _ref=sorted(_h)[int(len(_h)*.75)] if len(_h)>=12 else 0
                 weak=_ref>0 and _rt<.25*_ref

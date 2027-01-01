@@ -291,3 +291,18 @@ github.com/ppx16/santa2026-engines and github.com/codzze/santa-2026-elf-calculat
 nothing from them is run). First reading: 42,558 programs, 8,196 valid ones at our length, none shorter. Their best tables stand at 123,248 and 123,591 against our 123,138.
 Control: against our own table of 30 Dec the same check does find shorter programs (`--base=FILE`). Yield: 7 equal-length programs of another lineage
 (0037, 0038, 0157, 0290, 0508, 0653, 0860) -> bench batch `gh1`, 4 runs each.
+
+## 1 Jan, 20:15: the external drive dropped out at 18:09
+
+All five local searches stopped with a bus error in the same second, and the Python worker went with them. Processes that survived kept a revoked
+working folder: the submit loop, the Kaggle round chain and the fresh-record watcher ran on without doing anything, and the job server's leaderboard
+thread ended, so the dashboard showed the 18:02 medal lines until 20:23. Lost: about 2 h of 5 local slots, one submission slot (123,135, ready 18:33). No data file was damaged
+(the solution file refereed valid). The two other machines were not affected.
+
+Fixes: `lwkeep.sh` restarts every helper that died or whose working folder is gone; the job server's log call survives a failed write; `daychain8.sh` can be restarted
+between rounds.
+
+Bug in the growth test `gr1`: the engine reports the steps of its last stage only, so the job server took each full run for a weak one and repeated it up to three times.
+Fixed (rule off for `eng=gr1`). First runs so far: 9 of 24 puzzles, best +3 above the record, none within +1; the rule needs 3 of 24 (`grread.py`).
+
+Who moved on 1 Jan (`moved.py`, 12:00 to 20:23): 1,208 teams improved, 538 of them landed on a copy of the public table (123,244-123,269), 82 passed us.
