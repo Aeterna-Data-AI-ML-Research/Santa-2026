@@ -136,7 +136,7 @@ static string id;static int best;static int emitted=0;static long nskip=0,nadd=0
 static double curS=0,curF=0;static int refc=0,ecnt=0;static double lastE=0;
 static void check(){int c=na-nst;if(c>best||c>=refc)return;if(c==best){if(ecnt>=25||now()-lastE<0.3)return;}else ecnt=0;best=c;ecnt++;lastE=now();
   printf("W %s %d at s %.2f frac %.3f\n",id.c_str(),c,curS,curF);closure();printf("V %s %d",id.c_str(),c);for(int i=0;i<no;i++)if(!isS[ord[i]])printf(" %llu",(unsigned long long)val[ord[i]]);printf("\n");fflush(stdout);}
-static int sBest=1<<30;static vector<u64> sVals; // shortest shrunk set of the second half of the run (stage result for population runs)
+static const double sFrom=getenv("VSA_STRETCH")?.5/max(1.,atof(getenv("VSA_STRETCH"))):.5;static int sBest=1<<30;static vector<u64> sVals; // shortest shrunk set of the second half of the run (stage result for population runs)
 static int bBest=1<<30,bCnt=0;static vector<u64> bVals; // shortest shrunk set of the whole run, one of the equally short ones at random
 static long nshr=0;static double trS=0;static long trN=0;static int trM=1<<30;static int shrMin=1<<30;
 static const bool O_DS=getenv("VSA_DS")!=0;static long dsN[512],dsD[512];static vector<u64> dsH; /* VSA_DS: how many DIFFERENT shrunk states the walk sees, by size */
@@ -144,7 +144,7 @@ static void shrink(){ // drop everything droppable on the current state in rando
   static BS NS[MV];static bool tb[MV];memcpy(tb,tab,sizeof tab);noTab=true;memcpy(NS,N,sizeof N);vector<int> RS=R;vector<u64> gone;nshr++;
   while(!R.empty()){int u=R[rng(R.size())];gone.push_back(val[u]);remV(u);removable();}
   if(O_DS){u64 h=0;for(int i=0;i<na;i++)h+=hh(val[act[i]])*(val[act[i]]|1);const int c=min(511,na-nst);dsN[c]++;dsH.push_back((h&((1ull<<54)-1))|((u64)c<<54));}
-  shrMin=min(shrMin,na-nst);if(na-nst<=bBest){if(na-nst<bBest)bCnt=0;bBest=na-nst;if(rng(++bCnt)==0){bVals.clear();for(int i=0;i<na;i++)if(!isS[act[i]])bVals.push_back(val[act[i]]);}}trS+=na-nst;trN++;trM=min(trM,na-nst);if(curF>=.5&&na-nst<sBest){sBest=na-nst;sVals.clear();for(int i=0;i<na;i++)if(!isS[act[i]])sVals.push_back(val[act[i]]);}check();
+  shrMin=min(shrMin,na-nst);if(na-nst<=bBest){if(na-nst<bBest)bCnt=0;bBest=na-nst;if(rng(++bCnt)==0){bVals.clear();for(int i=0;i<na;i++)if(!isS[act[i]])bVals.push_back(val[act[i]]);}}trS+=na-nst;trN++;trM=min(trM,na-nst);if(curF>=sFrom&&na-nst<sBest){sBest=na-nst;sVals.clear();for(int i=0;i<na;i++)if(!isS[act[i]])sVals.push_back(val[act[i]]);}check();
   for(size_t i=gone.size();i-->0;)addV(gone[i]);memcpy(N,NS,sizeof N);R=RS;memcpy(tab,tb,sizeof tab);noTab=false;} // slots are reused last-in first-out, so N and R stay valid
 struct Hit{u64 v[7];int n;int src=0;};static u64 gFX=0,gAbs=0;static int gBud=0;struct Hit;static bool POL=false,POLN=false;static int gSkip=0,gAcc=0;static long polN=0,polW=0,pol2N=0,pol2P=0; /* polish mode: rebuild a given value with strictly fewer new values only */ static long hk[8];static vector<Hit>*gOut=0; /* gAbs: plans for a value that is NOT in the set, at most gBud new values, returned in gOut; nothing is changed (shared-value elimination) */
 // ---- near-miss products: x = P +- r with P = A*B, A and B pair results (or P = w op v), r small and cheap to build.

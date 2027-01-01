@@ -17,9 +17,9 @@ def rate(l):
     return r*(.5 if 'bench=h1' in l else 1)      # hot 1.2 runs were never better than standard
 q0=list(q)
 def short(l):      # 2 Jan 01:35: standard reheats of a record stop at 40 % of the cooling (two thirds of 62 wins came before that): 880 s, cooled as a 2200 s run
-    if 'rec=1' not in l or 'hi=0.68' not in l or l.split()[1] not in ('2200','1100') or 'VSA_STRETCH' in l: return l
-    l=' '.join([l.split()[0],'880']+l.split()[2:]); l=re.sub(r'eng=(el1|me2|me3)\b','eng=el2',l)
-    if 'eng=el2' not in l: return ' '.join([l.split()[0],'2200']+l.split()[2:])
+    if 'rec=1' not in l or 'hi=0.68' not in l or l.split()[1] not in ('2200','1100') or 'VSA_STRETCH' in l: return l.replace('eng=el2 ','eng=el3 ')
+    l=' '.join([l.split()[0],'880']+l.split()[2:]); l=re.sub(r'eng=(el1|el2|me2|me3)\b','eng=el3',l)
+    if 'eng=el3' not in l: return ' '.join([l.split()[0],'2200']+l.split()[2:])
     return re.sub(r'env=(\S+)',r'env=\1+VSA_STRETCH:2.5',l) if 'env=' in l else l+' env=VSA_STRETCH:2.5'
 q=[short(l) for l in q]; MS=[l for l in q if ' bench=ms' in l]; q=[l for l in q if ' bench=ms' not in l]      # 1 Jan 22:20: paired method tests (bench=ms...), dealt in by running time: at most a quarter of the slots' time
 A=[l for l in q if not slow(l)]; Dz=sorted([l for l in q if slow(l)],key=lambda l:'bench=gr1 ' not in l); A=[l for _,_,l in sorted((-rate(l),i,l) for i,l in enumerate(A))]
