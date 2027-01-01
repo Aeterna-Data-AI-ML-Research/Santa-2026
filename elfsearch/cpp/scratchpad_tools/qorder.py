@@ -8,7 +8,7 @@ PR=json.load(open(S+'prio.json')) if os.path.exists(S+'prio.json') else {}
 slow=lambda l:('bench=dz' in l and 'arm=eq' not in l) or 'bench=gr1 ' in l      # gr1 (1 Jan): from-nothing runs, research share
 def rate(l):
     k='scored_'+l.split()[0][-4:]; a=re.search(r'arm=(\w+)',l); a=a.group(1) if a else ''
-    if 'bench=gap2 ' in l: return .06      # 1 Jan: a published length proves a shorter program; batch under test
+    if 'bench=gap2 ' in l: return .025      # 1 Jan 21:00: 0 wins in the first 35 runs (.06 before): behind the records with a better measured rate
     if 'bench=f2 ' in l or ('bench=eq1' in l and a=='n1') or 'bench=ex1 ' in l or 'bench=gh1 ' in l: return .09      # new programs from another engine: first standard runs won 4 of 45 (Kaggle round 35)
     if 'feed=' in l: return .05 if a in ('s30','s60','far','mid','bank','n1','eq') else .005
     r=PR.get(k,.02)

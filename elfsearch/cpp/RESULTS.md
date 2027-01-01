@@ -309,3 +309,9 @@ Who moved on 1 Jan (`moved.py`, 12:00 to 20:23): 1,208 teams improved, 538 of th
 
 20:31, second effect of the drive: a stall of a minute or two made the workers time out and ask again, so 20 queue lines were handed out without ever running. The job server
 now puts a line back when its machine has not reported the job for 15 minutes.
+
+21:00, growth test `gr1` stopped early: 11 of 24 puzzles done, none within +1 of the record (best +3), and worse than one plain cooling on average (+9.8 against +8.3 on 10 pairs).
+Three of the remaining 13 would all have had to do what none of 11 did. CLOSED for our engine. Batch `gap2` (records where a published length proves a shorter program): 0 wins in
+35 runs, moved behind the records with a better measured rate.
+
+Pace (`pace.py`): teams below 123,135: 285 at 12:00, 350 at 16:00, 361 at 18:00, 371 at 20:53. We leave the silver ranks when 50 more pass.
