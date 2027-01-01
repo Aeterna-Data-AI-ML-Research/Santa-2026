@@ -298,7 +298,9 @@ def beat(r,name):
         for j in r.get('jobs',[]):
             d=JOBS.setdefault(j['job'],{'id':j['id'],'name':name,'t0':time.time()-j.get('wall',0),'best':j.get('best'),'secs':j.get('secs',SECS),'seed':j.get('seed'),'pct':0,'above':None})
             d.update(pct=j.get('pct',0),above=j.get('above'),beat=time.time(),name=name)
-    return {'ver':VER}
+    try: n=json.load(open(F+'slots.json')).get(name)      # 1 Jan: slots wanted per machine, {name: number}; the worker follows it without a restart
+    except Exception: n=None
+    return {'ver':VER,**({'slots':n} if isinstance(n,int) and n>0 else {})}
 def esc(x): return str(x).replace('&','&amp;').replace('<','&lt;')
 def ago(t):
     t=int(time.time()-t); return '%d s'%t if t<120 else '%d min'%(t//60) if t<7200 else '%.1f h'%(t/3600)
