@@ -315,3 +315,19 @@ Three of the remaining 13 would all have had to do what none of 11 did. CLOSED f
 35 runs, moved behind the records with a better measured rate.
 
 Pace (`pace.py`): teams below 123,135: 285 at 12:00, 350 at 16:00, 361 at 18:00, 371 at 20:53. We leave the silver ranks when 50 more pass.
+
+## 1 Jan, 21:20 to 23:40: looking for a better search method
+
+Question: which change to the search itself gives shorter programs at equal running time? Two yardsticks, always paired with the unchanged engine: 21 unrelated poor starting programs for 30 s ("from nothing", a pair scatters by about 4.5 steps), and 40 of our own programs of 27 December, all shortened since, reheated for 40-60 s ("reheat", about 1 step).
+
+| Idea | From nothing | Reheat | Verdict |
+|---|---|---|---|
+| Numbers may stay unbuilt for a while, at a price | +1.1 to +2.1 ± 0.9 | | closed |
+| Prefer rebuilds not used before | +0.6 and +0.2 ± 0.8 | | closed |
+| Remember rebuild plans and repeat them cheaply | +0.2 to +1.2 ± 0.7 | | closed |
+| Random, changing price per number | | +0.05 ± 0.17 | closed |
+| Swap a shared number, repair its dependants from remembered plans | -2.2 ± 0.7 (fresh seeds) | +0.8 ± 0.2 | heats the walk |
+| The same, only swaps that do not lengthen the program | running | -0.25 to -0.35 ± 0.14 | promising |
+| The same at low temperature | | -0.07 ± 0.12 | no gain |
+
+The swap (`methods/me.py`, engine `methods/me2.cpp`, options `VSA_PM=25 VSA_ME=4`) is the cheap move for shared numbers that the engine lacked: thousands of them per 20 s. Now on the home machines: old and new engine on the same records for the full 2,200 s (`bench=mr`), and 600 s runs from the 27 December programs (`bench=ms3`).
