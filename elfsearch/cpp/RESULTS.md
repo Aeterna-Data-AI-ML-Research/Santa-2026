@@ -349,3 +349,14 @@ The swap (`methods/me.py`, engine `methods/me2.cpp`, options `VSA_PM=25 VSA_ME=4
 - The working folder outside the project was deleted. All 1,000 programs, the win records and the code were recovered (123,126); run logs before 2 Jan 05:34 are gone. Working data now lives in `work/` with its own private history.
 - New test set (`methods/oldsets.py`): 681 of our own earlier, longer programs of 354 puzzles, read from old notebook copies. Every start is known to be improvable, so win rates are far higher than on records.
 - Running (`methods/mkold.py`, batch ms6, 72 starts): equal CPU per start, 1 x 880 s (.68 to .44), 2 x 440 s (.68 to .56), 4 x 220 s (.68 to .62), and 880 s from .60 to .42. Reader: `methods/ms6read.py`.
+
+### 2 Jan, 08:05: short runs are not confirmed yet
+
+- Since the roll-out, 331 short runs on true records (196 at home, 135 in Kaggle round 45) gave no win; the old logs had suggested about 1.1 to 1.7 % per run. Round 44 (long runs) also gave 0 of 128, so the records may simply be worn.
+- Batch ms6 now measures it directly: full 2200 s runs against short 880 s runs and 220 s runs, from the same improvable starts.
+
+### 2 Jan, 10:05: better programs are far away, our reheats stay near
+
+- Batch ms6 stopped after 14 starts: 4 of 113 runs shortened a start that is known to be 2-5 steps too long (full 1 of 11, short 2 of 25, 220 s 1 of 53): undecided, and too rare to decide in a day.
+- `methods/gapdist.py`, 480 recorded improvements in the classes our engine wins in (eq39, mix30, mix40, 120+ steps): the better program replaces a median of 69 % of the old helper numbers, under 30 % in only 14-24 % of cases. A reheat replaces about 27 %. In the other classes (wide targets) the median is 20 %.
+- Running: batch ms7, 20 puzzles, runs from scratch (hi 2.6, 4,400 s) with and without the swap of shared numbers, which gained about 2 steps in 30 s runs from scratch.
