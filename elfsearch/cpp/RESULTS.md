@@ -372,3 +372,9 @@ The swap (`methods/me.py`, engine `methods/me2.cpp`, options `VSA_PM=25 VSA_ME=4
 - 260 short record runs since the rebuild, 0 wins. Cause found: with the try history lost, the ranking put eq39 first, so 243 of the 261 runs went to 37 puzzles of that class, five to eight runs each. This is not a fair verdict on short runs.
 - New queue (`methods/mks2.py`, batch s2): all 250 records of the winning classes, least tried first, each with one full run and two short runs, so run length is compared on real records while hunting. Reader `methods/s2read.py`.
 - `prio.py` takes earlier wins from the saved win files again; eq39 rates lowered to 2.5 to 3 %.
+
+### 2 Jan, 12:05: from scratch ends too long; a restart at .9 is far and close at once (one run)
+
+- From scratch (4,400 s): five pairs, without the swap +4 +5 +6 +8 +13 above the record, with it +3 +3 +5 +10 +11. Swap against none about -0.8 (not significant). Too far from the record to hunt with.
+- First run started at .9 (puzzle 0139): 73 % of the helper numbers replaced, end +1. That is the distance of a typical improvement at almost record length. One run only.
+- Home test moved to starts at .9 and 1.1 on 20 records; Kaggle round 47 compares .68 and .9 on the same 32 records (`mkround_hot.py`, file `roundpair`).

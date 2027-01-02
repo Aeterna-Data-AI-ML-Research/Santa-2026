@@ -6,7 +6,7 @@ for l in open('/Volumes/pics/kaggle/santa/work/farm/farm.log',errors='replace'):
     a=re.search(r'arm=(\w+)',l)[1]; m=re.search(r' run (scored_\d+) (\d+) end ([+-]\d+) ',l); e=re.search(r'E scored_\d+ start .* D (-?\d+) (\d+) of (\d+)',l)
     if m: T[m[1]][a]=int(m[3])
     if e: D[a].append(int(e[2])/int(e[3]))
-for a in ('h09','h16','std','swap'):
+for a in ('h09','h11','h16','std','swap'):
     v=[d[a] for d in T.values() if a in d]
     if v: print('%-4s runs %d | best end against the record: mean %+.2f, list %s%s'%(a,len(v),st.mean(v),sorted(v),' | helpers replaced %.0f %%'%(100*st.mean(D[a])) if D[a] else ''))
 P=[d['swap']-d['std'] for d in T.values() if 'std' in d and 'swap' in d]
