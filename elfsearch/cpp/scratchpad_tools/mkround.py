@@ -90,3 +90,12 @@ if os.path.exists(S+'roundswap'):      # 2 Jan: PAIRED ENGINE TEST, costs no rec
         for _q,_x in ((_w['new'],dict(eng=_w['eng'],opt=dict(_b.get('opt',{}),**_w['opt']))),(_w['old'],{})): json.dump(dict(_b,order=[_l],**_x),open(S+'plan_r%s_%d.json'%(N,_q),'w'))
         json.dump({'round':N,'ids':_l,**_w},open(S+'swaptest_r%s.json'%N,'w')); print('engine pair: round',N,'notebook',_w['new'],_w['eng'],'against notebook',_w['old'],'on',len(_l),'records')
     except Exception as e: print('engine pair plan failed:',e)
+
+if MODE=='short':      # 2 Jan 04:00: the descent notebook too (12 of its 17 shortenings came in the first 40 % of the run): 80 short runs instead of 32
+    for _q in '1234':
+        _f=S+'plan_r%s_%s.json'%(N,_q)
+        try:
+            _p=json.load(open(_f))
+            if _p.get('starts') and _p.get('runs')!=20: _o=_p['order'][0]; _p.update(runs=20,opt=dict(_p['opt'],VSA_STRETCH='2.5'),order=[(_o*3)[:80]]); json.dump(_p,open(_f,'w')); print('notebook',_q,'descent in short runs:',len(_p['order'][0]))
+        except FileNotFoundError: pass
+        except Exception as e: print('short descent plan failed:',e)

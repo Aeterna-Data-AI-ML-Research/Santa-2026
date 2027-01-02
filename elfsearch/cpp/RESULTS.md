@@ -335,5 +335,11 @@ The swap (`methods/me.py`, engine `methods/me2.cpp`, options `VSA_PM=25 VSA_ME=4
 ### 2 Jan, 01:35: where in a run the wins happen, and shorter runs
 
 - The gain of the shared-number swap on our real programs did not repeat: -0.25 to -0.35 ± 0.14 in the first test, +0.07 to +0.38 ± 0.14 in the second. From nothing it held three times (-1.2 to -2.2). It speeds up the disordered part of a cooling only. Not rolled out.
-- `methods/wintime2.py`: all time-stamped Kaggle reheats, 2,019 runs, 62 separate wins. First shorter program by tenth of the run: 18, 9, 4, 10, 5, 2, 4, 6, 3, 1. So 41 of 62 (66 %) come in the first 40 % of the run (temperature 0.68 to 0.44); repeat runs on a record 15 of 23. Wins per hour would be 1.65 times as high (about 1.35 to 1.95) if runs stopped there.
+- `methods/wintime3.py`: all time-stamped Kaggle reheats, 2,019 runs, 62 separate wins. First shorter program by tenth of the run: 18, 9, 4, 10, 5, 2, 4, 6, 3, 1. So 41 of 62 (66 %) come in the first 40 % of the run (temperature 0.68 to 0.44); repeat runs on a record 15 of 23. Wins per hour would be 1.65 times as high (about 1.35 to 1.95) if runs stopped there.
 - Rolled out: `VSA_STRETCH=2.5` in `vslow.cpp` and `methods/el3.cpp` (the run ends at 40 % of the same cooling), 880 s instead of 2,200 s, on the home machines from 01:35 and in Kaggle rounds from 45 (20 runs per core instead of 8). With the option off both engines give the old results exactly.
+
+### 2 Jan, 04:00: checks of the finding, and how far the engine moves
+
+- Without the descent notebook (longer programs of other teams as starts): 30 of 46 wins on true records in the first 40 % of the run (65 %), 15 of 21 on repeat runs; descents 12 of 17. Descents now run short as well.
+- Distance test (`methods/dread.py`, home machines, `el4.cpp` prints how many helper numbers of the start were replaced and the mean length), 14-19 puzzles per setting against the standard: rebuild share .5: -0.5 ± 0.2 steps and -2.7 ± 1.8 % replaced; share .25: -0.7 ± 0.3 and -4.6 ± 2.2; four times the growth: +3.1 ± 0.6 and +15 ± 5; fewer near-miss repairs: 0.0 and +0.9 ± 2.9; swaps: -0.1 and -0.3 ± 1.9. All settings lie on one line, about 5 % more numbers replaced per extra step of length. So these settings only act like temperature, and no faster way of moving was found.
+- The swap ended 0.7 ± 0.4 steps worse on live records (10 puzzles) and was taken out.
