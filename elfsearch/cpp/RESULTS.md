@@ -366,3 +366,9 @@ The swap (`methods/me.py`, engine `methods/me2.cpp`, options `VSA_PM=25 VSA_ME=4
 - Round 46 (10:21 to about 15:25): notebooks 1 and 2 = short restarts on the 128-record pool; notebooks 3 and 4 = 16 records from scratch without / with the swap of shared numbers (engine `el4.cpp`, pairs, read with `methods/ms7kag.py 46`). Rounds 47 to 50 follow every five hours (`scratchpad_tools/daychain9.sh`, plans from `round_pre.sh`).
 - The file that widens the pool (`roundbusy`) had been lost with the old folder; without it a round had only 49 records and half its time would have been idle.
 - Home bench: ms7 cut to 10 puzzles; new batch ms8 starts the same puzzles at .9 and 1.6 (4,400 s, growth as in a standard run at that temperature). Earlier evidence there is thin: 8 runs at .9 (1 win); 72 runs at 1.0 to 2.2 without a win were on wide, stiff targets.
+
+### 2 Jan, 11:10: the rebuilt queue had worn the same puzzles
+
+- 260 short record runs since the rebuild, 0 wins. Cause found: with the try history lost, the ranking put eq39 first, so 243 of the 261 runs went to 37 puzzles of that class, five to eight runs each. This is not a fair verdict on short runs.
+- New queue (`methods/mks2.py`, batch s2): all 250 records of the winning classes, least tried first, each with one full run and two short runs, so run length is compared on real records while hunting. Reader `methods/s2read.py`.
+- `prio.py` takes earlier wins from the saved win files again; eq39 rates lowered to 2.5 to 3 %.

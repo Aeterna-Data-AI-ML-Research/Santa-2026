@@ -11,12 +11,14 @@ def rate(l):
     k='scored_'+l.split()[0][-4:]; a=re.search(r'arm=(\w+)',l); a=a.group(1) if a else ''
     if 'bench=gap2 ' in l: return .025      # 1 Jan 21:00: 0 wins in the first 35 runs (.06 before): behind the records with a better measured rate
     if 'bench=f2 ' in l or ('bench=eq1' in l and a=='n1') or 'bench=ex1 ' in l or 'bench=gh1 ' in l: return .09      # new programs from another engine: first standard runs won 4 of 45 (Kaggle round 35)
+    if 'bench=s2 ' in l: return .04      # 2 Jan 11:05: paired full / short on all records, in the order of mks2.py (least tried first)
     if 'bench=mr ' in l: return max(r0(k),.03)+.02      # 1 Jan 23:40: paired old / new engine on real records, ahead of the plain lines
     if 'feed=' in l: return .05 if a in ('s30','s60','far','mid','bank','n1','eq') else .005
     r=PR.get(k,.02)
     return r*(.5 if 'bench=h1' in l else 1)      # hot 1.2 runs were never better than standard
 q0=list(q)
 def short(l):      # 2 Jan 01:35: standard reheats of a record stop at 40 % of the cooling (two thirds of 62 wins came before that): 880 s, cooled as a 2200 s run
+    if 'bench=s2 ' in l: return l
     if ('rec=1' not in l and 'bench=dz' not in l) or 'hi=0.68' not in l or l.split()[1] not in ('2200','1100') or 'VSA_STRETCH' in l: return l.replace('eng=el2 ','eng=el3 ')
     l=' '.join([l.split()[0],'880']+l.split()[2:]); l=re.sub(r'eng=(el1|el2|me2|me3)\b','eng=el3',l)
     if 'eng=el3' not in l: return ' '.join([l.split()[0],'2200']+l.split()[2:])

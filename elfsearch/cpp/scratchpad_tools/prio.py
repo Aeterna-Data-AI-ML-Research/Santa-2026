@@ -17,11 +17,14 @@ won=collections.Counter();
 for key,v in R.items():
     k,L=key.rsplit('_',1)
     if int(L)>=120 and (k not in B or int(L)>len(B[k]) or True): won[k]+=sum(1 for x in v if x<0)
+for _f in ('wins.jsonl','fit_wins.jsonl'):      # 2 Jan 11:10: the run logs before 2 Jan are lost, the win records are not
+    for _l in open('/Volumes/pics/kaggle/santa/elfsearch/cpp/'+_f):
+        _d=json.loads(_l); won[_d['id']]+=_d['old']>=120
 pr={}; grp=collections.defaultdict(list)
 for k in B:
     L=len(B[k]); c=cls(k); n=len(R.get('%s_%d'%(k,L),[]))
     if L<120 or L>230 or c not in ('eq39','mix30','mix40'): r,g=0.0,'other'
-    elif c=='eq39': r,g=(.055,'eq39 won before') if won[k] else (.038,'eq39 never won')   # 1 Jan 11:00: 7.6 % shrunk with today's 1 win in 49 runs and 50 runs at the class rate
+    elif c=='eq39': r,g=(.03,'eq39 won before') if won[k] else (.025,'eq39 never won')   # 2 Jan 11:05: lowered after 0 wins in 243 short runs on 37 eq39 records; 1 Jan 11:00: 7.6 % shrunk with today's 1 win in 49 runs and 50 runs at the class rate
     elif c=='mix40' and won[k]: r,g=.044,'mix40 won before'
     elif c=='mix30' and won[k]: r,g=0.0,'mix30 won before'
     else: r,g=(.045,'mix first two runs') if n<2 else (.009,'mix tried 2+ times')
