@@ -382,3 +382,11 @@ The swap (`methods/me.py`, engine `methods/me2.cpp`, options `VSA_PM=25 VSA_ME=4
 ### 2 Jan, 12:40: compiler and memory do not explain the slower machines
 
 - Same fixed work (VSA_DET=1, 217,600 steps): native clang 5.9 s, the worker container's g++ 7.3 s at best, up to 11 s when other programs take the core (a container counts that time as its own). A search needs about 5 MB. The threefold gap to the other two machines is mostly their hardware.
+
+### 2 Jan, 16:00: restarts from our records have stopped paying; repeated independent runs under test
+
+- Restarts from a record: 0 wins in 509 home runs since the rebuild and 0 in 359 on Kaggle (rounds 45 and 46). The win path was tested end to end on an isolated copy (job server, worker, fitter, merge): five of five planted improvements came back, so the zero is real.
+- Swap of shared numbers, final on Kaggle round 46 (16 pairs, from scratch): -0.69 +- 0.76 steps, not significant. Not rolled out.
+- Two independent runs of one puzzle differ by 2.1 steps (standard deviation within a puzzle); the mean end is 4.0 above the record, puzzles differ by 1.5 (`methods/scr.py`). Normal-tail estimate of an end below the record: 3 % per run of 4,400 s over all puzzles, 5 to 7 % on the close ones. An estimate, not a result.
+- Test started at home (`methods/mkind.py`, batch ind): ten close puzzles, four runs each from scratch and from 1.1. Rule set before the runs: about 4 wins expected in 80; 2 or more = the method goes to Kaggle and the home machines; 0 = closed. Reader `methods/indread.py`.
+- Kaggle round 48 (`methods/mkround_ind.py`): from scratch against a start at 1.1 on 16 new records.

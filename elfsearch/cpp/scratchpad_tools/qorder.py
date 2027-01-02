@@ -11,6 +11,7 @@ def rate(l):
     k='scored_'+l.split()[0][-4:]; a=re.search(r'arm=(\w+)',l); a=a.group(1) if a else ''
     if 'bench=gap2 ' in l: return .025      # 1 Jan 21:00: 0 wins in the first 35 runs (.06 before): behind the records with a better measured rate
     if 'bench=f2 ' in l or ('bench=eq1' in l and a=='n1') or 'bench=ex1 ' in l or 'bench=gh1 ' in l: return .09      # new programs from another engine: first standard runs won 4 of 45 (Kaggle round 35)
+    if 'bench=ind ' in l: return .1      # 2 Jan 15:55: repeated independent runs on close puzzles (hl/mkind.py), the day's main test
     if 'bench=s2 ' in l: return .04      # 2 Jan 11:05: paired full / short on all records, in the order of mks2.py (least tried first)
     if 'bench=mr ' in l: return max(r0(k),.03)+.02      # 1 Jan 23:40: paired old / new engine on real records, ahead of the plain lines
     if 'feed=' in l: return .05 if a in ('s30','s60','far','mid','bank','n1','eq') else .005
