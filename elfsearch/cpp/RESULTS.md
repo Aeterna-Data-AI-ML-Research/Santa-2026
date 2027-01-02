@@ -378,3 +378,7 @@ The swap (`methods/me.py`, engine `methods/me2.cpp`, options `VSA_PM=25 VSA_ME=4
 - From scratch (4,400 s): five pairs, without the swap +4 +5 +6 +8 +13 above the record, with it +3 +3 +5 +10 +11. Swap against none about -0.8 (not significant). Too far from the record to hunt with.
 - First run started at .9 (puzzle 0139): 73 % of the helper numbers replaced, end +1. That is the distance of a typical improvement at almost record length. One run only.
 - Home test moved to starts at .9 and 1.1 on 20 records; Kaggle round 47 compares .68 and .9 on the same 32 records (`mkround_hot.py`, file `roundpair`).
+
+### 2 Jan, 12:40: compiler and memory do not explain the slower machines
+
+- Same fixed work (VSA_DET=1, 217,600 steps): native clang 5.9 s, the worker container's g++ 7.3 s at best, up to 11 s when other programs take the core (a container counts that time as its own). A search needs about 5 MB. The threefold gap to the other two machines is mostly their hardware.
