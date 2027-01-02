@@ -1,7 +1,7 @@
 """seed_evr.py : write each worker's usual speed (events per CPU second of its last 200 standard bench runs before 10:30 on 31 Dec) into farm/state.json,
 so the job server's weak-run guard has a healthy reference from its first run. Run only while the job server is stopped."""
 import re, json, os, collections
-S = '/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S = '/Volumes/pics/kaggle/santa/work/'
 L = []; p = ''; day = 0
 for l in open(S + 'farm/farm.log', errors='replace'):
     m = re.match(r'(\d\d:\d\d) ', l)

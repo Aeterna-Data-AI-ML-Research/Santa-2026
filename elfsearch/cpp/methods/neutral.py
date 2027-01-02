@@ -3,7 +3,7 @@ import sys,subprocess,os,json
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0,'/Volumes/pics/kaggle/santa/elfsearch/cpp')
 from run_vsa import rd,P,feed_x,replay
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'; B=rd(S+'live/best.csv'); PR=json.load(open(S+'prio.json'))
+S='/Volumes/pics/kaggle/santa/work/'; B=rd(S+'live/best.csv'); PR=json.load(open(S+'prio.json'))
 import statistics as st
 bits=lambda k:[t.bit_length() for t in P[k].targets]
 K=[k for k in B if 130<=len(B[k])<=175]

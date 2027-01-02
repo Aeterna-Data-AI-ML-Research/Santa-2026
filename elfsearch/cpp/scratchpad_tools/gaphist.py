@@ -1,6 +1,6 @@
 """gaphist.py : plain record-start runs of the bench on puzzles that were on the gap map (a published length below ours), by class, against the class as a whole"""
 import re,json,collections,glob
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 import sys; sys.path.insert(0,'/Volumes/pics/kaggle/santa/elfsearch/cpp')
 from run_vsa import P
 R=json.load(open(S+'resid.json')); G=json.load(open(S+'live/gap30.json'))

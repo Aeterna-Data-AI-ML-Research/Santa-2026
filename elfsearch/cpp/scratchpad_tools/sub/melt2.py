@@ -2,7 +2,7 @@
 import sys,json,re,collections
 sys.path.insert(0,'/Volumes/pics/kaggle/santa/elfsearch/cpp')
 from run_vsa import P
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 R=json.load(open(S+'resid.json'))
 def cls(k):
     p=P[k]; b=[t.bit_length() for t in p.targets]; m=sum(b)/len(b)

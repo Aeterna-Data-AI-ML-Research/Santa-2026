@@ -2,7 +2,7 @@
 Runs result() of a COPY of the live farm_master.py with its file roots pointed at fm_test/ and the fit / merge calls replaced by a recorder,
 so nothing of the live bench, the records or the queue is touched."""
 import sys, os, shutil, time, importlib, types
-S = '/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'; T = S + 'fm_test/'
+S = '/Volumes/pics/kaggle/santa/work/'; T = S + 'fm_test/'
 shutil.copy('/Volumes/pics/kaggle/santa/elfsearch/cpp/farm/farm_master.py', T + 'fm3.py'); shutil.copy('/Volumes/pics/kaggle/santa/elfsearch/cpp/farm/worker.py', T + 'worker.py')
 os.environ['RESEARCH'] = '1'; sys.path.insert(0, '/Volumes/pics/kaggle/santa/elfsearch/cpp'); sys.path.insert(0, T); sys.argv = ['fm3.py']
 m = importlib.import_module('fm3'); m.F = T; m.LIVE = T; m.save = lambda: None

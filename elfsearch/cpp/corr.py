@@ -2,7 +2,7 @@
 import sys,json,statistics as st
 from concurrent.futures import ThreadPoolExecutor
 from run_vsa import *
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/live/'; B=rd(S+'best.csv'); A=json.load(open(S+'starts_all.json'))
+S='/Volumes/pics/kaggle/santa/work/live/'; B=rd(S+'best.csv'); A=json.load(open(S+'starts_all.json'))
 W,T,N=int(sys.argv[1]),float(sys.argv[2]),int(sys.argv[3]); ids=['scored_'+x for x in sys.argv[4].split(',')]
 BASE={'VSA_NM':'600','VSA_STAGE':'1','VSA_UP':'.6','VSA_PW':'2','VSA_RL':'0','VSA_TR':'1'}; M={}
 def melt(j):

@@ -4,7 +4,7 @@ relative to the record length. IDS = comma list of 4-digit ids or 'all'."""
 import sys, json, re, time
 sys.path.insert(0, '/Volumes/pics/kaggle/santa/elfsearch/cpp')
 from run_vsa import rd, P, replay, launch_x
-S = '/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S = '/Volumes/pics/kaggle/santa/work/'
 B = rd(S + 'live/best.csv'); PK = json.load(open(S + 'eq1_pick.json'))
 ids = sorted(PK) if sys.argv[1] == 'all' else ['scored_' + x for x in sys.argv[1].split(',')]
 T = float(sys.argv[2]); HI = float(sys.argv[3]); LO = float(sys.argv[4]); NS = int(sys.argv[5]) if len(sys.argv) > 5 else 2

@@ -1,7 +1,7 @@
 """polltot.py : total length of every program table fetched today in poll/ (no validity check), and how many puzzles are shorter than our records."""
 import csv,json,glob,os,time,sys
 csv.field_size_limit(10**9)
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 B={r[0]:len(json.loads(r[1])) for r in list(csv.reader(open(S+'live/best.csv')))[1:]}
 out=[]
 for f in glob.glob(S+'poll/**/*.csv',recursive=True):

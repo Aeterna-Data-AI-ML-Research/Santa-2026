@@ -1,7 +1,7 @@
 """patch_kick.py : bw/vbw.cpp -> bw/vkick.cpp with a BASE KICK before the annealing loop (VSA_KICK=n): n shared values (VSA_ED or more targets on them) are replaced
 one after the other, each with its private support, by plans that may cost up to VSA_KD values more (the value itself may not come back in these plans).
 The run then cools as usual, so a kick is a reheat aimed at the shared base. Prints KK lines per kick and a KE summary."""
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 t=open(S+'bw/vbw.cpp').read()
 a="""bool tst=getenv("VSA_INC")!=0;
   flushOld(1l<<60);for(;;ev++){"""

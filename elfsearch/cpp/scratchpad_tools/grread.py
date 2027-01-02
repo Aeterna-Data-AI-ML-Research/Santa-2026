@@ -1,6 +1,6 @@
 """grread.py : growth test gr1, FIRST run of each puzzle (repeats caused by the weak-run bug of 1 Jan left out): best of (grown length, end) above the record; rule: polish only if >=3 of 24 within +1"""
 import re,collections
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'; g={}; c={}; rep=collections.Counter(); bst={}
+S='/Volumes/pics/kaggle/santa/work/'; g={}; c={}; rep=collections.Counter(); bst={}
 for l in open(S+'farm/farm.log'):
     if ' x ' in l and 'LA gr1' in l:
         m=re.search(r'x (scored_\d+).*grown (\d+), last cooling .*end (\d+) best (\d+)',l)

@@ -8,7 +8,7 @@ Writes prio.json = {id: rate} and prints the groups."""
 import json,sys,collections
 sys.path.insert(0,'/Volumes/pics/kaggle/santa/elfsearch/cpp')
 from run_vsa import rd,P
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'; B=rd(S+'live/best.csv'); R=json.load(open(S+'softness_runs.json')); Rs=json.load(open(S+'resid.json'))
+S='/Volumes/pics/kaggle/santa/work/'; B=rd(S+'live/best.csv'); R=json.load(open(S+'softness_runs.json')); Rs=json.load(open(S+'resid.json'))
 def cls(k):
     p=P[k]; b=[t.bit_length() for t in p.targets]; m=sum(b)/len(b)
     if Rs[k][1]: return 'eq%d'%(10*round((m+1)/10)-1) if m>30 else 'tiny'

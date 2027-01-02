@@ -4,7 +4,7 @@ Idea: two equal-size solutions that differ in two independent regions can be rec
 import sys,json,glob,subprocess,os,time
 sys.path.insert(0,'/Volumes/pics/kaggle/santa/elfsearch/cpp')
 from run_vsa import rd,P,replay
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'; D='/Volumes/pics/kaggle/santa/elfsearch/cpp/'
+S='/Volumes/pics/kaggle/santa/work/'; D='/Volumes/pics/kaggle/santa/elfsearch/cpp/'
 B=rd(S+'live/best.csv'); secs=sys.argv[1]; ENV={**os.environ,'VSA_NM':'600','VSA_STAGE':'1','VSA_UP':'.0375','VSA_PW':'2','VSA_RL':'0','VSA_TR':'1'}
 def run(k,vals,seed,hi='0.25'):
     p=P[k]; t=sorted(set(p.targets)); n=len(vals)+len(p.starts)+60; w=3 if n<=192 else 4 if n<=256 else 5 if n<=320 else 6 if n<=384 else 7

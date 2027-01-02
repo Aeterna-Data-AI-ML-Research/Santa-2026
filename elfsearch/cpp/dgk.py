@@ -2,7 +2,7 @@
 import sys,json,random,subprocess,os
 from concurrent.futures import ThreadPoolExecutor
 from run_vsa import *
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/live/'; B=rd(S+'best.csv'); BIN=os.environ.get('BIN','vsa')
+S='/Volumes/pics/kaggle/santa/work/live/'; B=rd(S+'best.csv'); BIN=os.environ.get('BIN','vsa')
 def go(k):
     k='scored_'+k; p=P[k]; vs=[x for x in dict.fromkeys(replay(p,B[k])) if x not in p.start_set]; s=starts_of(p); t=list(p.targets); w=min(6,max(2,(len(vs)+len(s)+60+63)//64))
     inp=' '.join(map(str,[k,p.limit,len(s),*s,len(t),*t,len(vs),*vs,0]))+'\n'

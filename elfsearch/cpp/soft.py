@@ -2,7 +2,7 @@
 import sys,os,json,random,re,statistics as st
 from concurrent.futures import ThreadPoolExecutor
 from run_vsa import *
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/live/'; B={k:len(v) for k,v in rd(S+'best.csv').items()}; A=json.load(open(S+'starts_all.json'))
+S='/Volumes/pics/kaggle/santa/work/live/'; B={k:len(v) for k,v in rd(S+'best.csv').items()}; A=json.load(open(S+'starts_all.json'))
 def level(k,secs,seed,binary='vsr',env={}):
     x=random.Random(f'{k}{seed}').choices(A[k],[z[2] for z in A[k]])[0]; o=launch_x(P[k],x[3],[],secs,500+seed,.3,.08,.8,B[k],10,0,binary,{'VSA_NM':'600','VSA_TR':'1','VSA_STAGE':'1',**env}).stdout.read().split('\n')
     T=[float(m[1]) for l in o for m in [re.match(r'TR .* shr (\S+) min',l)] if m and float(m[1])>0]; e=[l for l in o if l[:1]=='E'][-1].split(); return st.mean(T[6:16])-B[k],int(e[e.index('min')+1])-B[k],x[0]-B[k]

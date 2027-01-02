@@ -2,7 +2,7 @@
 import sys,subprocess
 sys.path.insert(0,'/Volumes/pics/kaggle/santa/elfsearch/cpp')
 from run_vsa import rd,P,replay,HERE
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 B=rd(S+'live/best.csv'); secs=sys.argv[1]
 for f in sys.argv[2:]:
     for l in open(f):

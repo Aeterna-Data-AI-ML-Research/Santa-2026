@@ -10,7 +10,7 @@ import sys, csv, json, glob, os, collections, time
 sys.path.insert(0, '/Volumes/pics/kaggle/santa/elfsearch/cpp')
 from run_vsa import rd, P, is_valid, feed
 csv.field_size_limit(10**9)
-S = '/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'; R = json.load(open(S + 'resid.json')); DMAX = 4; DAYS = 4
+S = '/Volumes/pics/kaggle/santa/work/'; R = json.load(open(S + 'resid.json')); DMAX = 4; DAYS = 4
 X = dict(a.split('=') for a in sys.argv[1:] if '=' in a); FRONT = int(X.get('front', 20))
 def cls(k):
     p = P[k]; b = [t.bit_length() for t in p.targets]; m = sum(b) / len(b)

@@ -1,7 +1,7 @@
 """coinc.py : coincidences between targets (shared large factor, tiny difference) beyond chance, and whether the record program explains them"""
 import math,collections,json,sys
 from run_vsa import rd,P,replay
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'; B=rd(S+'live/best.csv')
+S='/Volumes/pics/kaggle/santa/work/'; B=rd(S+'live/best.csv')
 tot=collections.Counter(); per={}
 for k,p in P.items():
     if len(B[k])<75: continue

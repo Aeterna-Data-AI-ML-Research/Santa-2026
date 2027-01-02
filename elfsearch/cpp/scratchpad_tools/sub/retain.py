@@ -2,7 +2,7 @@
 import sys,os
 sys.path.insert(0,'/Volumes/pics/kaggle/santa/elfsearch/cpp')
 import lns
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 for a in ('0335','0386','0571','0670','0849'):
     f=S+'farm/feeds/%s_%s.txt'%(sys.argv[1] if len(sys.argv)>1 else 'own',a)
     if not os.path.exists(f): continue

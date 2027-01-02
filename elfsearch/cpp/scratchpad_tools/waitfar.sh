@@ -1,6 +1,6 @@
 #!/bin/bash
 # waitfar.sh MINUTES : wait until batches far (76 runs) and far2 (124 runs) have finished or MINUTES passed, then print both tables and the control
-S=/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad; END=$(( $(date +%s) + $1*60 ))
+S=/Volumes/pics/kaggle/santa/work; END=$(( $(date +%s) + $1*60 ))
 while [ $(date +%s) -lt $END ]; do
   A=$(grep -c 'bench=far ' $S/farm/queue.txt); B=$(grep -c 'bench=far2 ' $S/farm/queue.txt)
   R=$(curl -s -m 8 "http://127.0.0.1:8766/status?t=$(cat $S/farm/token)" | grep -c 'bench=far')

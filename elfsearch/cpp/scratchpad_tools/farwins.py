@@ -1,6 +1,6 @@
 """farwins.py : per winning far-start run (batches far, far2): puzzle, arm, share and extra length of the start, and the end."""
 import re,json
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 p1=json.load(open(S+'far_pick.json')); p2=json.load(open(S+'far2_pick.json'))
 import collections; A=collections.defaultdict(lambda:[0,0,set(),set()])
 for l in open(S+'farm/farm.log',errors='replace'):

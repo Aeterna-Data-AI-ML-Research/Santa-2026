@@ -2,7 +2,7 @@
 import sys,subprocess
 sys.path.insert(0,'/Volumes/pics/kaggle/santa/elfsearch/cpp')
 from run_vsa import rd,P,replay,HERE
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 B=rd(S+'live/best.csv'); secs=sys.argv[1]
 for a in sys.argv[2:]:
     k='scored_'+a[-4:]; p=P[k]; t=sorted(p.targets); v=[y for y in dict.fromkeys(replay(p,B[k])) if y not in p.start_set]

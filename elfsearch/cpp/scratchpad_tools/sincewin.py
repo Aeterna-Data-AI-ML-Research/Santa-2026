@@ -1,5 +1,5 @@
 import re,collections,sys
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 c=collections.Counter(); cpu=collections.Counter(); wins=[]; byh=collections.defaultdict(collections.Counter)
 for l in open(S+'farm/farm.log'):
     m=re.match(r'(\d\d):(\d\d) run (\S+) (\d+) (.*?)\[(.*?)\].*?wall (\d+).*@(\S+)',l)

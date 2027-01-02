@@ -4,7 +4,7 @@ import sys,subprocess,os,json
 sys.path.insert(0,'/Volumes/pics/kaggle/santa/elfsearch/cpp')
 from run_vsa import rd,P
 from lns import derive
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 name=sys.argv[1]; extra=dict(x.split('=') for x in sys.argv[2].split()) if len(sys.argv)>2 and sys.argv[2] else {}
 ids=sys.argv[3].split(',') if len(sys.argv)>3 else ['0335','0386','0571','0670','0849']
 B=rd(S+'live/best.csv'); SEEDS=int(os.environ.get('SEEDS',6))

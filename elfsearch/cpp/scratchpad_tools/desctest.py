@@ -2,7 +2,7 @@
 import ast, sys, os, re, json, threading, shutil
 sys.path.insert(0, '/Volumes/pics/kaggle/santa/elfsearch/cpp')
 from run_vsa import rd, P, replay
-S = '/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'; T = S + 'fm_test/'
+S = '/Volumes/pics/kaggle/santa/work/'; T = S + 'fm_test/'
 src = open(T + 'fm.py').read(); tree = ast.parse(src)
 fn = [n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == 'desc_step'][0]
 logs = []

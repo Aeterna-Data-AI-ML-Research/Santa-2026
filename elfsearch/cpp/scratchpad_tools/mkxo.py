@@ -4,7 +4,7 @@ Local probe (xo_probe.py, 0054, 15 s cold): a random-order prune of the union is
 import sys, os, json
 sys.path.insert(0, '/Volumes/pics/kaggle/santa/elfsearch/cpp')
 from run_vsa import rd, P, replay
-S = '/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S = '/Volumes/pics/kaggle/santa/work/'
 B = rd(S + 'live/best.csv'); PK = json.load(open(S + 'eq1_pick.json')); GO = '--go' in sys.argv
 def vs(p, prog): return [x for x in dict.fromkeys(replay(p, prog)) if x not in set(p.starts)]
 lines = []

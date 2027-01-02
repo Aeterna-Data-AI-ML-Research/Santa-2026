@@ -1,6 +1,6 @@
 """eqctl.py : for the puzzles whose far/mid start was at RECORD LENGTH: alternative-start runs against record-start standard reheats at the same record length (bench history, farm.log)."""
 import re,json,collections
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 p1=json.load(open(S+'far_pick.json')); p2=json.load(open(S+'far2_pick.json'))
 eq={k:v[0] for k,v in p1.items() if v[1]==0}; eq.update({k:v[0] for k,v in p2.items() if v[1]==0})
 one={k for k,v in p1.items() if v[1]==1}|{k for k,v in p2.items() if v[1]==1}

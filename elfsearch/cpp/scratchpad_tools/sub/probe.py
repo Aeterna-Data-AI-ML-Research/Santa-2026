@@ -5,7 +5,7 @@ import sys,subprocess,os,collections
 sys.path.insert(0,'/Volumes/pics/kaggle/santa/elfsearch/cpp')
 from run_vsa import rd,P
 from lns import derive
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 B=rd(sys.argv[1]); SEEDS=int(os.environ.get('SEEDS',10))
 ENV={**os.environ,'VSA_NM':'600','VSA_UP':'0','VSA_K1':'100','VSA_RL':'0','VSA_MS':'100','VSA_H':'100'}
 for a in sys.argv[2:]:

@@ -1,6 +1,6 @@
 import json,math,statistics as st
 from run_vsa import *
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/live/'; B=rd(S+'best.csv'); R=json.load(open(S+'rough.json')); A=json.load(open(S+'starts_all.json'))
+S='/Volumes/pics/kaggle/santa/work/live/'; B=rd(S+'best.csv'); R=json.load(open(S+'rough.json')); A=json.load(open(S+'starts_all.json'))
 def feats(k,vals):
     p=P[k]; L=p.limit; T=set(p.targets); S0=set(p.start_set); V=set(vals)|S0; o=sorted(V); need={v:set() for v in V}
     # derivation: recipes of each value from values of the set

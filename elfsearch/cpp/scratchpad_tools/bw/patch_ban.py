@@ -1,6 +1,6 @@
 """patch_ban.py : bw/vkick.cpp -> bw/vkb.cpp : with VSA_KB=1 the kicked values stay banned for the whole run (no random add, no rebuild plan, no cluster plan
 may bring them back), so the cooling has to settle on another base."""
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 t=open(S+'bw/vkick.cpp').read()
 def rep(a,b):
     global t

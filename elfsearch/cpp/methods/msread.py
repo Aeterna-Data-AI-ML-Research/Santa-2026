@@ -1,6 +1,6 @@
 """msread.py BENCH CTL [SECS] : paired table of the home-machine method tests from farm.log (ends above the record; pairs in order of appearance per puzzle)"""
 import re,sys,collections,statistics as st
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'; be,c=sys.argv[1:3]; T=collections.defaultdict(list)
+S='/Volumes/pics/kaggle/santa/work/'; be,c=sys.argv[1:3]; T=collections.defaultdict(list)
 for l in open(S+'farm/farm.log'):
     if ' run scored_' not in l or 'bench=%s '%be not in l: continue
     a=l.split(); w=int(a[a.index('wall')+1])

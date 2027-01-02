@@ -3,7 +3,7 @@ record-start lines (rec=1) the rate of their puzzle from prio.json (prio.py: cla
 lineage 5 % when they share under 60 % of the values (arms s30 s60 far mid bank n1), else 0.5 %. Highest rate first, order kept inside equal rates; descent lines
 (bench=dz without arm=eq) are dealt in as every 4th line. Rule (user, 29 and 31 Dec, 1 Jan): about three slots in four must be able to produce a record."""
 import os,sys,re,json
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'; p=S+'farm/queue.txt'; q=[l for l in open(p).read().split('\n') if l.strip()]
+S='/Volumes/pics/kaggle/santa/work/'; p=S+'farm/queue.txt'; q=[l for l in open(p).read().split('\n') if l.strip()]
 PR=json.load(open(S+'prio.json')) if os.path.exists(S+'prio.json') else {}
 slow=lambda l:('bench=dz' in l and 'arm=eq' not in l) or 'bench=gr1 ' in l      # gr1 (1 Jan): from-nothing runs, research share
 r0=lambda k:PR.get(k,.02)

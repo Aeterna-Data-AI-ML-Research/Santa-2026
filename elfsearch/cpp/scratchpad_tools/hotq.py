@@ -4,7 +4,7 @@ Starts 1.0 / 1.5 / 2.2 with the growth and the time a standard run has from that
 import sys,json,math,random
 sys.path.insert(0,'/Volumes/pics/kaggle/santa/elfsearch/cpp')
 from run_vsa import rd
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 B=rd(S+'live/best.csv'); bd=json.load(open(S+'live/bound.json')); random.seed(int(sys.argv[1]) if len(sys.argv)>1 else 1); per=int(sys.argv[2]) if len(sys.argv)>2 else 8
 G={'48-52 mixed':[k for k in B if 48<=bd[k][3]<52 and bd[k][4]>3],'48-52 same':[k for k in B if 48<=bd[k][3]<52 and bd[k][4]<=3],'56-60 same':[k for k in B if bd[k][3]>=56]}
 out=[]

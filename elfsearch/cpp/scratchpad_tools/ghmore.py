@@ -4,7 +4,7 @@ content changed are downloaded, pinned to the commit, into gh_more/<owner>__<bra
 or below our live length is refereed; 4. with --go the shorter ones are merged as PUBLIC gains with the repository credited (the submit loop publishes), and equal-length
 programs of another lineage (under 60 % shared values, never queued) become starts on the bench (batch gh1). State: gh_more/seen.json. One line to night/chain.log."""
 import sys,os,json,csv,gzip,re,glob,subprocess,time,collections,hashlib
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'; C='/Volumes/pics/kaggle/santa/elfsearch/cpp/'; G=S+'gh_more/'; GO='--go' in sys.argv
+S='/Volumes/pics/kaggle/santa/work/'; C='/Volumes/pics/kaggle/santa/elfsearch/cpp/'; G=S+'gh_more/'; GO='--go' in sys.argv
 REPOS=('ppx16/santa2026-engines','codzze/santa-2026-elf-calculator'); RUNS=4; csv.field_size_limit(10**9)
 def log(*a): print(time.strftime('%d %H:%M'),*a,flush=True)
 def note(t):

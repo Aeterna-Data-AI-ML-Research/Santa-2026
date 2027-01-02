@@ -11,7 +11,7 @@ Farm: queue options st1=CUT (stage 1; its end set goes to farm/st1.jsonl and que
 import sys,json,subprocess,os
 from run_vsa import rd,P,HERE
 from lns import derive
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 ENV={'VSA_NM':'600','VSA_STAGE':'1','VSA_UP':'.6','VSA_PW':'2','VSA_RL':'0','VSA_TR':'1'}
 def width(n): return 3 if n<=192 else 4 if n<=256 else 5 if n<=320 else 6 if n<=384 else 7
 def cut_of(p,lo=5):

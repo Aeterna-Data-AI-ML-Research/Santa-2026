@@ -1,5 +1,5 @@
 import json,re,glob,collections,statistics as st
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 D='/Volumes/pics/kaggle/santa/elfsearch/cpp/'
 b=json.load(open(S+'live/bound.json'))
 txt=''

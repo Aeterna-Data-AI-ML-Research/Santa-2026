@@ -3,7 +3,7 @@ started from the record (rec=1), in time order per puzzle. For each puzzle the F
 mean end above the start among runs without a gain); the SECOND half gives the outcome (share of runs that ended shorter). Runs are grouped by the record length
 at the time, so a gain starts a new group."""
 import re,glob,os,collections,statistics,json,sys
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 runs=collections.defaultdict(list)   # (id, start length) -> [end - start] in time order
 dirs=sorted(glob.glob(S+'r*logs'),key=lambda d:int(re.search(r'r(\d+)logs',d).group(1)))
 for d in dirs:

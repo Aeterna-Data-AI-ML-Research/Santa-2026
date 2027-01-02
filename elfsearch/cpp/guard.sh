@@ -1,9 +1,9 @@
 #!/bin/bash
 # guard.sh MINUTES : push pending searches when Kaggle has a free slot (main notebook goes first), merge gains from live logs, return on a gain or after MINUTES
-S=/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad; K=$(ls -d ~/Library/Python/*/bin | head -1)/kaggle; cd /Volumes/pics/kaggle/santa/elfsearch/cpp; E=$(( $(date +%s) + 60*$1 )); n=0
+S=/Volumes/pics/kaggle/santa/work; K=$(ls -d ~/Library/Python/*/bin | head -1)/kaggle; cd /Volumes/pics/kaggle/santa/elfsearch/cpp; E=$(( $(date +%s) + 60*$1 )); n=0
 total() { python3 - <<'P'
 from run_vsa import *
-print(sum(map(len,rd('/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/live/best.csv').values())))
+print(sum(map(len,rd('/Volumes/pics/kaggle/santa/work/live/best.csv').values())))
 P
 }
 T0=$(total)

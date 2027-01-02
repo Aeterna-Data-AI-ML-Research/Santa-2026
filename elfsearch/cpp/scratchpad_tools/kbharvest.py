@@ -5,7 +5,7 @@ than the record itself)? Already harvested states are remembered in kbe_done.jso
 import sys,json,os,glob
 sys.path.insert(0,'/Volumes/pics/kaggle/santa/elfsearch/cpp')
 from run_vsa import rd,P,replay
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'; B=rd(S+'live/best.csv'); dp=S+'kbe_done.json'; done=set(json.load(open(dp))) if os.path.exists(dp) else set()
+S='/Volumes/pics/kaggle/santa/work/'; B=rd(S+'live/best.csv'); dp=S+'kbe_done.json'; done=set(json.load(open(dp))) if os.path.exists(dp) else set()
 E=[]
 for l in open(S+'farm/ends0.jsonl'):
     try: e=json.loads(l)

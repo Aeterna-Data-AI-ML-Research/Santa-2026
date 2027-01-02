@@ -1,7 +1,7 @@
 """patch_bw.py : vslow.cpp -> bw/vbw.cpp with a BASE WALK (VSA_BW=max steps, inside the shared-value elimination of polish mode):
 an equal-cost replacement of a shared value is KEPT instead of undone, the replaced value joins a ban list that no plan may bring back, and the walk goes on
 from the new state. Every kept step prints a BW line and the value set (BS line); a shorter set is printed as usual (P4 and V lines)."""
-D='/Volumes/pics/kaggle/santa/elfsearch/cpp/'; S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+D='/Volumes/pics/kaggle/santa/elfsearch/cpp/'; S='/Volumes/pics/kaggle/santa/work/'
 t=open(D+'vslow.cpp').read()
 def rep(a,b):
     global t

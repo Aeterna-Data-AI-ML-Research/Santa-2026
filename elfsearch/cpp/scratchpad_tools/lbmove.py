@@ -1,6 +1,6 @@
 """lbmove.py [HOURS] : leaderboard snapshots of the last HOURS: teams, our rank and score, silver / bronze lines, and how many teams sit in bands just under the silver line."""
 import csv,glob,re,sys,calendar,time
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'; H=float(sys.argv[1]) if len(sys.argv)>1 else 14
+S='/Volumes/pics/kaggle/santa/work/'; H=float(sys.argv[1]) if len(sys.argv)>1 else 14
 P=[]
 for f in glob.glob(S+'lb_*/*.csv'):
     m=re.search(r'(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d)',f)

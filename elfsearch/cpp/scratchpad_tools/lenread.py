@@ -1,6 +1,6 @@
 """lenread.py N [N2 ...] : read the paired run-length test of Kaggle round(s) N: notebooks 1+2 = one double-length run per record, 3+4 = two standard runs per record (lentest_rN.json)."""
 import sys,re,json,collections,os
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 tot=collections.defaultdict(lambda:[0,0,0,0,0.0,[],0,0])   # arm -> first runs, wins, steps, puzzles improved, CPU h, ev per s, follow-up runs, follow-up steps
 for N in sys.argv[1:]:
     if not os.path.exists(S+'lentest_r%s.json'%N): print('round',N,'was not a length test'); continue

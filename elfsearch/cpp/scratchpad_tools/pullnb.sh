@@ -1,6 +1,6 @@
 #!/bin/bash
 # pullnb.sh LISTFILE : pull the SOURCE of public notebooks (one ref per line) into study3/<owner>_<name>/ for reading as text. Nothing pulled is ever run.
-S=/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad
+S=/Volumes/pics/kaggle/santa/work
 B=$(ls -d ~/Library/Python/*/bin | head -1)
 K=$B/kaggle
 mkdir -p $S/study3

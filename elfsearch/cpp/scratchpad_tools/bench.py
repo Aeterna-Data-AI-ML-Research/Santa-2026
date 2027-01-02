@@ -1,6 +1,6 @@
 """bench.py NAME : read a test-bench batch from farm.log (queue lines tagged bench=NAME arm=ARM). Per arm: runs, mean end against the record, wins; per puzzle the arms side by side."""
 import re,sys,collections,statistics as st
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'; name=sys.argv[1]; R=collections.defaultdict(lambda:collections.defaultdict(list)); X=collections.defaultdict(list)
+S='/Volumes/pics/kaggle/santa/work/'; name=sys.argv[1]; R=collections.defaultdict(lambda:collections.defaultdict(list)); X=collections.defaultdict(list)
 for l in open(S+'farm/farm.log'):
     t=re.search(r'\[(.*?)\]',l)
     if not t or 'bench=%s '%name not in t.group(1)+' ': continue

@@ -3,7 +3,7 @@ wins (eq39, mix30, mix40, 120+ steps) and that were not on the older gap map; 6 
 import json,sys
 sys.path.insert(0,'/Volumes/pics/kaggle/santa/elfsearch/cpp')
 from run_vsa import rd,P
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'; G=json.load(open(S+'live/gap30.json')); R=json.load(open(S+'resid.json')); B=rd(S+'live/best.csv')
+S='/Volumes/pics/kaggle/santa/work/'; G=json.load(open(S+'live/gap30.json')); R=json.load(open(S+'resid.json')); B=rd(S+'live/best.csv')
 def cls(k):
     p=P[k]; b=[t.bit_length() for t in p.targets]; m=sum(b)/len(b)
     if R[k][1]: return 'eq%d'%(10*round((m+1)/10)-1) if m>30 else 'tiny'

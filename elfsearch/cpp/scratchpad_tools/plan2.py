@@ -4,7 +4,7 @@ import sys,json,collections
 sys.path.insert(0,'.')
 from run_vsa import rd,P
 import lns
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 B=rd(S+'live/best.csv')
 def inv(T,k,L):
     o=[T+k]

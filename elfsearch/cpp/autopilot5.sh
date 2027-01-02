@@ -2,7 +2,7 @@
 # autopilot5.sh END_EPOCH : (as autopilot4, plus MINGAP seconds between submissions, default 1500, so the submission budget lasts the night)
 # autopilot4.sh END_EPOCH : every few minutes merge refereed own gains from the live Kaggle logs and the Mac search; when the file got shorter,
 # fetch and merge newer public programs once (pubhour.sh, one pass), record, test the notebook, then publish and submit it at once (user rule of 27 Dec 07:53)
-S=/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad; cd /Volumes/pics/kaggle/santa/elfsearch/cpp; R=0
+S=/Volumes/pics/kaggle/santa/work; cd /Volumes/pics/kaggle/santa/elfsearch/cpp; R=0
 late() { [ $(date +%s) -ge 1798416000 ]; }   # after 02:00 on 28 Dec the user allows another 80 submissions
 cap() { late && echo 160 || echo 80; }; gap() { late && echo 300 || echo 840; }   # seconds between submissions, so each budget lasts its part of the night
 tot() { python3 -I $S/tools/verify.py $S/live/best.csv | sed -n 's/^VALID \([0-9]*\).*/\1/p'; }

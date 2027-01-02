@@ -3,7 +3,7 @@ import sys,collections
 sys.path.insert(0,'/Volumes/pics/kaggle/santa/elfsearch/cpp')
 from run_vsa import rd,P
 from lns import derive
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 N=rd(S+'live/best.csv'); O=rd(S+'live/best_before_merge_1810.csv')
 def c(z): b=z.bit_length(); return 'S' if b<=20 else 'M' if b<=36 else 'L' if b<=44 else 'X'
 def op(z,a,b):

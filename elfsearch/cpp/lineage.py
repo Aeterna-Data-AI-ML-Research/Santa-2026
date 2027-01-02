@@ -1,7 +1,7 @@
 """lineage.py : unrelated programs close to the best (other public lineages) -> live/lineage.json {id: [[length, jaccard, values], ...]}"""
 import csv,json,glob,sys
 from run_vsa import *
-csv.field_size_limit(10**9); S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+csv.field_size_limit(10**9); S='/Volumes/pics/kaggle/santa/work/'
 B=rd(S+'live/best.csv'); C={}
 def add(k,v):
     v=frozenset(v); 

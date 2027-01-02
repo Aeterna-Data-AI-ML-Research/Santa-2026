@@ -1,6 +1,6 @@
 """arms.py : farm results per test arm (from farm.log run lines): runs, CPU hours, early stops, ends near the record, wins"""
 import re,collections
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/farm/farm.log'
+S='/Volumes/pics/kaggle/santa/work/farm/farm.log'
 A=collections.defaultdict(lambda:dict(n=0,h=0,stop=0,near=0,win=0,steps=0,ends=[]))
 import sys
 T=open(S).read()

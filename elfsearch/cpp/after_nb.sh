@@ -1,6 +1,6 @@
 #!/bin/bash
 # after_nb.sh VERSION : submit that notebook version if better, then bring its gains and run log back here
-S=/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad; $S/tools/submit_nb.sh $1 400
+S=/Volumes/pics/kaggle/santa/work; $S/tools/submit_nb.sh $1 400
 cd /Volumes/pics/kaggle/santa/elfsearch/cpp; D=$S/nb_v$1; [ -s $D/wins.jsonl ] && python3 merge_wins.py $D/wins.jsonl
 python3 - $D <<'P'
 import json,sys,os,collections

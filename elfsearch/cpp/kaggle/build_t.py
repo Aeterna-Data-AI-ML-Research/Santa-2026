@@ -1,6 +1,6 @@
 """Parallel search notebooks: python3 build_s.py HOURS  ->  kaggle/search1..3/{run.py,kernel-metadata.json}, each with its own third of the gap puzzles."""
 import lzma,base64,gzip,json,os,sys
-H=os.path.dirname(os.path.abspath(__file__)); CPP=os.path.dirname(H); E=os.path.join(os.path.dirname(CPP),'elfsearch'); S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/live/'
+H=os.path.dirname(os.path.abspath(__file__)); CPP=os.path.dirname(H); E=os.path.join(os.path.dirname(CPP),'elfsearch'); S='/Volumes/pics/kaggle/santa/work/live/'
 sys.path.insert(0,CPP); os.chdir(CPP); A=json.load(open(S+'pool.json')); G0={g[0]:g[1]-g[2] for g in json.load(open(S+'gaps.json'))}
 from run_vsa import rd,replay,P
 B=rd(S+'best.csv'); KB=json.load(open(H+'/upload/kernel-metadata.json'))

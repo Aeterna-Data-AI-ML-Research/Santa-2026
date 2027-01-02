@@ -2,7 +2,7 @@
 scored by USES = how many values of the program could be rebuilt in one step from the seed and another value (without a cycle). Where do the seeds that led to a
 win in the seed test (bw/seedtest.json) stand in that ranking, against the win's other new values and against random candidates?"""
 import sys,json,statistics,collections
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 sys.path.insert(0,S)
 from region import derive
 E=json.load(open(S+'essence3.json')); T=json.load(open(S+'bw/seedtest.json'))

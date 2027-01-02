@@ -1,6 +1,6 @@
 """pick14.py : candidates for the next round. Mixed-size puzzles, with the current gap to the bound.py limit, today's runs and their outcomes."""
 import json,re,glob,subprocess,sys
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'; D='/Volumes/pics/kaggle/santa/elfsearch/cpp/'
+S='/Volumes/pics/kaggle/santa/work/'; D='/Volumes/pics/kaggle/santa/elfsearch/cpp/'
 subprocess.run(['python3','bound.py'],cwd=D,capture_output=True)
 b=json.load(open(S+'live/bound.json')); o=json.load(open(S+'bound_d26.json'))
 txt=''

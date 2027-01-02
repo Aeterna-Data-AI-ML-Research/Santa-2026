@@ -5,7 +5,7 @@ commit, into gh_pgkm/files/<branch>/ (data only, never run); 3. if anything chan
 4. ghmerge.py merges the valid ones as PUBLIC gains (changelog entry with the commits; the submit loop then publishes). State: gh_pgkm/seen.json.
 One line per check goes to night/chain.log; details to night/ghwatch.log."""
 import sys,os,json,subprocess,time
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'; G=S+'gh_pgkm/'; REPO='PGKM16/2026santakaggle'
+S='/Volumes/pics/kaggle/santa/work/'; G=S+'gh_pgkm/'; REPO='PGKM16/2026santakaggle'
 def log(*a):
     l=time.strftime('%d %H:%M ')+' '.join(map(str,a)); print(l,flush=True)
 def note(t): open(S+'night/chain.log','a').write('%s repository check (PGKM16): %s\n'%(time.strftime('%H:%M'),t))

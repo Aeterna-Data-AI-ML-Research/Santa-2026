@@ -3,7 +3,7 @@ Question: does a run leave exits unused that an exhaustive check of every one-st
 import sys,subprocess,os,time,json,collections
 sys.path.insert(0,'/Volumes/pics/kaggle/santa/elfsearch/cpp')
 from run_vsa import rd,P
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'; mode=sys.argv[1]; B=rd(S+'live/best.csv')
+S='/Volumes/pics/kaggle/santa/work/'; mode=sys.argv[1]; B=rd(S+'live/best.csv')
 ENV={**os.environ,'VSA_NM':'1200','VSA_UP':'0','VSA_RL':'0','VSA_MS':'100','VSA_H':'100','VSA_DP':'100','VSA_FR':'1','VSA_DW':'100','VSA_DQ':'100','VSA_POLISH':'2'}
 if mode=='d': ENV.update({'VSA_K1':'100','VSA_POLISH2':'40','VSA_POLISH3':'1','VSA_POLISH4':'1','VSA_EQ':'1','VSA_PT':'60'})
 E=[json.loads(l) for l in open(S+'farm/ends0.jsonl')]; seen=set(); c=collections.Counter(); t0=time.time(); out=open(S+'polends_%s.V'%mode,'a')

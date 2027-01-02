@@ -1,5 +1,5 @@
 import csv,glob
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 def rd(d):
     f=[g for g in glob.glob(S+d+'/*.csv') if '/._' not in g][0]; return {x['TeamId']:(float(x['Score']),x['TeamName']) for x in csv.DictReader(open(f,encoding='utf-8-sig'))}
 def line(t,p): s=sorted(x[0] for x in t.values()); return int(s[int(len(s)*p)-1])

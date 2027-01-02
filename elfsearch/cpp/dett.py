@@ -1,7 +1,7 @@
 """dett.py versions : same work for each version (fake clock); prints whether the results are identical and the real CPU time"""
 import sys,os,json,subprocess,resource
 from run_vsa import *
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/live/'; A=json.load(open(S+'starts_all.json')); B=rd(S+'best.csv'); V=sys.argv[1].split(','); SEC=sys.argv[2] if len(sys.argv)>2 else '4'
+S='/Volumes/pics/kaggle/santa/work/live/'; A=json.load(open(S+'starts_all.json')); B=rd(S+'best.csv'); V=sys.argv[1].split(','); SEC=sys.argv[2] if len(sys.argv)>2 else '4'
 tot={}
 for k in ['scored_'+i for i in sys.argv[3].split(',')]:
     for ms in ('0','50'):

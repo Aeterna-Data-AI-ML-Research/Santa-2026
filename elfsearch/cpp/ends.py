@@ -2,7 +2,7 @@
 import sys,statistics as st
 from concurrent.futures import ThreadPoolExecutor
 from run_vsa import *
-N=rd('/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/live/best.csv'); W,S=int(sys.argv[1]),int(sys.argv[2]); ids=['scored_'+x for x in sys.argv[3].split(',')]; arms=sys.argv[4:]
+N=rd('/Volumes/pics/kaggle/santa/work/live/best.csv'); W,S=int(sys.argv[1]),int(sys.argv[2]); ids=['scored_'+x for x in sys.argv[3].split(',')]; arms=sys.argv[4:]
 def go(j):
     a,k,s=j; b,hi,lo,rb,t=a.split(':'); b,nm,big=b.split('@'); v=[x for x in dict.fromkeys(replay(P[k],N[k])) if x not in P[k].start_set]
     e=[x for x in launch_x(P[k],v,[],float(t.split('/')[0]),500+s,float(hi),float(lo),float(rb),1,10,0,b,{'VSA_NM':nm,'VSA_BIG':big,'VSA_PN':(t+'/1').split('/')[1]}).stdout.read().split('\n') if x[:1]=='E'][-1].split(); return a,k,int(e[e.index('end')+1])-len(N[k])

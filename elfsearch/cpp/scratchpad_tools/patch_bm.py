@@ -3,7 +3,7 @@ State = a program whose leaves are at their floor. Move: take one shared value o
 cheapest plan set found (budget from one value fewer up to VSA_BD more), then rebuild every value strictly shorter where possible. The move is kept when the
 program is no longer, or with probability exp(-growth/BM) while the size stays within VSA_BX of the start. Values taken out are banned for VSA_BT moves.
 Shorter programs print P4 and V lines; states at or below the start size print BS lines (every VSA_BG kept moves)."""
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 t=open(S+'bw/vkb.cpp').read()
 def rep(a,b):
     global t

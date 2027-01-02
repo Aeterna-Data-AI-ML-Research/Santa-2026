@@ -4,7 +4,7 @@ import sys,subprocess,os
 sys.path.insert(0,'/Volumes/pics/kaggle/santa/elfsearch/cpp')
 import lns
 from run_vsa import P
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 a,secs,seed=sys.argv[1],sys.argv[2],int(sys.argv[3]); k='scored_'+a; line,m=lns.make(k,18,'tail',seed); t=line.split(); ns=int(t[2]); nt=int(t[3+ns]); head=t[:4+ns+nt]
 n=m['cone']+m['keep']+len(P[k].starts)+60; w=4 if n<=256 else 5
 ENV={**os.environ,'VSA_NM':'600','VSA_STAGE':'1','VSA_UP':'.6','VSA_PW':'2','VSA_RL':'0','VSA_TR':'1'}

@@ -1,6 +1,6 @@
 #!/bin/bash
 # next11.sh q : when search notebook q ends its round, save its log, merge its gains (refereed by merge_wins.py), then push its round 11 part to end at 09:56
-cd /Volumes/pics/kaggle/santa/elfsearch/cpp; S=/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad; K=$(ls -d ~/Library/Python/*/bin | head -1)/kaggle; q=$1; R=moranzavdi/santa-2026-engine-search-$q
+cd /Volumes/pics/kaggle/santa/elfsearch/cpp; S=/Volumes/pics/kaggle/santa/work; K=$(ls -d ~/Library/Python/*/bin | head -1)/kaggle; q=$1; R=moranzavdi/santa-2026-engine-search-$q
 while true; do s=$($K kernels status $R 2>/dev/null | tail -1); case "$s" in *RUNNING*|*QUEUED*|"") ;; *) break;; esac; [ $(date +%H%M) -gt 0815 ] && echo "$q still running at 08:15" && exit; sleep 40; done
 perl -e 'alarm 40; exec @ARGV' $K kernels logs $R 2>/dev/null > $S/r10logs/s$q.txt; grep -E '^run|^WIN|UNFIT' $S/r10logs/s$q.txt | cut -c1-120
 sed -n 's/.*PROGRAM \({.*}\).*/\1/p' $S/r10logs/s$q.txt > $S/r10logs/wins$q.jsonl

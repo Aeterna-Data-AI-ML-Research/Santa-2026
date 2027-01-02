@@ -3,7 +3,7 @@ start that the winning set dropped, values it added, and the bit length of the l
 import re, os, sys
 sys.path.insert(0, '/Volumes/pics/kaggle/santa/elfsearch/cpp')
 from run_vsa import P
-S = '/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S = '/Volumes/pics/kaggle/santa/work/'
 rows = []
 for l in open(S + 'farm/farm.log', errors='replace'):
     if ' run ' not in l[:12] or 'feed=' not in l or 'raw=1' in l: continue

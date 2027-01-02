@@ -1,7 +1,7 @@
 """kickclue2.py : the IN side of the 13 exact wins. W = start - O + I. How many new values have no new parent (in-roots), does one new value sit above all the
 others, and how do the new values chain (longest chain of new values, new values that are used by 2+ values / serve 2+ targets)?"""
 import sys,json,statistics,collections
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 sys.path.insert(0,S); sys.path.insert(0,'/Volumes/pics/kaggle/santa/elfsearch/cpp')
 from region import derive
 E=json.load(open(S+'essence3.json')); R=[]

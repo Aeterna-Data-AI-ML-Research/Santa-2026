@@ -7,7 +7,7 @@ Forms: q*(Tj+c2)+c1, and Tj*Tk + c1 (a product of two targets)."""
 import sys,json,collections
 from run_vsa import rd,P,HERE
 from lns import derive
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 def pairs(pool,L,cap=1<<62):
     R={}; pl=sorted(pool)
     for i,a in enumerate(pl):

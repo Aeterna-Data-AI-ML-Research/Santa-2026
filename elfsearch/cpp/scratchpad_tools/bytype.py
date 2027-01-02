@@ -1,5 +1,5 @@
 import re,collections
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 L=[l for l in open(S+'farm/farm.log')]; last={}; C=collections.defaultdict(collections.Counter); half=len(L)//2
 for i,l in enumerate(L):
     if ' run ' in l:

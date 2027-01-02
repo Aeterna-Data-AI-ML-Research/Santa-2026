@@ -2,7 +2,7 @@
 import sys,subprocess,random,time
 from concurrent.futures import ThreadPoolExecutor
 from run_vsa import *
-B=rd('/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/live/best.csv')
+B=rd('/Volumes/pics/kaggle/santa/work/live/best.csv')
 W,secs=int(sys.argv[1]),float(sys.argv[2]); ids=sys.argv[3].split(','); his=[float(x) for x in sys.argv[4].split(',')]
 los=[float(x) for x in (sys.argv[5] if len(sys.argv)>5 else '.2').split(',')]; ages=[int(x) for x in (sys.argv[6] if len(sys.argv)>6 else '10').split(',')]
 def go(j):

@@ -2,7 +2,7 @@
 import sys,json,random,subprocess,os,collections
 from concurrent.futures import ThreadPoolExecutor
 from run_vsa import *
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/live/'; B=rd(S+'best.csv'); BIN=os.environ.get('BIN','vsc'); random.seed(int(os.environ.get('SEED','1')))
+S='/Volumes/pics/kaggle/santa/work/live/'; B=rd(S+'best.csv'); BIN=os.environ.get('BIN','vsc'); random.seed(int(os.environ.get('SEED','1')))
 def shape(p,K,chain,x):   # formula of x over known values K using the chain values
     K=set(K); need=set(chain)|{x}; F={}; left=need
     while left:

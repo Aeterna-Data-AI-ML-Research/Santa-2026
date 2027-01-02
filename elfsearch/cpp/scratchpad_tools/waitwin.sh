@@ -1,7 +1,7 @@
 #!/bin/bash
 # waitwin.sh MINUTES : wait for the next record found on the bench (a 'fit ... WIN' line added to farm.log after this script started) or MINUTES,
 # then print the new fit lines and the runs by batch since the start
-S=/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad; T0=$(date +%s); H0=$(date +%H:%M); N0=$(wc -l < $S/farm/farm.log)
+S=/Volumes/pics/kaggle/santa/work; T0=$(date +%s); H0=$(date +%H:%M); N0=$(wc -l < $S/farm/farm.log)
 while true; do
   n=$(tail -n +$((N0+1)) $S/farm/farm.log | grep -a -c " fit .*WIN ")
   [ "$n" -gt 0 ] && break

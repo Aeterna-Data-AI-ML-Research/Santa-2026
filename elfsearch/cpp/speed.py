@@ -1,7 +1,7 @@
 import json,re,sys
 from concurrent.futures import ThreadPoolExecutor
 from run_vsa import *
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/live/'; B=rd(S+'best.csv')
+S='/Volumes/pics/kaggle/santa/work/live/'; B=rd(S+'best.csv')
 def pick(lo,hi): return sorted([k for k in B if lo<=len(B[k])<=hi])[3]
 ks=[pick(105,115),pick(145,155),pick(175,185),pick(225,240)]
 def go(k):

@@ -1,7 +1,7 @@
 """mkjobs.py : jobs.json for hunt.py from the current gaps, start programs and recently shortened puzzles"""
 import json
 from run_vsa import *
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/live/'; B=rd(S+'best.csv'); O=rd(S+'best_124111_ours.csv'); G={g[0]:g[1]-g[2] for g in json.load(open(S+'gaps.json')) if g[1]>g[2]}; L=json.load(open(S+'lineage.json'))
+S='/Volumes/pics/kaggle/santa/work/live/'; B=rd(S+'best.csv'); O=rd(S+'best_124111_ours.csv'); G={g[0]:g[1]-g[2] for g in json.load(open(S+'gaps.json')) if g[1]>g[2]}; L=json.load(open(S+'lineage.json'))
 T=json.load(open(S+'starts.json')); ids={}; w={}
 for k,g in G.items():
     n=len(B[k])

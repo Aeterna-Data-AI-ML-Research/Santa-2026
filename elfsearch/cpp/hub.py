@@ -9,7 +9,7 @@ Prints the positive-gain hubs and appends the best whole value set per puzzle as
 import sys,json,collections,itertools,time
 from run_vsa import rd,P,HERE
 from lns import derive
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 def back(x,pool,L):
     """(z, q, how): x = z how q, z unknown"""
     out=[]

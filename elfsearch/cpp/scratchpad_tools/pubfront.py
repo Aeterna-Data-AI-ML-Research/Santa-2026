@@ -3,7 +3,7 @@ submission-like file (1,000 puzzles) with its download time, the total of the be
 import csv,glob,os,time,sys,collections
 sys.path.insert(0,'/Volumes/pics/kaggle/santa/elfsearch/cpp')
 from run_vsa import rd
-csv.field_size_limit(10**9); S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'; B=rd(S+'live/best.csv'); best={}; files=[]
+csv.field_size_limit(10**9); S='/Volumes/pics/kaggle/santa/work/'; B=rd(S+'live/best.csv'); best={}; files=[]
 for f in glob.glob(S+'poll/**/*.csv',recursive=True):
     if '/._' in f or os.path.getsize(f)<50000 or 'dw-verify' in f: continue      # that candidate file holds 46 programs that are not valid (pubcheck.py)
     per={}

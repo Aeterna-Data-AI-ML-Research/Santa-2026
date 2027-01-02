@@ -1,6 +1,6 @@
 import json,re,glob,statistics as st,sys
 sys.path.insert(0,'.')
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 b=json.load(open(S+'live/bound.json')); g={x[0]:x[1]-x[2] for x in json.load(open(S+'live/gaps.json'))}
 # slow-run outcomes: best end relative to the record at the start of the run
 R={}

@@ -1,7 +1,7 @@
 """poltry.py MODE [N] : polish of the descent start files (other-lineage programs 1-4 steps above our record).
 MODE s = strict (every private chain rebuilt with fewer new values); d = deep (also equal-length rebuilds, swaps and equal-cost elimination of shared values, 60 s limit)"""
 import sys,subprocess,os,time,glob,collections
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'; mode=sys.argv[1]; N=int(sys.argv[2]) if len(sys.argv)>2 else 10**6
+S='/Volumes/pics/kaggle/santa/work/'; mode=sys.argv[1]; N=int(sys.argv[2]) if len(sys.argv)>2 else 10**6
 ENV={**os.environ,'VSA_NM':'1200','VSA_UP':'0','VSA_RL':'0','VSA_MS':'100','VSA_H':'100','VSA_DP':'100','VSA_FR':'1','VSA_DW':'100','VSA_DQ':'100','VSA_POLISH':'2'}
 if mode=='d': ENV.update({'VSA_K1':'100','VSA_POLISH2':'40','VSA_POLISH3':'1','VSA_POLISH4':'1','VSA_EQ':'1','VSA_PT':'60'})
 c=collections.Counter(); t00=time.time()

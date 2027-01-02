@@ -7,7 +7,7 @@ import numpy as np
 sys.path.insert(0,'/Volumes/pics/kaggle/santa/elfsearch/cpp')
 from run_vsa import rd,P
 from lns import derive
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 MINP=int(os.environ.get('MINP',4)); MAXT=int(os.environ.get('MAXT',99)); MAXN=int(os.environ.get('MAXN',4)); U=np.uint64
 def uniq(a):
     if len(a)<2: return a

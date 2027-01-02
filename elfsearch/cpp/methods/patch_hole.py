@@ -1,7 +1,7 @@
 """patch_hole.py : el1.cpp -> hl1.cpp. HOLES (1 Jan): a value may be in the set without a derivation, as a root that costs HK*bits extra values. Kill move: a shared value goes, the values that
 break directly become holes, accepted with s^(cost). Holes are closed by the ordinary rebuild with that budget, or for nothing when a relation to them appears. VSA_HR=0 (default) = el1 unchanged."""
 import sys
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 s=open(S+'farm/eng/el1.cpp').read()
 def rep(a,b,n=1):
     global s

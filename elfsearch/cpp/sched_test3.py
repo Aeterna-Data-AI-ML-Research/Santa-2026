@@ -1,6 +1,6 @@
 import json,random,subprocess,sys
 from run_vsa import *
-A=json.load(open('/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/live/pool.json'))
+A=json.load(open('/Volumes/pics/kaggle/santa/work/live/pool.json'))
 r=random.Random(5); J=[(k,sorted(A[k][0])) for k in r.sample([k for k in A if 150<=len(A[k][0])<=260],60)]; J=[j for j in J if len(j[1])>=180]
 def fd(k,v): s=starts_of(P[k]); t=list(P[k].targets); return ' '.join(map(str,[k,P[k].limit,len(s),*s,len(t),*t,len(v),*v]))+'\n'
 h=[subprocess.Popen(['nice','-n','12','./sched',sys.argv[1],str(i+1)],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True) for i in range(2)]

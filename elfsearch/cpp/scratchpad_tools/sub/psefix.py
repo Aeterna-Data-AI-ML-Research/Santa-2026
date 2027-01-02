@@ -5,7 +5,7 @@ import sys,json,subprocess,os,time
 sys.path.insert(0,'/Volumes/pics/kaggle/santa/elfsearch/cpp'); sys.path.insert(0,'/Volumes/pics/kaggle/santa')
 from run_vsa import *
 from elfsearch.core import is_valid
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/live/'; B=rd(S+'best.csv'); CPP='/Volumes/pics/kaggle/santa/elfsearch/cpp'
+S='/Volumes/pics/kaggle/santa/work/live/'; B=rd(S+'best.csv'); CPP='/Volumes/pics/kaggle/santa/elfsearch/cpp'
 sets=[]
 for l in open(sys.argv[1]):
     a=l.split()

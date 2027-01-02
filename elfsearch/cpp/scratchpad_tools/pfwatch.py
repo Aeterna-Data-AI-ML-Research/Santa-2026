@@ -2,7 +2,7 @@
 Test of 30 Dec: reheats win far more often on records changed in the last day (first 12 runs on public-fresh records: 2 wins)."""
 import sys,json,os,time,csv
 sys.path.insert(0,'/Volumes/pics/kaggle/santa/elfsearch/cpp')
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'; F=S+'farm/'; END=int(sys.argv[1])
+S='/Volumes/pics/kaggle/santa/work/'; F=S+'farm/'; END=int(sys.argv[1])
 def lens():
     from run_vsa import rd
     return {k:len(v) for k,v in rd(S+'live/best.csv').items()}

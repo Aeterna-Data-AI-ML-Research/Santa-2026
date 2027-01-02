@@ -2,7 +2,7 @@
 import sys,subprocess,time
 sys.path.insert(0,'/Volumes/pics/kaggle/santa/elfsearch/cpp')
 from run_vsa import P,is_valid
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 secs,reg,binp=sys.argv[1],sys.argv[2],sys.argv[3]; N=int(sys.argv[4]) if len(sys.argv)>4 else 999; src=sys.argv[5] if len(sys.argv)>5 else S+'sub/cases59.txt'
 L=[l for l in open(src)][:N]; t=time.time(); fit=0; pk=[]
 for l in L:

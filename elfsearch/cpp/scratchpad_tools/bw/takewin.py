@@ -3,7 +3,7 @@ Only sets shorter than the live record are passed on. Prints what the fit and me
 import sys,subprocess,os,collections,time
 sys.path.insert(0,'/Volumes/pics/kaggle/santa/elfsearch/cpp')
 from run_vsa import rd
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'; CPP='/Volumes/pics/kaggle/santa/elfsearch/cpp'
+S='/Volumes/pics/kaggle/santa/work/'; CPP='/Volumes/pics/kaggle/santa/elfsearch/cpp'
 B=rd(S+'live/best.csv'); G=collections.defaultdict(list)
 for l in open(sys.argv[1]):
     a=l.split()

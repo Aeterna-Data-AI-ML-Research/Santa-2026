@@ -1,6 +1,6 @@
 """cover.py : is every recently run public notebook and every matching dataset in our poll? Lists what the poll's two pages miss."""
 import subprocess,glob,os,json,re
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 K=glob.glob(os.path.expanduser('~/Library/Python/*/bin/kaggle'))[0]
 sh=lambda a:subprocess.run([K]+a,capture_output=True,text=True,timeout=90).stdout
 seen=json.load(open(S+'live/seen.json'))

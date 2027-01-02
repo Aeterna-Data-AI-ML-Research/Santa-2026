@@ -2,7 +2,7 @@
 how many independent ROOTS does the out-set have (values of O with no parent in O), what do roots look like against the other shared helpers of A
 (targets served, direct users, bits, depth), and how likely is a random kick of n shared values to hit one."""
 import sys,json,statistics,collections
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 sys.path.insert(0,S); sys.path.insert(0,'/Volumes/pics/kaggle/santa/elfsearch/cpp')
 from region import derive
 E=json.load(open(S+'essence3.json')); rows=[]; feat=collections.defaultdict(list); pct=collections.defaultdict(list)

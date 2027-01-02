@@ -8,7 +8,7 @@ Pool and ranking: classes eq39 / mix30 / mix40, 100-230 steps, fewest runs at th
 import sys,os,json,re,glob,collections,random
 sys.path.insert(0,'/Volumes/pics/kaggle/santa/elfsearch/cpp')
 from run_vsa import rd,P
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'; N=sys.argv[1]
+S='/Volumes/pics/kaggle/santa/work/'; N=sys.argv[1]
 MODE=(open(S+'roundmode').read().split() or ['rr'])[0] if os.path.exists(S+'roundmode') else 'rr'
 B=rd(S+'live/best.csv'); R=json.load(open(S+'resid.json'))
 def cls(k):

@@ -1,7 +1,7 @@
 """refin.py OUT_SETS [MAXC=3] [SEED=1] ids.. | all : re-derive single values of the live records by short chains (refin.cpp); shorter value sets go to OUT_SETS as V lines"""
 import sys,subprocess,os
 from run_vsa import P,rd
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/live/'; B=rd(S+'best.csv')
+S='/Volumes/pics/kaggle/santa/work/live/'; B=rd(S+'best.csv')
 a=sys.argv[2:]; maxc=a.pop(0) if a and a[0].isdigit() and len(a[0])==1 else '3'; seed=a.pop(0) if a and a[0].isdigit() and len(a[0])<4 else '1'
 ids=sorted(B) if a==['all'] else ['scored_'+x[-4:] for x in a]
 def line(k):

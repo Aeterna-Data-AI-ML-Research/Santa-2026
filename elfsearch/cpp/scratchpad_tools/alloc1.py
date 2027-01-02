@@ -4,7 +4,7 @@ judged run by run (every run after the second is one trial; no split in halves),
 import json,sys,math,collections
 sys.path.insert(0,'/Volumes/pics/kaggle/santa/elfsearch/cpp')
 from run_vsa import rd
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'; R=json.load(open(S+'softness_runs.json')); B=rd(S+'live/best.csv')
+S='/Volumes/pics/kaggle/santa/work/'; R=json.load(open(S+'softness_runs.json')); B=rd(S+'live/best.csv')
 def fisher(a,b,c,d):   # one-sided: P(at least a wins in the first group)
     n=a+b+c+d; k=a+c; m=a+b; f=lambda x:math.comb(m,x)*math.comb(n-m,k-x)/math.comb(n,k); return sum(f(x) for x in range(a,min(k,m)+1))
 pos=collections.Counter(); posw=collections.Counter(); G=collections.Counter(); Gw=collections.Counter()

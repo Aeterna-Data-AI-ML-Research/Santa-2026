@@ -2,7 +2,7 @@
 import sys,json,math,time,statistics as st
 from concurrent.futures import ThreadPoolExecutor
 from run_vsa import *
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/live/'; B=rd(S+'best.csv'); A=json.load(open(S+'starts_all.json'))
+S='/Volumes/pics/kaggle/santa/work/live/'; B=rd(S+'best.csv'); A=json.load(open(S+'starts_all.json'))
 W,N=int(sys.argv[1]),int(sys.argv[2]); ids=['scored_'+x for x in sys.argv[3].split(',')]; TT=[float(x) for x in sys.argv[4].split(',')]; X=dict(x.split('=') for x in sys.argv[5:]); eng=X.pop('ENG','vsr'); HI=float(X.pop('HI',8)); LO=float(X.pop('LO',.08)); RB=float(X.pop('RB',.8)); SEED=int(X.pop('SEED',0))
 def go(j):
     t,k,s=j; n=len(B[k]); v=A[k][s%len(A[k])][3]

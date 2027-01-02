@@ -3,7 +3,7 @@ as PUBLIC gains: changelog entry first (so gain.sh credits nothing to our engine
 import sys,json,os,csv,subprocess,time,collections
 sys.path.insert(0,'/Volumes/pics/kaggle/santa/elfsearch/cpp')
 from run_vsa import rd,P,is_valid
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'; C='/Volumes/pics/kaggle/santa/elfsearch/cpp/'
+S='/Volumes/pics/kaggle/santa/work/'; C='/Volumes/pics/kaggle/santa/elfsearch/cpp/'
 busy=subprocess.run(['pgrep','-f','pubhour.sh|merge_wins.py|gain.sh|bash ./publish.sh'],capture_output=True,text=True).stdout.split()
 if busy: print('another writer is running',busy,'- try again'); sys.exit(1)
 M=json.load(open(S+'gh_pgkm/cand.json')); src=json.load(open(S+'gh_pgkm/cand_src.json'))

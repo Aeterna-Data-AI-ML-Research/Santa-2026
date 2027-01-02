@@ -1,6 +1,6 @@
 #!/bin/bash
 # tpu.sh HOURS LAST_HHMM : when the TPU session is free, save its log, build the large search with fresh starts and push it (private notebook, one TPU session at a time)
-S=/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad; K=$(ls -d ~/Library/Python/*/bin | head -1)/kaggle; cd /Volumes/pics/kaggle/santa/elfsearch/cpp; R=moranzavdi/santa-2026-engine-search-5
+S=/Volumes/pics/kaggle/santa/work; K=$(ls -d ~/Library/Python/*/bin | head -1)/kaggle; cd /Volumes/pics/kaggle/santa/elfsearch/cpp; R=moranzavdi/santa-2026-engine-search-5
 L=$(date -j -f "%Y-%m-%d %H:%M" "2026-12-23 $2" +%s); q=""
 while [ "$(date +%s)" -lt $((L-1800)) ]; do
   st=$($K kernels status $R 2>&1 | grep -oE "QUEUED|RUNNING|COMPLETE|ERROR|CANCEL[A-Z_]*" | head -1); [ "$st" != "$q" ] && { echo "$(date +%H:%M) $st"; q=$st; }

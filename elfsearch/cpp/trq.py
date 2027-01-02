@@ -2,7 +2,7 @@
 import sys,os,json,random,re,statistics as st
 from concurrent.futures import ThreadPoolExecutor
 from run_vsa import *
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/live/'; W,secs=int(sys.argv[1]),float(sys.argv[2]); ids=['scored_'+x for x in sys.argv[3].split(',')]; arms=sys.argv[4:]; B=rd(S+'best.csv'); A=json.load(open(S+'starts_all.json')); sd=int(os.environ.get('SEED','0')); REP=int(os.environ.get('REP','1'))
+S='/Volumes/pics/kaggle/santa/work/live/'; W,secs=int(sys.argv[1]),float(sys.argv[2]); ids=['scored_'+x for x in sys.argv[3].split(',')]; arms=sys.argv[4:]; B=rd(S+'best.csv'); A=json.load(open(S+'starts_all.json')); sd=int(os.environ.get('SEED','0')); REP=int(os.environ.get('REP','1'))
 def go(j):
     a,k,s=j; b,hi,*xx=a.split('@'); x=random.Random(f'{k}{s}{sd}').choices(A[k],[z[2] for z in A[k]])[0]
     o=launch_x(P[k],x[3],[],secs,900+s+sd,float(hi),.08,.8,len(B[k]),10,0,b,{'VSA_NM':'600','VSA_TR':'1','VSA_UP':'.3',**dict(z.split('=') for z in xx)}).stdout.read().split('\n')

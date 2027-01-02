@@ -46,3 +46,5 @@ elfsearch/cpp/notebook/upload/
 elfsearch/cpp/notebook/check/
 elfsearch/cpp/kaggle/run_x.py
 elfsearch/cpp/kaggle/run_y.py
+# working data (job queue, programs, logs): kept in its own private git history, never in this public repository
+work/

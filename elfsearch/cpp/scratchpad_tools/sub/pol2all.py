@@ -3,7 +3,7 @@ import sys,subprocess,os,time
 sys.path.insert(0,'/Volumes/pics/kaggle/santa/elfsearch/cpp')
 from run_vsa import rd,P
 from lns import derive
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 B=rd(S+'live/best.csv'); out=sys.argv[1]
 ENV={**os.environ,'VSA_NM':'1200','VSA_UP':'0','VSA_RL':'0','VSA_MS':'100','VSA_H':'100','VSA_DP':'100','VSA_FR':'1','VSA_DW':'100','VSA_DQ':'100','VSA_K1':'100','VSA_POLISH':'2','VSA_POLISH2':'300','VSA_POLISH3':'1','VSA_PT':'300'}
 t0=time.time(); st=[0,0,0]; nw=0; done=0

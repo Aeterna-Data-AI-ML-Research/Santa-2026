@@ -1,5 +1,5 @@
 import re,glob,statistics as st,random,itertools,json
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 T={};E={};W={}
 for f in glob.glob(S+'r8logs/s[1-4].txt'):
     for l in open(f):

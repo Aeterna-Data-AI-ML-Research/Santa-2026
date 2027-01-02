@@ -6,7 +6,7 @@ mix20 is dropped even when asked for: 0 wins in 62 runs (bench batch m20, 30 Dec
 import sys,json,re,glob,collections,random
 sys.path.insert(0,'/Volumes/pics/kaggle/santa/elfsearch/cpp')
 from run_vsa import rd,P
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'; LAB=sys.argv[1]; RUNS=int(sys.argv[2]); NL=int(sys.argv[3]) if len(sys.argv)>3 else 4
+S='/Volumes/pics/kaggle/santa/work/'; LAB=sys.argv[1]; RUNS=int(sys.argv[2]); NL=int(sys.argv[3]) if len(sys.argv)>3 else 4
 B=rd(S+'live/best.csv'); R=json.load(open(S+'resid.json'))
 def cls(k):
     p=P[k]; b=[t.bit_length() for t in p.targets]; m=sum(b)/len(b)

@@ -1,7 +1,7 @@
 """nb2txt.py : turn every pulled notebook under study3/ into text files under study3_txt/: NAME.md.txt (markdown cells only) and NAME.code.txt (code cells).
 The notebooks are read as data (json), nothing is run. Prints sizes and the markdown headings of each."""
 import json, os, glob, re
-S = '/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'; O = S + 'study3_txt/'; os.makedirs(O, exist_ok=True)
+S = '/Volumes/pics/kaggle/santa/work/'; O = S + 'study3_txt/'; os.makedirs(O, exist_ok=True)
 for f in sorted(glob.glob(S + 'study3/*/*.ipynb')):
     n = os.path.basename(os.path.dirname(f))
     try: nb = json.load(open(f, errors='replace'))

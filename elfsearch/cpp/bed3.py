@@ -2,7 +2,7 @@
 import sys,json,re,statistics as st
 from concurrent.futures import ThreadPoolExecutor
 from run_vsa import *
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/live/'; B=rd(S+'best.csv'); A=json.load(open(S+'starts_all.json')); W,secs,N=int(sys.argv[1]),float(sys.argv[2]),int(sys.argv[3]); ids=['scored_'+x for x in sys.argv[4].split(',')]; arms=sys.argv[5:]
+S='/Volumes/pics/kaggle/santa/work/live/'; B=rd(S+'best.csv'); A=json.load(open(S+'starts_all.json')); W,secs,N=int(sys.argv[1]),float(sys.argv[2]),int(sys.argv[3]); ids=['scored_'+x for x in sys.argv[4].split(',')]; arms=sys.argv[5:]
 import os
 RG=json.load(open(S+'rough.json')); ST={k:[v for v in RG.get(k,[]) if len(v)>=1.08*len(B[k])] if os.environ.get('ROUGH') else [x[3] for x in A[k]] for k in ids}
 def go(j):

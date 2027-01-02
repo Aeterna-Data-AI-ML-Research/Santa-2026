@@ -1,7 +1,7 @@
 """linefc.py OLDDIR NEWDIR OLDPUB NEWPUB : after a public release, where do the medal lines settle? Teams that already merged (dropped to NEWPUB or below since OLDDIR) show how
 much of their own lead over the old public file survives the merge; the same share is applied to the teams that have not merged yet."""
 import csv,glob,sys,statistics as st
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 def rd(d):
     r=list(csv.DictReader(open(glob.glob(S+d+'/*.csv')[0]))); return {x['TeamId']:float(x['Score']) for x in r}
 A=rd(sys.argv[1]); N=rd(sys.argv[2]); OP,NP=float(sys.argv[3]),float(sys.argv[4]); ME=float(open(S+'live/last_total').read())

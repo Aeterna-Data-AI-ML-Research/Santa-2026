@@ -1,6 +1,6 @@
 #!/bin/bash
 # round2.sh : when a search notebook has finished and its log was collected, start its second round with fresh starts (private notebooks only)
-S=/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad; K=$(ls -d ~/Library/Python/*/bin | head -1)/kaggle; cd /Volumes/pics/kaggle/santa/elfsearch/cpp
+S=/Volumes/pics/kaggle/santa/work; K=$(ls -d ~/Library/Python/*/bin | head -1)/kaggle; cd /Volumes/pics/kaggle/santa/elfsearch/cpp
 left="1 2 3 4"
 while [ -n "$left" ]; do
   [ "$(date +%H%M)" -gt 1000 ] && { echo "stopped, not started: $left"; exit 1; }

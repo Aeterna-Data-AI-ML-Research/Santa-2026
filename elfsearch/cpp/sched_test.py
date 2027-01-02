@@ -1,7 +1,7 @@
 import json,random,time,sys
 from concurrent.futures import ProcessPoolExecutor
 from run_vsa import *
-A=json.load(open('/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/live/pool.json'))
+A=json.load(open('/Volumes/pics/kaggle/santa/work/live/pool.json'))
 def go(j):
     k,v=j; t=time.process_time(); q=to_program(ValueSet(P[k],starts_of(P[k])+v),tries=60,seed=1); return k,len(v),len(q) if q else 0,time.process_time()-t
 if __name__=='__main__':

@@ -1,6 +1,6 @@
 """pre2.py LOG CTL : like pre.py, class from resid.json; also steps gained against the start program (olds.json)"""
 import json,sys,statistics as st
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'; R=json.load(open(S+'resid.json')); O=json.load(open(S+'hl/olds.json'))
+S='/Volumes/pics/kaggle/santa/work/'; R=json.load(open(S+'resid.json')); O=json.load(open(S+'hl/olds.json'))
 D=[json.loads(l) for l in open(sys.argv[1])]; c=sys.argv[2]
 for d in D: d['g']=d.get('minV',d['end'])-(len(O[d['id']])-d['rec']) if d['id'] in O else d['end']; d['eq']=bool(R['scored_'+d['id']][1])
 b={(d['id'],d['seed']):d for d in D if d['arm']==c}

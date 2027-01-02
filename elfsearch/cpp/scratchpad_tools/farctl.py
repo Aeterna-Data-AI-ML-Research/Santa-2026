@@ -2,7 +2,7 @@
 import re,json,sys,collections
 sys.path.insert(0,'/Volumes/pics/kaggle/santa/elfsearch/cpp')
 from run_vsa import rd
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'; pick=json.load(open(S+'far_pick.json')); m=json.load(open(S+'gh_pgkm/merged.json')); B=rd(S+'live/best.csv')
+S='/Volumes/pics/kaggle/santa/work/'; pick=json.load(open(S+'far_pick.json')); m=json.load(open(S+'gh_pgkm/merged.json')); B=rd(S+'live/best.csv')
 ctl=[0,0]; far=collections.defaultdict(lambda:[0,0]); allrec=[0,0]
 for l in open(S+'farm/farm.log',errors='replace'):
     r=re.match(r'\d\d:\d\d run (scored_\d+) (\d+) end ([+-]\d+) \[([^\]]*)\]',l)

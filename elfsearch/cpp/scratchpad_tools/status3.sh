@@ -1,6 +1,6 @@
 #!/bin/bash
 # night status: submit loop, Mac runs, farm, crossover, live Kaggle logs, leaderboard
-S=/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad; cd /Volumes/pics/kaggle/santa/elfsearch/cpp
+S=/Volumes/pics/kaggle/santa/work; cd /Volumes/pics/kaggle/santa/elfsearch/cpp
 date; echo "ready $(python3 -I $S/tools/verify.py $S/live/best.csv | tail -1) submitted $(cat $S/live/last_total) count $(cat $S/live/sub_count_d26)"
 echo LOOPS; pgrep -fl 'autopilot5|pubwatch.sh|nightchain|fillgap3.sh 17984298|farmkeep|farm_master' | cut -c1-52 | sort -k3 -u
 echo AUTO; grep -E 'publish|new gain|recorded|shorter public' $S/night/autopilot.log $S/night/pubwatch.log | cut -d: -f2- | tail -6 | cut -c1-200

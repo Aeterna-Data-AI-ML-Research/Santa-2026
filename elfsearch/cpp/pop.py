@@ -22,7 +22,7 @@ def pop(ex,k,v,R,cpu,rb,best,rng,beta=.7,lv=LV,log=None):
         st=new
     return min(x[0] for x in st),out
 if __name__=='__main__':
-    L='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/live/'; O,N=rd(L+'best_124125.csv'),rd(L+'best.csv')
+    L='/Volumes/pics/kaggle/santa/work/live/'; O,N=rd(L+'best_124125.csv'),rd(L+'best.csv')
     W,R,cpu,reps=int(sys.argv[1]),int(sys.argv[2]),float(sys.argv[3]),int(sys.argv[4]); ids=['scored_'+x for x in sys.argv[5].split(',')]; rng=random.Random(7)
     with ThreadPoolExecutor(W) as ex:
         for k in ids:

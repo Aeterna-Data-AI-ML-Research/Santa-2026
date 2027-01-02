@@ -3,7 +3,7 @@ in bits, against what independent random targets of the same sizes would give (m
 import sys,json,random,math,statistics as st
 sys.path.insert(0,'.')
 from run_vsa import P
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 def mins(T):
     T=sorted(T); m2=m3=10**30; n=len(T)
     for i in range(n):

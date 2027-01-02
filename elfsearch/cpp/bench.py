@@ -1,6 +1,6 @@
 import json,random,time,sys
 from run_vsa import *
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 best=rd(S+'live/best.csv'); old=rd(S+'p22/ds_goodpjw2008__santa-2026-dag-lns-programs/frontier_22nov.csv')
 gap=[g for g in json.load(open(S+'live/gaps.json')) if 95<=g[1]<=175]; random.seed(3); ids=[g[0] for g in random.sample(gap,4)]
 cfgs=[(1,0.01,0.3),(3,0.02,0.3)]

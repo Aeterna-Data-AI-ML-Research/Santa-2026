@@ -4,7 +4,7 @@ cold anneal hi -> 0.25 of SECS seconds. A set at least one value shorter than th
 (bw/takewin.py fits and merges). Start = the live record, or farm/feeds/NAME.txt with feed=NAME (one puzzle)."""
 import sys,os,subprocess,time,json,collections
 from concurrent.futures import ThreadPoolExecutor
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 sys.path.insert(0,S); sys.path.insert(0,S+'bw'); sys.path.insert(0,'/Volumes/pics/kaggle/santa/elfsearch/cpp')
 from run_vsa import rd,P,feed
 from seedrank_lib import score

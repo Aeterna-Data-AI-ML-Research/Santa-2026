@@ -3,7 +3,7 @@ be built directly from the start program is added to the start AND pinned (given
 A hit = a valid set at least one value shorter than the start, the pinned value included. Controls: random values built from two values of the start, same treatment."""
 import sys,json,os,random,subprocess,time,collections
 from concurrent.futures import ThreadPoolExecutor
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 sys.path.insert(0,S)
 from region import par
 PS=sys.argv[1] if len(sys.argv)>1 else '8'; AS=sys.argv[2] if len(sys.argv)>2 else '20'; NC=int(sys.argv[3]) if len(sys.argv)>3 else 4

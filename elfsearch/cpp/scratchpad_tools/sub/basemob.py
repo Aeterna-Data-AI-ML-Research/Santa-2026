@@ -5,7 +5,7 @@ import sys,os,subprocess,collections,json
 sys.path.insert(0,'/Volumes/pics/kaggle/santa/elfsearch/cpp')
 from run_vsa import rd,P
 from lns import derive
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 B=rd(S+'live/best.csv'); secs=sys.argv[1]; SEEDS=[int(x) for x in os.environ.get('SEEDS','11,12').split(',')]; HI=os.environ.get('HI','0.68')
 ENV={**os.environ,'VSA_NM':'600','VSA_STAGE':'1','VSA_UP':'.0375','VSA_PW':'2','VSA_RL':'0','VSA_TR':'1'}
 def cls(n): return 0 if n<=1 else 1 if n<=4 else 2 if n<=15 else 3

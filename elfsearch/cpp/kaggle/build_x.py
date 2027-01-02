@@ -1,6 +1,6 @@
 """Bundle for the private search notebook: crossover engine + run log. python3 build_x.py HOURS"""
 import base64,gzip,json,os,sys
-H=os.path.dirname(os.path.abspath(__file__)); CPP=os.path.dirname(H); E=os.path.join(os.path.dirname(CPP),'elfsearch'); S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/live/'
+H=os.path.dirname(os.path.abspath(__file__)); CPP=os.path.dirname(H); E=os.path.join(os.path.dirname(CPP),'elfsearch'); S='/Volumes/pics/kaggle/santa/work/live/'
 A=json.load(open(S+'pool.json')); G=[g[0] for g in json.load(open(S+'gaps.json'))]
 pool={k:A[k][:7] for k in G if len(A[k])>1}
 # store each puzzle as a list of all values plus index lists, which compresses well

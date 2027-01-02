@@ -1,7 +1,7 @@
 """weaktest.py : functional test of the weak-run guard on the patched test copy of the job server (fm_test/fm2.py). Nothing of the live bench is touched:
 the copy's file roots are pointed at fm_test/ and save() is switched off before any call."""
 import sys, os, shutil, time, json, importlib
-S = '/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'; T = S + 'fm_test/'
+S = '/Volumes/pics/kaggle/santa/work/'; T = S + 'fm_test/'
 shutil.copy('/Volumes/pics/kaggle/santa/elfsearch/cpp/farm/worker.py', T + 'worker.py'); os.environ['RESEARCH'] = '1'
 sys.path.insert(0, '/Volumes/pics/kaggle/santa/elfsearch/cpp'); sys.path.insert(0, T); sys.argv = ['fm2.py']
 m = importlib.import_module('fm2')

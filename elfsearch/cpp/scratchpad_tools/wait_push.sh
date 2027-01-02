@@ -1,6 +1,6 @@
 #!/bin/bash
 # wait_push.sh N HH MM : at HH:MM today print the chain log and the status of search notebooks 1-4 (to check round N went out)
-S=/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad; K=$(ls -d ~/Library/Python/*/bin | head -1)/kaggle
+S=/Volumes/pics/kaggle/santa/work; K=$(ls -d ~/Library/Python/*/bin | head -1)/kaggle
 T=$(python3 -c "import time;t=time.localtime();print(int(time.mktime((t.tm_year,t.tm_mon,t.tm_mday,$2,$3,0,0,0,-1))-time.time()))"); [ $T -gt 0 ] && sleep $T
 date +%H:%M; tail -14 $S/night/chain.log | cut -c1-210
 for q in 1 2 3; do echo "search-$q: $(perl -e 'alarm 30; exec @ARGV' $K kernels status moranzavdi/santa-2026-engine-search-$q 2>&1 | grep -v outdated | tail -1 | sed 's/.*has status //')"; done

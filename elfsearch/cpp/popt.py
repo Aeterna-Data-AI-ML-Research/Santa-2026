@@ -2,7 +2,7 @@
 import sys,random,collections,statistics as st
 from concurrent.futures import ThreadPoolExecutor
 from run_vsa import *
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/live/'; W,U,R=int(sys.argv[1]),float(sys.argv[2]),int(sys.argv[3]); ids=['scored_'+x for x in sys.argv[4].split(',')]; BIN=os.environ.get('BIN','vsq'); SD=int(os.environ.get('SEED','0'))
+S='/Volumes/pics/kaggle/santa/work/live/'; W,U,R=int(sys.argv[1]),float(sys.argv[2]),int(sys.argv[3]); ids=['scored_'+x for x in sys.argv[4].split(',')]; BIN=os.environ.get('BIN','vsq'); SD=int(os.environ.get('SEED','0'))
 B=rd(S+'best.csv'); RG=json.load(open(S+'rough.json')); ex=ThreadPoolExecutor(W); out=open('short_wins.txt','a')
 def run(k,v,secs,seed,up,pw):
     o=launch_x(P[k],v,[],secs,seed,.6,.1,.8,len(B[k]),10,0,BIN,{'VSA_NM':'600','VSA_UP':str(up),'VSA_PW':str(pw),'VSA_STAGE':'1'}).stdout.read().split('\n')

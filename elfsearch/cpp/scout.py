@@ -2,7 +2,7 @@
 Own workers only: pauses (SIGSTOP) / resumes them so the machine keeps ~1.5 idle cores; no launches when memory is low."""
 import json,random,time,os,signal,subprocess,threading,sys,csv,re
 from run_vsa import *
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/live/'
+S='/Volumes/pics/kaggle/santa/work/live/'
 END=time.time()+60*float(sys.argv[1]); MAXW=int(sys.argv[2]); LOG=open(HERE+'/scout.log','a',buffering=1)
 def log(*a): LOG.write(time.strftime('%H:%M:%S ')+' '.join(map(str,a))+'\n')
 def sched_fit(k,vals,secs=10):

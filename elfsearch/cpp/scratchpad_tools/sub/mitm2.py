@@ -4,7 +4,7 @@ K = what is derivable without the target and its private values, SL = pair resul
  A: x = A +- B, A and B in F2;  B: x = (A +- P) op k;  E: x = A +- k1 +- k2 +- k3 (A in F2... as P +- k chain)."""
 import sys,os,subprocess,collections,time,random
 import numpy as np
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 MINP=int(os.environ.get('MINP',5)); MAXT=int(os.environ.get('MAXT',3)); ENV={**os.environ,'VSA_NM':'600','VSA_K1':'100','VSA_UP':'0','VSA_RL':'0'}
 tot=collections.Counter(); hist=collections.Counter(); t00=time.time()
 for a in sys.argv[1:]:

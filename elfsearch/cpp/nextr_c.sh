@@ -1,7 +1,7 @@
 #!/bin/bash
 # nextr_c.sh N ENDH ENDM : as nextr.sh, for an account limit of FIVE batch sessions (one must stay free for the submission notebook). NBS = notebooks of round N-1 to wait for (default "1 2 3 4"), PUSH = notebooks that get round N (default = NBS), NOX=1 skips the per-notebook plans.
 # nextr.sh N ENDH ENDM : when the four search notebooks end round N-1, save their logs, merge gains (refereed by merge_wins.py), build round N from $S/plan_rN.json and push it to end at ENDH:ENDM
-cd /Volumes/pics/kaggle/santa/elfsearch/cpp; S=/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad; K=$(ls -d ~/Library/Python/*/bin | head -1)/kaggle; N=$1; P=$((N-1)); L=$S/r${P}logs; mkdir -p $L; T0=$(date +%s)
+cd /Volumes/pics/kaggle/santa/elfsearch/cpp; S=/Volumes/pics/kaggle/santa/work; K=$(ls -d ~/Library/Python/*/bin | head -1)/kaggle; N=$1; P=$((N-1)); L=$S/r${P}logs; mkdir -p $L; T0=$(date +%s)
 slug() { [ $1 = 4 ] && echo moranzavdi/santa-2026-own-value-set-annealer || echo moranzavdi/santa-2026-engine-search-$1; }
 for q in ${NBS:-1 2 3 4}; do R=$(slug $q)
   while true; do s=$($K kernels status $R 2>/dev/null | tail -1); case "$s" in *RUNNING*|*QUEUED*|"") ;; *) break;; esac; [ $(( $(date +%s) - T0 )) -gt ${WAIT:-1500} ] && echo "$q still running after ${WAIT:-1500} s" && exit 1; sleep 30; done

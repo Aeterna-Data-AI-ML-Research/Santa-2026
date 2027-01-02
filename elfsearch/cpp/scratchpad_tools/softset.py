@@ -4,7 +4,7 @@ WORN = live records with 6+ plain record-start runs at the current length and no
 import json,csv,sys,collections
 sys.path.insert(0,'/Volumes/pics/kaggle/santa/elfsearch/cpp')
 from run_vsa import rd
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'; D='/Volumes/pics/kaggle/santa/elfsearch/cpp/'
+S='/Volumes/pics/kaggle/santa/work/'; D='/Volumes/pics/kaggle/santa/elfsearch/cpp/'
 W=[json.loads(l) for l in open(D+'wins.jsonl') if l.strip()]; print('wins entries',len(W),'fields',sorted(W[-1].keys()))
 by=collections.defaultdict(list)
 for w in W: by[w['id']].append(w)

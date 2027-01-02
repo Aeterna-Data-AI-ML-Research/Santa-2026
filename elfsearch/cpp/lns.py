@@ -10,7 +10,7 @@ MODE: priv (targets with the largest private cones), rand, tail (last in program
 """
 import sys,json,random,subprocess,os,collections
 from run_vsa import rd,P,HERE
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 ENV={'VSA_NM':'600','VSA_STAGE':'1','VSA_PW':'2','VSA_RL':'0','VSA_TR':'1'}
 def derive(p,prog):
     """values in program order with their first derivation"""

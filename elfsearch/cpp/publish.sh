@@ -1,6 +1,6 @@
 #!/bin/bash
 # publish.sh "TEXT" : referee the merged file, note it in the changelog, test the whole notebook here, then publish and submit it from the main notebook
-S=/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad; cd /Volumes/pics/kaggle/santa/elfsearch/cpp
+S=/Volumes/pics/kaggle/santa/work; cd /Volumes/pics/kaggle/santa/elfsearch/cpp
 V=$(python3 -I $S/tools/verify.py $S/live/best.csv | tail -1); echo "merged file: $V"; case "$V" in VALID*) T=${V#VALID };; *) echo "not valid, stopping"; exit 1;; esac
 [ -n "$1" ] && T=$T M="$1" python3 - <<'P'
 import json,os

@@ -1,6 +1,6 @@
 #!/bin/bash
 # gain.sh : referee live/best.csv, record new own gains, refresh gaps, jobs, notebook and queued search bundles; test the notebook locally
-S=/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad; cd /Volumes/pics/kaggle/santa/elfsearch/cpp
+S=/Volumes/pics/kaggle/santa/work; cd /Volumes/pics/kaggle/santa/elfsearch/cpp
 V=$(python3 -I $S/tools/verify.py $S/live/best.csv | tail -1); echo "$V"; N=$(echo "$V" | sed -n 's/^VALID \([0-9]*\).*/\1/p'); [ -z "$N" ] && { echo "NOT VALID, stopping"; exit 1; }
 python3 - $N <<'PY'
 import json,sys,os

@@ -1,7 +1,7 @@
 """hints.py : from gscan output keep the hidden shared values that the record program does not already explain -> live/hints.json {id: [[score, g, [[target, offset, cofactor], ...]], ...]}"""
 import json,math,sys,collections
 from run_vsa import rd,P
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'; B=rd(S+'live/best.csv'); lb=math.log2
+S='/Volumes/pics/kaggle/santa/work/'; B=rd(S+'live/best.csv'); lb=math.log2
 def dag(k):
     p=P[k]; r=list(p.starts)+[None]*48; anc={s:frozenset() for s in p.starts}; 
     for op,a,b,d in B[k]:

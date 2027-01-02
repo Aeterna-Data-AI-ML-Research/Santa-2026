@@ -1,7 +1,7 @@
 """roundread.py N : result of Kaggle round N by notebook, from the saved logs rNlogs/s1..s4.txt: runs, ended shorter / level / +1 / higher, and what each notebook ran
 (standard, kick, descent: taken from plan_rN_Q.json when there is one)."""
 import sys,re,json,os,collections
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'; N=sys.argv[1]
+S='/Volumes/pics/kaggle/santa/work/'; N=sys.argv[1]
 for q in '1234':
     f=S+'r%slogs/s%s.txt'%(N,q)
     if not os.path.exists(f): print('notebook',q,'no log'); continue

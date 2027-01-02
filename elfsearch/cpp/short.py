@@ -2,7 +2,7 @@
 import sys,collections,random,time
 from concurrent.futures import ThreadPoolExecutor
 from run_vsa import *
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/live/'; W,secs,R=int(sys.argv[1]),float(sys.argv[2]),int(sys.argv[3]); ids=['scored_'+x for x in sys.argv[4].split(',')]; arms=sys.argv[5:]
+S='/Volumes/pics/kaggle/santa/work/live/'; W,secs,R=int(sys.argv[1]),float(sys.argv[2]),int(sys.argv[3]); ids=['scored_'+x for x in sys.argv[4].split(',')]; arms=sys.argv[5:]
 B=rd(S+'best.csv'); RG=json.load(open(S+'rough.json')); LG=json.load(open(S+'lineage.json')); PL=json.load(open(S+'pool.json')); G={g[0]:g[2] for g in json.load(open(S+'gaps.json'))}; out=open('short_wins.txt','a')
 def go(j):
     a,k,s=j; b,kind,hi,lo,rb,cl,cap,*xx=a.split('@'); r=random.Random(f'{k}{s}'); src=[x[2] for x in LG.get(k,[])][:2] if kind=='lin' else RG.get(k,[]) if kind=='rough' else PL[k] if kind=='pool' else []

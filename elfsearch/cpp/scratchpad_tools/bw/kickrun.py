@@ -3,10 +3,10 @@ Per run: size after the kicks, end size against the start, share of the start's 
 import sys,subprocess,os,time,json,collections,statistics
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0,'/Volumes/pics/kaggle/santa/elfsearch/cpp')
-sys.path.insert(0,'/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad')
+sys.path.insert(0,'/Volumes/pics/kaggle/santa/work')
 from run_vsa import rd,P,feed
 import region
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 X=dict(a.split('=') for a in sys.argv[3:] if '=' in a); secs=int(sys.argv[1]); arms=[a.split(':') for a in sys.argv[2].split(',')]; ids=['scored_'+a[-4:] for a in sys.argv[3:] if '=' not in a]
 B=rd(S+'live/best.csv'); jobs=[]
 def shared(k,vals):

@@ -1,6 +1,6 @@
 import sys,random; 
 from run_vsa import *
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/live/'; B=rd(S+'best.csv'); RG=json.load(open(S+'rough.json')); LG=json.load(open(S+'lineage.json')); k='scored_'+sys.argv[1]; secs=float(sys.argv[2]); q=[]
+S='/Volumes/pics/kaggle/santa/work/live/'; B=rd(S+'best.csv'); RG=json.load(open(S+'rough.json')); LG=json.load(open(S+'lineage.json')); k='scored_'+sys.argv[1]; secs=float(sys.argv[2]); q=[]
 for a in sys.argv[3:]:
     up,pw=a.split('/'); q.append((a,launch_x(P[k],LG[k][0][2],[],secs,77,.6,.1,.8,1,10,0,'vsw',{'VSA_NM':'600','VSA_UP':up,'VSA_PW':pw,'VSA_TR':'1','VSA_DG':'1','VSA_PN':'1'})))
 print(k,len(B[k]),'targets',len(P[k].targets),'limit bits',P[k].limit.bit_length(),'start',len(LG[k][0][2]))

@@ -1,6 +1,6 @@
 """lbdiff.py DIR_OLD DIR_NEW LO HI : teams whose score changed between two leaderboard snapshots and now sit in [LO,HI]; score clusters in the new one."""
 import csv,glob,sys,collections
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 def rd(d): return {x['TeamId']:x for x in csv.DictReader(open(glob.glob(S+d+'/*.csv')[0],encoding='utf-8-sig'))}
 A=rd(sys.argv[1]); B=rd(sys.argv[2]); lo,hi=float(sys.argv[3]),float(sys.argv[4])
 mv=[(float(B[t]['Score']),float(A[t]['Score']) if t in A else None,B[t]['LastSubmissionDate'][5:16],int(B[t]['SubmissionCount'])) for t in B if lo<=float(B[t]['Score'])<=hi and (t not in A or A[t]['Score']!=B[t]['Score'])]

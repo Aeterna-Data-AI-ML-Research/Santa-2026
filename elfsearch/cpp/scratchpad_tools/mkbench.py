@@ -10,5 +10,5 @@ for r in range(reps):
             n,o=arm.split(':',1); t=o.split(); sc=next((int(x[5:]) for x in t if x.startswith('secs=')),secs); own=''
             ow=next((x for x in t if x in ('own','own2','own3')),None)
             if ow:
-                f=open('/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/farm/feeds/%s_%s.b'%(ow,k)).read().split(); own=' feed=%s_%s b=%s'%(ow,k,f[0])
+                f=open('/Volumes/pics/kaggle/santa/work/farm/feeds/%s_%s.b'%(ow,k)).read().split(); own=' feed=%s_%s b=%s'%(ow,k,f[0])
             print('%s %d %s bench=%s arm=%s %s%s'%(k,sc,base,name,n,' '.join(x for x in t if not x.startswith('secs=') and x not in ('own','own2','own3')),own))

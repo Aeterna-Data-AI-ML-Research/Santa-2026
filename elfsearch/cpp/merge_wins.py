@@ -1,7 +1,7 @@
 """Merge refereed wins from a jsonl file into live/best.csv (atomic; repeated once in case the local hunter wrote meanwhile)."""
 import sys,json,csv,os,time
 from run_vsa import *
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/live/'
+S='/Volumes/pics/kaggle/santa/work/live/'
 W=[json.loads(l) for l in open(sys.argv[1]) if l.strip()] if os.path.exists(sys.argv[1]) else []
 W=[w for w in W if w['id'] in P and is_valid(P[w['id']],w['p'])]
 for r in range(2):

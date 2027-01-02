@@ -2,7 +2,7 @@
 import sys,os,json
 sys.path.insert(0,'/Volumes/pics/kaggle/santa/elfsearch/cpp')
 from run_vsa import rd,P,feed_x
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'; B=rd(S+'live/best.csv')
+S='/Volumes/pics/kaggle/santa/work/'; B=rd(S+'live/best.csv')
 bench,eng,secs,seeds,idf,start,per=sys.argv[1:8]; arms=sys.argv[8:]; V=json.load(open(S+'hl/'+start)); ids=idf.split(',') if ',' in idf else open(S+'hl/'+idf).read().strip().split(','); pre='neu' if 'neutral' in start else start.split('.')[0]
 hot='hi=0.68 lo=0.25 up=.0375' if start.startswith('olds') else 'hi=5 lo=.25 up=.6'
 for k in ids:

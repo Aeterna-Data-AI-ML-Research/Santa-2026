@@ -2,7 +2,7 @@
 (programs only from the credited public datasets; nothing is executed). One line per set: {id, n, vals, src}"""
 import sys,os,json,hashlib,csv
 import multiprocessing as mp; Pool=mp.get_context("fork").Pool
-S=os.environ.get('SCR','/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'); csv.field_size_limit(10**9)
+S=os.environ.get('SCR','/Volumes/pics/kaggle/santa/work/'); csv.field_size_limit(10**9)
 sys.path.insert(0,'.')
 from run_vsa import rd,P
 B=rd(S+'live/best.csv'); LEN={k:len(v) for k,v in B.items()}

@@ -2,7 +2,7 @@
 n(n-1).. / prod(density). n* = smallest n where the expected number of programs reaches 1 if targets were random numbers of their size."""
 import math,json,statistics as st,collections
 from run_vsa import rd,P
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'; B=rd(S+'live/best.csv'); lb=math.log2
+S='/Volumes/pics/kaggle/santa/work/'; B=rd(S+'live/best.csv'); lb=math.log2
 def nstar(p,pen=1.0):
     s=len(p.starts); T=p.targets; m=len(T); need=sum(lb(t)+pen for t in T); acc=0.0; n=0
     while True:

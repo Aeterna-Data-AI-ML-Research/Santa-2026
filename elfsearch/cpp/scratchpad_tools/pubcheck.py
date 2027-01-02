@@ -3,7 +3,7 @@ by source and writes them to pubcheck_valid.csv (id,program) for the normal merg
 import csv,glob,os,sys,json,collections
 sys.path.insert(0,'/Volumes/pics/kaggle/santa/elfsearch/cpp')
 from run_vsa import rd,P,is_valid
-csv.field_size_limit(10**9); S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'; B=rd(S+'live/best.csv'); cand=collections.defaultdict(dict)
+csv.field_size_limit(10**9); S='/Volumes/pics/kaggle/santa/work/'; B=rd(S+'live/best.csv'); cand=collections.defaultdict(dict)
 for f in glob.glob(S+'poll/**/*.csv',recursive=True):
     if '/._' in f or os.path.getsize(f)<50000: continue
     try:

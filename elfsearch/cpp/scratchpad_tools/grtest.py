@@ -2,7 +2,7 @@
 import sys,subprocess,os,time
 sys.path.insert(0,'/Volumes/pics/kaggle/santa/elfsearch/cpp')
 from run_vsa import rd,P,feed_x,replay,to_prog
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'; k='scored_'+sys.argv[1]; secs=sys.argv[2]; seed=sys.argv[3]; hi=sys.argv[4] if len(sys.argv)>4 else '5'
+S='/Volumes/pics/kaggle/santa/work/'; k='scored_'+sys.argv[1]; secs=sys.argv[2]; seed=sys.argv[3]; hi=sys.argv[4] if len(sys.argv)>4 else '5'
 B=rd(S+'live/best.csv'); p=P[k]; b=len(B[k]); v=[y for y in dict.fromkeys(replay(p,B[k])) if y not in p.start_set]
 env={**os.environ,'VSA_NM':'600','VSA_STAGE':'1','VSA_UP':'.6','VSA_PW':'2','VSA_RL':'0','VSA_TR':'1'}
 t=time.time(); q=subprocess.run(['nice','-n','15',S+'gr1_test',secs,seed,hi,'.25','.8',str(b),'10','0'],input=feed_x(p,v,[]),capture_output=True,text=True,env=env)

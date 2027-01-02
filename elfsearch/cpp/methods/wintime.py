@@ -1,6 +1,6 @@
 """wintime.py : at what share of a reheat did the first shorter set appear? From the time-stamped Kaggle logs (a PROGRAM / WAT line between start and end of its run)"""
 import re,glob,json,collections
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 def lines(f):
     t=open(f,errors='replace').read()
     try: J=json.loads(t)

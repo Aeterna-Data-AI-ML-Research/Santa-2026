@@ -3,7 +3,7 @@ Roles: T = target, s = start. Operands are printed as #index(bits) of the instru
 import sys,csv,json,collections
 sys.path.insert(0,'/Volumes/pics/kaggle/santa/elfsearch/cpp')
 from run_vsa import rd,P
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 k='scored_'+sys.argv[1]; f=sys.argv[2] if len(sys.argv)>2 else S+'live/best.csv'
 csv.field_size_limit(10**9)
 prog=[json.loads(r['program']) for r in csv.DictReader(open(f)) if r['id']==k][0]

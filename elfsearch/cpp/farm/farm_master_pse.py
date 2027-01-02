@@ -10,7 +10,7 @@ from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from urllib.parse import urlsplit,parse_qs
 HERE=os.path.dirname(os.path.abspath(__file__)); CPP=os.path.dirname(HERE); sys.path.insert(0,CPP)
 from run_vsa import P,rd,feed_x,replay
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'; F=S+'farm/'; LIVE=S+'live/'
+S='/Volumes/pics/kaggle/santa/work/'; F=S+'farm/'; LIVE=S+'live/'
 PORT=int(sys.argv[1]) if len(sys.argv)>1 else 8766; SECS=int(os.environ.get('SECS',5500)); END=float(os.environ.get('END',0)); AWSEND=float(os.environ.get('AWSEND',1798531020))   # 29 Dec 09:57: the rented machine switches itself off at 10:03 (extended by the user on 28 Dec 18:10)
 if not os.path.exists(F+'token'): open(F+'token','w').write(secrets.token_hex(8))
 TOKEN=open(F+'token').read().strip(); L=threading.Lock(); FIT=threading.Lock(); W={}; N=[int(time.time())%10**8,0,0,0,0]; JOBS={}   # job numbers start from the clock, so they stay unique across restarts

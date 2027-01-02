@@ -3,7 +3,7 @@ and the standard reheats from link 5 (arm far5) and link 10 (arm far10)."""
 import sys, json, re, collections
 sys.path.insert(0, '/Volumes/pics/kaggle/santa/elfsearch/cpp')
 from run_vsa import rd, P, feed
-S = '/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S = '/Volumes/pics/kaggle/santa/work/'
 B = rd(S + 'live/best.csv'); ids = json.load(open(S + 'cw_ids.json'))
 def vals(k, prog):
     t = feed(P[k], prog).split(); ns = int(t[2]); nt = int(t[3 + ns]); nv = int(t[4 + ns + nt]); return set(t[5 + ns + nt:5 + ns + nt + nv])

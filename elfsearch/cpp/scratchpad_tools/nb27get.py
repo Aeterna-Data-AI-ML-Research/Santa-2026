@@ -1,7 +1,7 @@
 """nb27get.py : list every public competition notebook whose last run is in 2027 and download its source (text only, never run), 6 at a time; kernels listed page by page until 2026"""
 import subprocess,glob,os,re,json
 from concurrent.futures import ThreadPoolExecutor
-K=glob.glob(os.path.expanduser('~/Library/Python/*/bin/kaggle'))[0]; S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/nb27/'
+K=glob.glob(os.path.expanduser('~/Library/Python/*/bin/kaggle'))[0]; S='/Volumes/pics/kaggle/santa/work/nb27/'
 def sh(a,t=70):
     try: return subprocess.run([K]+a,capture_output=True,text=True,timeout=t)
     except subprocess.TimeoutExpired: return None

@@ -1,9 +1,9 @@
 #!/bin/bash
 # lnsres.sh : results of the partial re-solve jobs (farm.log lines tagged lns=), by mode
-S=/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad
+S=/Volumes/pics/kaggle/santa/work
 date +%H:%M; python3 -I - <<'PY'
 import re,collections
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 A=collections.defaultdict(list)
 for l in open(S+'farm/farm.log'):
     m=re.search(r' run (scored_\d+) (\d+) end ([+-]\d+) \[.*?lns=(\w+:\d+).*?\] seed \d+ wall (\d+) (\S+:)(\S+)',l)

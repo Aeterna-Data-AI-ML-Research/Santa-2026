@@ -1,7 +1,7 @@
 """ghcheck.py : does 'public frontier + PGKM16 repository' give the score the jumping teams landed on (123,288)? Per-puzzle minimum of a public frontier table and the repository's branch tables."""
 import csv,json,glob,os
 csv.field_size_limit(10**9)
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 def rd(f):
     L={}
     for r in csv.reader(open(f,encoding='utf-8-sig',errors='replace')):

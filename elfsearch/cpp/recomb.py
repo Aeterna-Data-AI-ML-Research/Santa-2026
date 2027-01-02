@@ -2,7 +2,7 @@
 import sys,json,random,subprocess,time,os
 from concurrent.futures import ThreadPoolExecutor
 from run_vsa import *
-L='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/live/'
+L='/Volumes/pics/kaggle/santa/work/live/'
 A=json.load(open(L+'pool.json')); G=[g[0] for g in json.load(open(L+'gaps.json'))]; B={k:len(v) for k,v in rd(L+'best.csv').items()}
 W,secs,px,hi=int(sys.argv[1]),float(sys.argv[2]),float(sys.argv[3]),float(sys.argv[4]); ids=G if sys.argv[5]=='gap' else [k for k in P if k not in G] if sys.argv[5]=='rest' else ['scored_'+x for x in sys.argv[5].split(',')]
 def fd(k,sets):

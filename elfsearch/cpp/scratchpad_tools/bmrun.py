@@ -5,7 +5,7 @@ import sys,subprocess,os,time,json
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0,'/Volumes/pics/kaggle/santa/elfsearch/cpp')
 from run_vsa import rd,P,feed
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 X=dict(a.split('=') for a in sys.argv[2:] if '=' in a); secs=int(sys.argv[1]); ids=['scored_'+a[-4:] for a in sys.argv[2:] if '=' not in a]; B=rd(os.environ.get('BEST',S+'live/best.csv'))
 def one(j):
     k,seed=j; p=P[k]; line=feed(p,B[k])+'\n'; t=line.split(); ns=int(t[2]); nt=int(t[3+ns]); nv=int(t[4+ns+nt]); vals=[int(x) for x in t[5+ns+nt:5+ns+nt+nv]]; helpers=set(vals)-set(p.targets)-set(p.start_set)

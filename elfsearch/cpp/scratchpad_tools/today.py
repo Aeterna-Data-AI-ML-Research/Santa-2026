@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # today.py [HH:MM]  -- bench runs finished today since HH:MM, per batch and arm
 import re, sys, collections
-S = '/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad'
+S = '/Volumes/pics/kaggle/santa/work'
 since = sys.argv[1] if len(sys.argv) > 1 else '00:00'
 L = []; p = ''
 for l in open(S + '/farm/farm.log', errors='replace'):

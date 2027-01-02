@@ -3,7 +3,7 @@ values still present along the walk, and any shorter set (V lines go to FILE, de
 import sys,subprocess,os,time,json
 sys.path.insert(0,'/Volumes/pics/kaggle/santa/elfsearch/cpp')
 from run_vsa import rd,P,feed
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 def walk(k,line,secs,steps,seed=1,bt=None,out=None,tag=''):
     p=P[k]; t=line.split(); ns=int(t[2]); nt=int(t[3+ns]); nv=int(t[4+ns+nt]); vals=[int(x) for x in t[5+ns+nt:5+ns+nt+nv]]; tg=set(p.targets); helpers=set(vals)-tg-set(p.start_set)
     n=nv+ns+60; w=3 if n<=192 else 4 if n<=256 else 5

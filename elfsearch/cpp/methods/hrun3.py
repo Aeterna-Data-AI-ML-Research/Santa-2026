@@ -3,7 +3,7 @@ import sys,subprocess,os,time,json
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0,'/Volumes/pics/kaggle/santa/elfsearch/cpp')
 from run_vsa import rd,P,feed_x,replay
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'; H=S+'hl/'
+S='/Volumes/pics/kaggle/santa/work/'; H=S+'hl/'
 out,secs,seeds,ids,arms=sys.argv[1:6]; hi=sys.argv[6] if len(sys.argv)>6 else '5'; J=int(sys.argv[7]) if len(sys.argv)>7 else 5
 B=rd(S+'live/best.csv'); NEU=json.load(open(H+(os.environ['NEUTRAL'] if 'json' in os.environ['NEUTRAL'] else 'neutral.json'))) if os.environ.get('NEUTRAL') else {}; up='.6' if float(hi)>=3 else '.0375'
 def der(p,vals):

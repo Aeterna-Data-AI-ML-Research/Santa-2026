@@ -2,7 +2,7 @@
 import sys,json,random
 sys.path.insert(0,'/Volumes/pics/kaggle/santa/elfsearch/cpp')
 from run_vsa import P
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 b=json.load(open(S+'live/bound.json'))
 def cof(n,lim=30000):
     d=2

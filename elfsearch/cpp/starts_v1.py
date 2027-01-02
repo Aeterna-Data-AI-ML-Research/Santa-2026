@@ -2,7 +2,7 @@
 Three of the four gains of 23 December came from starts that share almost nothing with the record, so weight = exp(-extra length) * (1 - share)^3."""
 import json,math
 from run_vsa import *
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/live/'; B=rd(S+'best.csv'); G=[g for g in json.load(open(S+'gaps.json')) if len(B[g[0]])>g[2]]; out={}
+S='/Volumes/pics/kaggle/santa/work/live/'; B=rd(S+'best.csv'); G=[g for g in json.load(open(S+'gaps.json')) if len(B[g[0]])>g[2]]; out={}
 L=json.load(open(S+'lineage.json')); R=json.load(open(S+'rough.json')); A=json.load(open(S+'pool.json'))
 import os
 E={}

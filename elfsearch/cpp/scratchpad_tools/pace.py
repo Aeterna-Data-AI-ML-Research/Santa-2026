@@ -1,5 +1,5 @@
 import csv,glob,os,time
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 def rd(d):
     f=[g for g in glob.glob(d+'/*.csv') if '/._' not in g][0]; return {x['TeamId']:(float(x['Score']),x['LastSubmissionDate']) for x in csv.DictReader(open(f,encoding='utf-8-sig'))}
 D=sorted(((os.path.getmtime(d),d) for d in glob.glob(S+'lb_*') if os.path.isdir(d) and glob.glob(d+'/*.csv')))

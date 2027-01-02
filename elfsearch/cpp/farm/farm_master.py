@@ -10,7 +10,7 @@ from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from urllib.parse import urlsplit,parse_qs
 HERE=os.path.dirname(os.path.abspath(__file__)); CPP=os.path.dirname(HERE); sys.path.insert(0,CPP)
 from run_vsa import P,rd,feed_x,replay
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'; F=S+'farm/'; LIVE=S+'live/'
+S='/Volumes/pics/kaggle/santa/work/'; F=S+'farm/'; LIVE=S+'live/'
 PORT=int(sys.argv[1]) if len(sys.argv)>1 else 8766; SECS=int(os.environ.get('SECS',5500)); END=float(os.environ.get('END',0)); AWSEND=float(os.environ.get('AWSEND',1798531020))   # 29 Dec 09:57: the rented machine switches itself off at 10:03 (extended by the user on 28 Dec 18:10)
 if not os.path.exists(F+'token'): open(F+'token','w').write(secrets.token_hex(8))
 TOKEN=open(F+'token').read().strip(); L=threading.Lock(); FIT=threading.Lock(); W={}; N=[int(time.time())%10**8,0,0,0,0]; JOBS={}   # job numbers start from the clock, so they stay unique across restarts
@@ -197,7 +197,7 @@ def desc_step(k,b,s,v,r,n):
     tag=str(r.get('tag','')); p=P[k]; rec=len(rd(LIVE+'best.csv')[k]); kk=k[-4:]; fm=re.search(r'\bfeed=([\w-]+)',tag)
     c=[(int(l.split()[2]),l.split()[3:]) for l in v]
     if len(s)>3 and s[2].isdigit() and int(s[2])<b and not r.get('stop') and all(x.isdigit() for x in s[3:]): c.append((int(s[2]),s[3:]))
-    lines=[]; mk=lambda bb,nn,f2: '%s 2200 a40=99 a60=99 hi=0.68 lo=0.25 up=.0375 bench=dz arm=d%d desc=%d raw=1 feed=%s b=%d eng=el1'%(kk,bb-rec,nn,f2,bb)
+    lines=[]; mk=lambda bb,nn,f2: '%s 880 a40=99 a60=99 hi=0.68 lo=0.25 up=.0375 bench=dz arm=d%d desc=%d raw=1 feed=%s b=%d eng=el3 env=VSA_STRETCH:2.5'%(kk,bb-rec,nn,f2,bb)
     if c:
         b2,vals=min(c,key=lambda x:x[0]); vv=[int(x) for x in vals if int(x) not in p.start_set]
         open(F+'desc.jsonl','a').write(json.dumps({'id':k,'from':b,'to':b2,'rec':rec,'seed':r.get('seed'),'vals':vv})+'\n')
@@ -207,7 +207,7 @@ def desc_step(k,b,s,v,r,n):
         ss=list(p.starts); tt=list(p.targets)
         open(F+'feeds/'+f2+'.txt','w').write("%s %s %d %s %d %s %d %s\n"%(p.id,p.limit,len(ss),' '.join(map(str,ss)),len(tt),' '.join(map(str,tt)),len(vv),' '.join(map(str,vv))))
         if b2>rec: lines=[mk(b2,3,f2)]*2
-        else: lines=['%s 2200 a40=99 a60=99 hi=0.68 lo=0.25 up=.0375 bench=dz arm=eq feed=%s b=%d eng=el1'%(kk,f2,rec)]*3
+        else: lines=['%s 880 a40=99 a60=99 hi=0.68 lo=0.25 up=.0375 bench=dz arm=eq feed=%s b=%d eng=el3 env=VSA_STRETCH:2.5'%(kk,f2,rec)]*7
         log('desc',k,'%+d -> %+d'%(b-rec,b2-rec),'next:',len(lines),'runs')
     elif b<=rec: log('desc',k,'ended: the record is now',rec,'and this start has length',b)
     elif n>1 and fm: lines=[mk(b,n-1,fm.group(1))]
@@ -281,8 +281,8 @@ def result(r,name):
             if 'kaggle win' in c:      # a new record pays again when reheated at once (0117, 0257, 0854, 0530 on 28 Dec)
                 open(ST2,'a').write(''.join(json.dumps({'id':k,'vals':None,'from':0,'kind':'reheat','a40':99,'a60':99,**RH[h]})+'\n' for h in ('0.68','0.5','0.68','0.68','0.68')))
                 if RESEARCH and 'bench=' in str(r.get('tag','')):      # 30 Dec, test bench: a fresh record is where reheats win most (28 % each), so it is the place to compare schedules: six follow-ups go to the front of the queue, three hot (0.68 -> 0.25) and three cold (0.32 -> 0.25, no growth), batch f1
-                    fu=''.join('%s 2200 a40=99 a60=99 rec=1 bench=f1 eng=el1 %s\n'%(k[-4:],a) for a in FU*4); q=open(F+'queue.txt').read() if os.path.exists(F+'queue.txt') else ''
-                    open(F+'queue.tmp','w').write(fu+q); os.replace(F+'queue.tmp',F+'queue.txt'); log('follow',k,'4 follow-ups queued (bench f1)')
+                    fu=''.join('%s 880 a40=99 a60=99 rec=1 bench=f1 eng=el3 env=VSA_STRETCH:2.5 %s\n'%(k[-4:],a) for a in FU*10); q=open(F+'queue.txt').read() if os.path.exists(F+'queue.txt') else ''
+                    open(F+'queue.tmp','w').write(fu+q); os.replace(F+'queue.tmp',F+'queue.txt'); log('follow',k,'10 short follow-ups queued (bench f1)')
     if lj: return      # a sub-set is not an end set of the puzzle
     if 'stage1' in str(r.get('tag','')) and not r.get('stop') and len(s)>3 and all(t.isdigit() for t in s[2:]) and m-b<=3:
         n=4 if m-b<=1 else 3; open(ST2,'a').write(''.join(json.dumps({'id':k,'vals':list(map(int,s[3:])),'from':m-b})+'\n' for i in range(n))); log('branch',k,b,'stage 1 best %+d ->'%(m-b),n,'copies queued','@'+name)

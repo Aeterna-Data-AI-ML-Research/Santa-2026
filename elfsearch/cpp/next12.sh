@@ -1,6 +1,6 @@
 #!/bin/bash
 # next12.sh : when the four search notebooks end round eleven, save logs, merge gains (refereed by merge_wins.py), build and push round twelve to end at 11:24
-cd /Volumes/pics/kaggle/santa/elfsearch/cpp; S=/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad; K=$(ls -d ~/Library/Python/*/bin | head -1)/kaggle; mkdir -p $S/r11logs
+cd /Volumes/pics/kaggle/santa/elfsearch/cpp; S=/Volumes/pics/kaggle/santa/work; K=$(ls -d ~/Library/Python/*/bin | head -1)/kaggle; mkdir -p $S/r11logs
 slug() { [ $1 = 4 ] && echo moranzavdi/santa-2026-own-value-set-annealer || echo moranzavdi/santa-2026-engine-search-$1; }
 for q in 1 2 3 4; do R=$(slug $q)
   while true; do s=$($K kernels status $R 2>/dev/null | tail -1); case "$s" in *RUNNING*|*QUEUED*|"") ;; *) break;; esac; [ $(date +%H%M) -gt 1004 ] && echo "$q still running at 10:04" && exit 1; sleep 30; done

@@ -7,7 +7,7 @@ import sys,json,os,random,time,subprocess,collections
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0,'/Volumes/pics/kaggle/santa/elfsearch/cpp')
 from run_vsa import P
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'; PAR=int(os.environ.get('PAR','2'))
+S='/Volumes/pics/kaggle/santa/work/'; PAR=int(os.environ.get('PAR','2'))
 ENV={'VSA_NM':'600','VSA_STAGE':'1','VSA_UP':os.environ.get('UP','.0375'),'VSA_PW':'2','VSA_RL':'0','VSA_TR':'1'}
 def fv(path):
     t=open(path).read().split(); ns=int(t[2]); nt=int(t[3+ns]); nv=int(t[4+ns+nt]); return [int(x) for x in t[5+ns+nt:5+ns+nt+nv]]

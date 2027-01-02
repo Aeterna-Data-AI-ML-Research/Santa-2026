@@ -4,7 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 from run_vsa import *
 sys.path.insert(0,'/Volumes/pics/kaggle/santa')
 from elfsearch.core import load_puzzles,is_valid
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/live/'; B=rd(S+'best.csv')
+S='/Volumes/pics/kaggle/santa/work/live/'; B=rd(S+'best.csv')
 L={}; REC={}
 for l in open(sys.argv[1]):
     a=l.split()

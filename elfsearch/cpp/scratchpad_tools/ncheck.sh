@@ -1,11 +1,11 @@
 #!/bin/bash
 # ncheck.sh SINCE(HH:MM) : one status report for the night of 28-29 Dec
-S=/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad; M=$1
+S=/Volumes/pics/kaggle/santa/work; M=$1
 date +%H:%M; echo "ready $(python3 -I $S/tools/verify.py $S/live/best.csv | tail -1) submitted $(cat $S/live/last_total) count $(cat $S/live/sub_count_d26)"
 python3 -I $S/arms.py '18:21 master start' | sed 's/ends.*wins/wins/;s/^/since 18:21: /' | grep -v wide
 python3 -I - "$M" <<'PY'
 import re,collections,json,sys
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'; M=sys.argv[1]
+S='/Volumes/pics/kaggle/santa/work/'; M=sys.argv[1]
 bd=json.load(open(S+'live/bound.json')); T=open(S+'farm/farm.log').read().split('07:20 starting job server')[-1].splitlines()
 day=lambda l: l[:5]<'07:20'      # lines after midnight
 w=[json.loads(l) for l in open('/Volumes/pics/kaggle/santa/elfsearch/cpp/wins.jsonl') if l.strip()]

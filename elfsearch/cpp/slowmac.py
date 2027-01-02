@@ -1,7 +1,7 @@
 """slowmac.py WORKERS SECS END_EPOCH ids [KEY=V..] : slow cooling from scratch on the Mac; a shorter set is scheduled, refereed and merged into live/best.csv when the run ends"""
 import sys,json,time,subprocess,threading
 from run_vsa import *
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/live/'; A=json.load(open(S+'starts_all.json'))
+S='/Volumes/pics/kaggle/santa/work/live/'; A=json.load(open(S+'starts_all.json'))
 W,T,END=int(sys.argv[1]),float(sys.argv[2]),float(sys.argv[3]); Q=['scored_'+x for x in sys.argv[4].split(',')]; X=dict(x.split('=') for x in sys.argv[5:]); HI=float(X.pop('HI',5)); LO=float(X.pop('LO',.25)); A40=float(X.pop('A40',14.5)); A60=float(X.pop('A60',6)); ENG=X.pop('ENG','vslow'); SEED=int(X.pop('SEED',5000)); L=threading.Lock(); N=[0]
 def work():
     while True:

@@ -1,6 +1,6 @@
 """mem.py : el1 -> pm1. PLAN MEMORY (1 Jan): every plan the generators find for a value x is kept (ring of VSA_PMC per x). VSA_PM=p: in p % of the rebuild calls the plans come from memory only
 (checked against the pair table first), which costs microseconds instead of the full search. VSA_PM=0 = el1."""
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 s=open(S+'farm/eng/el1.cpp').read()
 def rep(a,b,n=1):
     global s

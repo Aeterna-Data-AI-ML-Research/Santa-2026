@@ -4,7 +4,7 @@ Lines go behind batch len (worn records) and in front of the older batches. Coun
 import sys,os,json,re,glob,collections,random
 sys.path.insert(0,'/Volumes/pics/kaggle/santa/elfsearch/cpp')
 from run_vsa import rd,P
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 B=rd(S+'live/best.csv'); R=json.load(open(S+'resid.json'))
 def cls(k):
     p=P[k]; b=[t.bit_length() for t in p.targets]; m=sum(b)/len(b)

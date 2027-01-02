@@ -1,7 +1,7 @@
 """readnb.py : download the source of other teams' public notebooks (read only, never run) into read/ and list them"""
 import glob, json, os, re, subprocess
 from concurrent.futures import ThreadPoolExecutor
-S = '/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S = '/Volumes/pics/kaggle/santa/work/'
 K = glob.glob(os.path.expanduser('~/Library/Python/*/bin/kaggle'))[0]
 WHO = ('omralinovtllama', 'goodpjw2008', 'gamerdsinghvi', 'fleongg', 'leoprovorov', 'avazaku', 'ghazarosbarseghyan91')
 out = subprocess.run([K, 'kernels', 'list', '--competition', 'santa-2026', '--sort-by', 'dateRun', '--page-size', '80'], capture_output=True, text=True, timeout=60).stdout

@@ -9,7 +9,7 @@ and the notebook body already does the chain by itself: a start with its own len
 import sys, os, json, glob, re, collections, time
 sys.path.insert(0, '/Volumes/pics/kaggle/santa/elfsearch/cpp')
 from run_vsa import rd, P, is_valid, feed, replay
-S = '/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'; N = int(sys.argv[1]); DRY = '--dry' in sys.argv
+S = '/Volumes/pics/kaggle/santa/work/'; N = int(sys.argv[1]); DRY = '--dry' in sys.argv
 Q = int((open(S + 'rounddz').read().split() or ['4'])[0]) if os.path.exists(S + 'rounddz') else 4
 B = rd(S + 'live/best.csv'); FD = S + 'farm/feeds/'; OPT = 'a40=99 a60=99 hi=0.68 lo=0.25 up=.0375'; RUNS = 32
 def vals_of(txt):

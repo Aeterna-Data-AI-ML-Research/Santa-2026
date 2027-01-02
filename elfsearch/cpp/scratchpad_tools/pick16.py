@@ -1,5 +1,5 @@
 import json,re,glob
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'; D='/Volumes/pics/kaggle/santa/elfsearch/cpp/'
+S='/Volumes/pics/kaggle/santa/work/'; D='/Volumes/pics/kaggle/santa/elfsearch/cpp/'
 b=json.load(open(S+'live/bound.json'))
 txt=''
 for f in glob.glob(S+'r*logs/s*.txt')+glob.glob(S+'live/logs/s[1-4].txt')+[D+'slowmac.log',S+'slowmac_r9a.log']:

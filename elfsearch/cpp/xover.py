@@ -3,7 +3,7 @@
 prunes to a hybrid. A shorter set is scheduled (fit.py), refereed and merged (merge_wins.py) like in slowmac.py. One run per id, one after another."""
 import sys,json,time,subprocess,os
 from run_vsa import *
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/live/'
+S='/Volumes/pics/kaggle/santa/work/live/'
 T=float(sys.argv[1]); SEED=int(sys.argv[2]); HI=float(sys.argv[3]); Q=['scored_'+x for x in sys.argv[4].split(',')]; X=dict(x.split('=') for x in sys.argv[5:]); LO=float(X.pop('LO',.2)); MAXD=int(X.pop('MAXD',4)); OLD=X.pop('OLD','')   # OLD=file.csv: also use that file's program as a second set
 E={}
 for f in ('ends_kaggle.jsonl','slow_ends.jsonl','ends_mac.jsonl'):

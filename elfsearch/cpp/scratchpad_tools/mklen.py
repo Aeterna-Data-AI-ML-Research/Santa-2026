@@ -4,7 +4,7 @@ per puzzle one run of 6600 s (arm L3) and three runs of 2200 s (arm L1), equal C
 import sys,os,json,re,glob,collections,random
 sys.path.insert(0,'/Volumes/pics/kaggle/santa/elfsearch/cpp')
 from run_vsa import rd,P
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'; NP=int(sys.argv[1]) if len(sys.argv)>1 else 40
+S='/Volumes/pics/kaggle/santa/work/'; NP=int(sys.argv[1]) if len(sys.argv)>1 else 40
 B=rd(S+'live/best.csv'); R=json.load(open(S+'resid.json'))
 def cls(k):
     p=P[k]; b=[t.bit_length() for t in p.targets]; m=sum(b)/len(b)

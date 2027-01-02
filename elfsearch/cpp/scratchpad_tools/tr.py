@@ -1,6 +1,6 @@
 import re,glob,json
 D='/Volumes/pics/kaggle/santa/elfsearch/cpp/'
-B=json.load(open('/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/live/bound.json'))
+B=json.load(open('/Volumes/pics/kaggle/santa/work/live/bound.json'))
 for f in ('sc_base.log','sc_2560.log','sc_planted.log','slowmac.log'):
     print('==',f)
     for l in open(D+f):

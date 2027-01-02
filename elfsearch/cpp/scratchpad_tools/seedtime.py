@@ -1,7 +1,7 @@
 """seedtime.py : how fast and how reliably does a winning seed pay? The seeds that led to a win in bw/seedtest.json, pinned again, cold anneal of 3 / 6 / 12 / 20 s, three random seeds each."""
 import sys,json,os,subprocess,collections
 from concurrent.futures import ThreadPoolExecutor
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 E=json.load(open(S+'essence3.json')); T=json.load(open(S+'bw/seedtest.json')); jobs=[]
 CE={'VSA_NM':'600','VSA_STAGE':'1','VSA_UP':'.0375','VSA_PW':'2','VSA_RL':'0','VSA_TR':'1'}
 for pi,e in enumerate(E):

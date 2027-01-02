@@ -1,6 +1,6 @@
 """seedrank_lib.py : score(A,st,tg,L) -> {candidate seed: (one-step uses, of them targets)}; taken from seedrank.py."""
 import sys,collections
-sys.path.insert(0,'/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/')
+sys.path.insert(0,'/Volumes/pics/kaggle/santa/work/')
 from region import derive
 def score(A,st,tg,L):
     D=sorted(set(A)|set(st)); Ds=set(D); PR=derive(set(A),set(st),L)[0]; anc={}

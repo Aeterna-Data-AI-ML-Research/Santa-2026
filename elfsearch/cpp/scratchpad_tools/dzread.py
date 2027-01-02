@@ -1,7 +1,7 @@
 """dzread.py : bench batch dz (descent of another lineage's longer program). Per gap level: runs, runs that ended shorter than their own start, the rate;
 per puzzle the path so far; and the normal runs from record length (arm eq) with their wins."""
 import re, json, os, collections
-S = '/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S = '/Volumes/pics/kaggle/santa/work/'
 PK = json.load(open(S + 'dz_pick.json')) if os.path.exists(S + 'dz_pick.json') else {}
 n = collections.Counter(); g = collections.Counter(); per = collections.defaultdict(list); eq = collections.defaultdict(list)
 WK = {(x[0], x[1], x[2]) for x in json.load(open(S + 'dz_weak.json'))} if os.path.exists(S + 'dz_weak.json') else set(); nweak = 0      # runs at a fraction of the worker's speed, found before the server marked them

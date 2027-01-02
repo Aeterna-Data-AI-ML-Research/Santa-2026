@@ -1,5 +1,5 @@
 import json,collections
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 b=json.load(open(S+'live/bound.json')); c=json.load(open(S+'cand13.json'))
 for k in c['left11']: print(k[-4:],'%.1f'%b[k][3],b[k][1],'sd %.1f'%b[k][4],'gap',b[k][0])
 st=set(c['started'])

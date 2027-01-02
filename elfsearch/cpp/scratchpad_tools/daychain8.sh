@@ -1,6 +1,6 @@
 #!/bin/bash
 # daychain8.sh : Kaggle rounds 44-46 (as daychain7.sh); a finished hand-over leaves night/roundN.done, so the chain can be restarted at any time (lwkeep.sh does so after a drive failure)
-D=/Volumes/pics/kaggle/santa/elfsearch/cpp; S=/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad
+D=/Volumes/pics/kaggle/santa/elfsearch/cpp; S=/Volumes/pics/kaggle/santa/work
 main() {
   for r in "44 147" "45 152" "46 157"; do set -- $r
     [ -e "$S/night/round$1.done" ] && continue

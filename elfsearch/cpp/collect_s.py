@@ -2,7 +2,7 @@
 import sys,json,os,collections,random
 from concurrent.futures import ThreadPoolExecutor
 from run_vsa import *
-B={k:len(p) for k,p in rd('/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/live/best.csv').items()}
+B={k:len(p) for k,p in rd('/Volumes/pics/kaggle/santa/work/live/best.csv').items()}
 rj=lambda f:[json.loads(l) for d in sys.argv[1:] if os.path.exists(d+'/'+f) for l in open(d+'/'+f) if l.strip()]
 R,U,W=rj('runs.jsonl'),rj('unsched.jsonl'),rj('wins.jsonl'); print('runs',len(R),'CPU hours %.1f'%(sum(r[8] for r in R)/3600),'gains',[(w['id'],w['old'],w['new']) for w in W]); print('shorter but did not fit',sorted({(u['id'],u['n'],u['best']) for u in U}))
 T=collections.defaultdict(list)

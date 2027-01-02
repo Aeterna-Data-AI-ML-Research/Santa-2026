@@ -2,7 +2,7 @@
 import os,sys,random,statistics as st
 from concurrent.futures import ThreadPoolExecutor
 from run_vsa import *
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'; N=rd(S+'live/best.csv'); import glob
+S='/Volumes/pics/kaggle/santa/work/'; N=rd(S+'live/best.csv'); import glob
 R0={r['id']:json.loads(r['program']) for r in csv.DictReader(open(glob.glob(S+'p22/ds_fleongg*/starts.csv')[0]))}
 W,secs=int(sys.argv[1]),float(sys.argv[2]); arms=sys.argv[3].split(','); n=int(sys.argv[4]) if len(sys.argv)>4 else 10
 ids=[k for k in R0 if is_valid(P[k],R0[k]) and 3.9<=len(N[k])/len(set(P[k].targets)-P[k].start_set)<=6.5 and 45<=len(N[k])<=200]; random.Random(11).shuffle(ids); ids=ids[:n]

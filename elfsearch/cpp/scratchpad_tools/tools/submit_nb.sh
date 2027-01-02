@@ -1,6 +1,6 @@
 #!/bin/bash
 # submit_nb.sh VERSION : wait for our Kaggle notebook version, referee its own output, submit that version if it improves
-S=/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad; cd $S; R=moranzavdi/santa-2026-o-engine-log; V=$1; K=$(ls -d ~/Library/Python/*/bin | head -1)/kaggle
+S=/Volumes/pics/kaggle/santa/work; cd $S; R=moranzavdi/santa-2026-o-engine-log; V=$1; K=$(ls -d ~/Library/Python/*/bin | head -1)/kaggle
 for i in $(seq 1 ${2:-80}); do T=$($K kernels status $R 2>&1); echo "$T" | grep -qE "COMPLETE|ERROR|CANCEL" && break; sleep 45; done
 echo "$T" | grep status; echo "$T" | grep -q COMPLETE || exit 1
 D=$S/nb_v$V; mkdir -p $D; $K kernels output $R -p $D -o >/dev/null 2>&1; X=$(python3 -I tools/verify.py $D/submission.csv | tail -1); echo "notebook output: $X"

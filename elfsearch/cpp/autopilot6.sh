@@ -3,7 +3,7 @@
 # autopilot5.sh END_EPOCH : (as autopilot4, plus MINGAP seconds between submissions, default 1500, so the submission budget lasts the night)
 # autopilot4.sh END_EPOCH : every few minutes merge refereed own gains from the live Kaggle logs and the Mac search; when the file got shorter,
 # fetch and merge newer public programs once (pubhour.sh, one pass), record, test the notebook, then publish and submit it at once (user rule of 27 Dec 07:53)
-S=/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad; cd /Volumes/pics/kaggle/santa/elfsearch/cpp; R=0
+S=/Volumes/pics/kaggle/santa/work; cd /Volumes/pics/kaggle/santa/elfsearch/cpp; R=0
 late() { [ $(date +%s) -ge 1798416000 ]; }   # after 02:00 on 28 Dec the user allows another 80 submissions
 cap() { cat $S/live/cap 2>/dev/null || echo 160; };   # 31 Dec: the allowance is read from scratchpad live/cap (250 since the user added 90 on 31 Dec)
  gap() { cat $S/live/gap 2>/dev/null || echo 600; }   # seconds between submissions, so each budget lasts its part of the night

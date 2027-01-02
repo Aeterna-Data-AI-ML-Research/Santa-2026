@@ -3,7 +3,7 @@ Mixed-size puzzles only (sd of target bits > 3). Notebooks 1-2: 40-46 bits, 150+
 fewest tries first, then largest gap. Notebook 3: 32-37 bits with gap >= +2, fewest tries first. Notebook 4: 95-115 steps with gap >= 0, two runs per core.
 Puzzles of the previous round's plan are left out. With "mac" it only prints ids for the Mac filler (the ranks the notebooks do not take)."""
 import json,re,glob,subprocess,sys,os,collections
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'; D=os.path.dirname(os.path.abspath(__file__))+'/'
+S='/Volumes/pics/kaggle/santa/work/'; D=os.path.dirname(os.path.abspath(__file__))+'/'
 N=int(sys.argv[1]); mac=len(sys.argv)>2
 subprocess.run([sys.executable,'bound.py'],cwd=D,capture_output=True)
 b=json.load(open(S+'live/bound.json')); txt=''

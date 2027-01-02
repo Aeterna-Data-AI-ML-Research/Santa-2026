@@ -1,10 +1,10 @@
 #!/bin/bash
 # small.sh : results so far of the from-scratch test on small-number mixed puzzles (farm.log lines tagged small=)
-S=/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad
+S=/Volumes/pics/kaggle/santa/work
 date +%H:%M; echo "queue left $(wc -l < $S/farm/queue.txt)"
 python3 -I - <<'PY'
 import re,json,time
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 L=[l for l in open(S+'farm/farm.log') if 'small=' in l and ' run ' in l]
 ends=[];stop=0;h=0;wins=[]
 for l in L:

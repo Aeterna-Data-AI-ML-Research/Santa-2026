@@ -5,7 +5,7 @@ bound on the smallest change that makes the start one value shorter."""
 import sys,json,re,os,random,time,statistics
 sys.path.insert(0,'/Volumes/pics/kaggle/santa/elfsearch/cpp')
 from run_vsa import P
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'; MAXP=int(sys.argv[1]) if len(sys.argv)>1 else 12
+S='/Volumes/pics/kaggle/santa/work/'; MAXP=int(sys.argv[1]) if len(sys.argv)>1 else 12
 def fv(path):
     t=open(path).read().split(); ns=int(t[2]); nt=int(t[3+ns]); nv=int(t[4+ns+nt]); return set(int(x) for x in t[5+ns+nt:5+ns+nt+nv])
 def valid(V,st,L):

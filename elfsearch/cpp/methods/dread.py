@@ -1,6 +1,6 @@
 """dread.py BENCH CTL : distance test from farm.log: helper values of the start replaced at half time and at the end (D), mean shrunk length above the start (L), search steps; paired with the control per puzzle"""
 import re,sys,collections,statistics as st
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'; T=collections.defaultdict(list)
+S='/Volumes/pics/kaggle/santa/work/'; T=collections.defaultdict(list)
 for l in open(S+'farm/farm.log'):
     if ' x scored_' not in l or 'bench=%s '%sys.argv[1] not in l: continue
     m=re.search(r'E (scored_\d+) start (\d+) end (\d+) best \d+ D (\d+) (\d+) of (\d+) L ([\d.]+)',l)

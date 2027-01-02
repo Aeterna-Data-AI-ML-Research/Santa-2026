@@ -2,7 +2,7 @@
 import sys,json,subprocess,random,os,time,csv,statistics as st
 from concurrent.futures import ThreadPoolExecutor
 from run_vsa import rd,P,is_valid,replay,HERE
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/live/'; B=rd(S+'best.csv'); H=json.load(open(S+os.environ.get('HINTS','hints.json')))
+S='/Volumes/pics/kaggle/santa/work/live/'; B=rd(S+'best.csv'); H=json.load(open(S+os.environ.get('HINTS','hints.json')))
 W,secs,N=int(sys.argv[1]),float(sys.argv[2]),int(sys.argv[3]); PIN=int(sys.argv[4]); ids=sys.argv[5:]; ids=sorted(H,key=lambda k:-H[k][0][0]) if ids in ([],['all']) else ['scored_'+x for x in ids]; MAXH=int(os.environ.get('MAXH',3)); HI=os.environ.get('HI','.3')
 def rels(a,b,L):
     o=[a+b,abs(a-b),a*b]

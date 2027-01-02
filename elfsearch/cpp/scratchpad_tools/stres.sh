@@ -1,9 +1,9 @@
 #!/bin/bash
 # stres.sh : staged-solve results from farm.log (tags st1= / st2=): stage 1 against the record's own small part, stage 2 = whole program against the record
-S=/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad
+S=/Volumes/pics/kaggle/santa/work
 date +%H:%M; python3 -I - <<'PY'
 import re,collections,json
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 A=collections.defaultdict(list); B2=collections.defaultdict(list)
 for l in open(S+'farm/farm.log'):
     m=re.search(r' run (scored_\d+) (\d+) (end ([+-]\d+)|stopped[^\[]*)\s*\[(.*?)\] seed',l)

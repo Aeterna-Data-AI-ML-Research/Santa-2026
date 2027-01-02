@@ -3,7 +3,7 @@ untried before tried, fewest tries first; rotated so that the job server's point
 import json,re,collections,sys
 sys.path.insert(0,'/Volumes/pics/kaggle/santa/elfsearch/cpp')
 from run_vsa import rd
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 B=rd(S+'live/best.csv'); own=set(json.loads(l)['id'] for l in open('/Volumes/pics/kaggle/santa/elfsearch/cpp/wins.jsonl') if l.strip())
 tries=collections.Counter(m[1] for m in re.finditer(r' run (scored_\d+) \d+ end [+-]\d+ \[[^\]]*(?:explore|reheat)=',open(S+'farm/farm.log').read()))
 run=collections.Counter(d['id'] for d in json.load(open(S+'farm/state.json'))['JOBS'].values())

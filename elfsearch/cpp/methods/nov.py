@@ -1,5 +1,5 @@
 """nov.py : el1 -> nv1. NOVELTY (1 Jan): a rebuild plan (value + its new values) has a use count. VSA_NV=1: among plans of equal size the least used comes first. VSA_NVR=r: an equal-length plan used c times is skipped with probability 1-1/(1+r*c). Both 0 = el1."""
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 s=open(S+'farm/eng/el1.cpp').read()
 def rep(a,b,n=1):
     global s

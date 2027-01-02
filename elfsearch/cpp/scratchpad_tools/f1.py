@@ -1,6 +1,6 @@
 """f1.py [BATCH] : follow-up schedule test on the bench: per arm the runs, the wins (a set shorter than the record the run started from) and the ends above the record"""
 import re,sys,collections
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'; B=sys.argv[1] if len(sys.argv)>1 else 'f1'
+S='/Volumes/pics/kaggle/santa/work/'; B=sys.argv[1] if len(sys.argv)>1 else 'f1'
 n=collections.Counter(); w=collections.Counter(); st=collections.Counter(); ends=collections.defaultdict(list); secs=collections.Counter(); per=collections.defaultdict(lambda:collections.Counter())
 for l in open(S+'farm/farm.log'):
     m=re.match(r'\d\d:\d\d run (scored_\d+) (\d+) end ([+-]\d+) \[([^\]]*)\].* wall (\d+)',l)

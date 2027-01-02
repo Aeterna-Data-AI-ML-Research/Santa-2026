@@ -4,7 +4,7 @@ loop publishes). Also lists equal-length programs of another lineage (a value se
 import csv,glob,os,sys,json,collections,time,subprocess
 C='/Volumes/pics/kaggle/santa/elfsearch/cpp/'; sys.path.insert(0,C); os.chdir(C)
 from run_vsa import rd,P,is_valid
-csv.field_size_limit(10**9); S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+csv.field_size_limit(10**9); S='/Volumes/pics/kaggle/santa/work/'
 H=float(next((a for a in sys.argv[1:] if a[0]!='-'),24)); B=rd(S+'live/best.csv'); short=collections.defaultdict(dict); eq=collections.defaultdict(dict); nf=0
 def src(f): return os.path.relpath(f,S).split('/')[1]
 for f in glob.glob(S+'poll/**/*.csv',recursive=True)+glob.glob(S+'jan1new/**/*.csv',recursive=True):

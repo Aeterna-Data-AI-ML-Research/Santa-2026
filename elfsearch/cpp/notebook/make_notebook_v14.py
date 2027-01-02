@@ -7,7 +7,7 @@ python3 make_notebook.py --push          build and upload a new version (visibil
 import argparse, base64, gzip, glob, hashlib, json, os, subprocess, sys, tempfile
 H = os.path.dirname(os.path.abspath(__file__)); CPP = os.path.dirname(H); PKG = os.path.join(os.path.dirname(CPP), 'elfsearch')
 SLUG, TITLE = 'moranzavdi/santa-2026-o-engine-log', 'Santa 2026 O Engine Log'
-BEST = '/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/live/best.csv'   # refereed merge of public programs and our gains
+BEST = '/Volumes/pics/kaggle/santa/work/live/best.csv'   # refereed merge of public programs and our gains
 ap = argparse.ArgumentParser(); ap.add_argument('--minutes', type=float, default=20); ap.add_argument('--push', action='store_true'); ap.add_argument('--private', action='store_true', help='make the notebook private with this push'); ap.add_argument('--allow-public', action='store_true', help='push although the live notebook is public'); a = ap.parse_args()
 read = lambda f: open(f, encoding='utf-8').read()
 log = json.load(open(os.path.join(H, 'changelog.json')))

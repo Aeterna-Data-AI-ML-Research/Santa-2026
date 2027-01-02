@@ -1,6 +1,6 @@
 """benchcap.py [HOURS] : bench capacity by machine over the last HOURS (default 6): runs, runs flagged WEAK, CPU-hours of full-speed work, wins; and by hour for the second Mac."""
 import re,sys,collections,time
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'; H=float(sys.argv[1]) if len(sys.argv)>1 else 6
+S='/Volumes/pics/kaggle/santa/work/'; H=float(sys.argv[1]) if len(sys.argv)>1 else 6
 now=time.localtime(); nowm=now.tm_hour*60+now.tm_min; L=[l for l in open(S+'farm/farm.log',errors='replace') if re.match(r'\d\d:\d\d (run|weak) ',l)]
 # keep the last block of lines whose clock time lies within H hours before now (the log has no date: walk back until the time jumps forward)
 keep=[]; prev=nowm

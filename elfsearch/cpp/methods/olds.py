@@ -2,7 +2,7 @@
 import sys,glob,os,json,time,random,statistics as st
 sys.path.insert(0,'/Volumes/pics/kaggle/santa/elfsearch/cpp')
 from run_vsa import rd,P,replay
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'; B=rd(S+'live/best.csv'); R=json.load(open(S+'resid.json'))
+S='/Volumes/pics/kaggle/santa/work/'; B=rd(S+'live/best.csv'); R=json.load(open(S+'resid.json'))
 V=sorted((os.path.getmtime(f),f) for f in glob.glob(S+'nb_v*/submission.csv')); print(len(V),[(time.strftime('%d %H:%M',time.localtime(t)),f.split('/')[-2],sum(map(len,rd(f).values()))) for t,f in V[::max(1,len(V)//9)]])
 want=time.mktime((2026,12,int(sys.argv[1]),int(sys.argv[2]),0,0,0,0,-1)); t,f=min(V,key=lambda x:abs(x[0]-want)); O=rd(f); print('using',f,time.ctime(t))
 o={};c={'eq':0,'mix':0}; K=sorted(B); random.seed(3); random.shuffle(K)

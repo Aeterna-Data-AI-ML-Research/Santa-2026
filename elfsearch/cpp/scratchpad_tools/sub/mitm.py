@@ -5,7 +5,7 @@ import sys,collections,time
 import numpy as np
 sys.path.insert(0,'/Volumes/pics/kaggle/santa/elfsearch/cpp')
 import lns
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 a=sys.argv[1]; which=sys.argv[2] if len(sys.argv)>2 else 'strong'
 line,m=lns.make('scored_'+a,18,'tail',1); t=line.split(); L=int(t[1]); ns=int(t[2]); st=[int(x) for x in t[3:3+ns]]; nt=int(t[3+ns]); tg=[int(x) for x in t[4+ns:4+ns+nt]]; cone=[int(x) for x in t[5+ns+nt:]]
 if which!='strong': cone=[int(x) for x in open(S+'farm/feeds/%s_%s.txt'%(which,a)).read().split()[5+ns+nt:]]

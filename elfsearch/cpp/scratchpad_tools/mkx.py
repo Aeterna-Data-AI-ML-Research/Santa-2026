@@ -3,7 +3,7 @@ kind=xover: record UNION a second good set (older program or own end set); kind=
 import sys,json,os
 sys.path.insert(0,'/Volumes/pics/kaggle/santa/elfsearch/cpp'); os.chdir('/Volumes/pics/kaggle/santa/elfsearch/cpp')
 from run_vsa import *
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'; L=S+'live/'
+S='/Volumes/pics/kaggle/santa/work/'; L=S+'live/'
 B=rd(L+'best.csv'); O=rd(S+'nb_v94/submission.csv'); E={}
 for f in ('ends_kaggle.jsonl','slow_ends.jsonl','ends_mac.jsonl'):
     if os.path.exists(L+f):

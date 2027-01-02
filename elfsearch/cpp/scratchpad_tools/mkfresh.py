@@ -5,7 +5,7 @@ Also writes round_pool.txt (the 120+ records, longest first) for the Kaggle roun
 import sys,os,json
 sys.path.insert(0,'/Volumes/pics/kaggle/santa/elfsearch/cpp')
 from run_vsa import rd
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'; B=rd(S+'live/best.csv'); m=json.load(open(S+'gh_pgkm/merged.json'))
+S='/Volumes/pics/kaggle/santa/work/'; B=rd(S+'live/best.csv'); m=json.load(open(S+'gh_pgkm/merged.json'))
 ids=sorted(m,key=lambda k:-len(B[k])); big=[k for k in ids if len(B[k])>=120]; small=[k for k in ids if len(B[k])<120]
 print('fresh records:',len(ids),'| 120+ steps:',len(big),'| under 120:',len(small))
 opt='a40=99 a60=99 hi=0.68 lo=0.25 up=.0375 bench=fresh arm=%s eng=el1 rec=1'; new=[]

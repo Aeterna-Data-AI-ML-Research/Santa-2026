@@ -1,6 +1,6 @@
 #!/bin/bash
 # autopilot.sh HHMM : until that time, merge refereed gains from the live Kaggle logs and the Mac search, record them, and publish + submit from the main notebook
-S=/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad; cd /Volumes/pics/kaggle/santa/elfsearch/cpp; R=0
+S=/Volumes/pics/kaggle/santa/work; cd /Volumes/pics/kaggle/santa/elfsearch/cpp; R=0
 tot() { python3 -I $S/tools/verify.py $S/live/best.csv | sed -n 's/^VALID \([0-9]*\).*/\1/p'; }
 echo "$(date +%H:%M) autopilot start, submitted $(cat $S/live/last_total), ready $(tot)"
 public() { false; }   # the user decided on 23 December to keep the main notebook public, so uploads are never held back

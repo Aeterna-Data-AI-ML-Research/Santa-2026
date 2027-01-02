@@ -4,7 +4,7 @@ import sys,json,random,collections
 sys.path.insert(0,'.')
 from run_vsa import P,rd
 from lns import derive
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 B=rd(S+'live/best.csv'); b=json.load(open(S+'live/bound.json'))
 def scan(T,Tb):
     """T: candidate inner targets, Tb: outer numbers. returns list of (outer index, inner, c2, q, c1)"""

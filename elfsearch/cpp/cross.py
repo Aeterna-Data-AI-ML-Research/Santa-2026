@@ -4,7 +4,7 @@ import sys,re,statistics as st
 from concurrent.futures import ThreadPoolExecutor
 from run_vsa import *
 import json
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/live/'; B=rd(S+'best.csv'); A=json.load(open(S+'starts_all.json')); W,secs,N=int(sys.argv[1]),float(sys.argv[2]),int(sys.argv[3]); ids=['scored_'+x for x in sys.argv[4].split(',')]; BIN=sys.argv[5] if len(sys.argv)>5 else 'vsv'
+S='/Volumes/pics/kaggle/santa/work/live/'; B=rd(S+'best.csv'); A=json.load(open(S+'starts_all.json')); W,secs,N=int(sys.argv[1]),float(sys.argv[2]),int(sys.argv[3]); ids=['scored_'+x for x in sys.argv[4].split(',')]; BIN=sys.argv[5] if len(sys.argv)>5 else 'vsv'
 def run(k,v,u,seed,hi,up):
     o=launch_x(P[k],v,[],u*secs*(len(B[k])/110)**1.5,seed,hi,.08,.8,len(B[k]),10,0,BIN,{'VSA_NM':'600','VSA_STAGE':'1','VSA_UP':str(up),'VSA_PW':'2','VSA_CY':'1','VSA_RL':'0'}).stdout.read().split('\n')
     z=[l.split() for l in o if l[:2]=='S '][-1]; return [int(x) for x in z[3:]]

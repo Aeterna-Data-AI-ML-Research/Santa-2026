@@ -4,7 +4,7 @@ import sys,json,glob,os,collections,statistics,csv
 sys.path.insert(0,'/Volumes/pics/kaggle/santa/elfsearch/cpp')
 from run_vsa import rd,P,replay
 csv.field_size_limit(10**9)
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'; D='/Volumes/pics/kaggle/santa/elfsearch/cpp/'
+S='/Volumes/pics/kaggle/santa/work/'; D='/Volumes/pics/kaggle/santa/elfsearch/cpp/'
 sets=collections.defaultdict(dict)   # id -> {frozenset: source}
 def add(k,vals,src):
     if k not in P: return

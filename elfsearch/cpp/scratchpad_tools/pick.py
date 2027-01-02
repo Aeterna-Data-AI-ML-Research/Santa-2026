@@ -1,5 +1,5 @@
 import json,re,glob
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad'
+S='/Volumes/pics/kaggle/santa/work'
 b=json.load(open(S+'/live/bound.json'))
 def key(k): return re.sub(r'\D','',str(k)).zfill(4)
 B={key(k):v for k,v in b.items()}

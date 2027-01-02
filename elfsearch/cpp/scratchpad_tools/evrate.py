@@ -1,6 +1,6 @@
 """evrate.py : search steps per second (ev / wall) on Kaggle against the home machines, by program length band."""
 import re,glob,collections
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 F=collections.defaultdict(list)
 for l in open(S+'farm/farm.log',errors='replace'):
     m=re.search(r'run (scored_\d+) (\d+) end.*bench=(\w+).*wall (\d+).*@(\S+)',l)

@@ -1,7 +1,7 @@
 import sys,re,os,json,threading,ast
 sys.path.insert(0,'/Volumes/pics/kaggle/santa/elfsearch/cpp')
 from run_vsa import P,rd
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 src=open('/Volumes/pics/kaggle/santa/elfsearch/cpp/farm/farm_master.py').read()
 fn=[n for n in ast.parse(src).body if isinstance(n,ast.FunctionDef) and n.name=='chain_step'][0]
 code=ast.get_source_segment(src,fn)

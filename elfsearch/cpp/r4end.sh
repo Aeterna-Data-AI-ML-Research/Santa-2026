@@ -1,6 +1,6 @@
 #!/bin/bash
 # r4end.sh : wait until the four round-four searches have finished (or 00:30), merge their last gains and save their logs as round 4
-S=/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad; K=$(ls -d ~/Library/Python/*/bin | head -1)/kaggle; cd /Volumes/pics/kaggle/santa/elfsearch/cpp
+S=/Volumes/pics/kaggle/santa/work; K=$(ls -d ~/Library/Python/*/bin | head -1)/kaggle; cd /Volumes/pics/kaggle/santa/elfsearch/cpp
 names="santa-2026-engine-search-1 santa-2026-engine-search-2 santa-2026-engine-search-3 santa-2026-own-value-set-annealer"
 while :; do
   n=0; for r in $names; do perl -e 'alarm 30; exec @ARGV' $K kernels status moranzavdi/$r 2>&1 | grep -qiE "complete|error|cancel" && n=$((n+1)); done

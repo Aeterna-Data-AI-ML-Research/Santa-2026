@@ -1,6 +1,6 @@
 """lbpass.py DIR_OLD DIR_NEW : teams that were behind us in the old snapshot and are ahead of (or level with) us in the new one; and the size of every team's step in the zone around us."""
 import csv,glob,sys,collections
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 def rd(d): return {x['TeamId']:x for x in csv.DictReader(open(glob.glob(S+d+'/*.csv')[0],encoding='utf-8-sig'))}
 A=rd(sys.argv[1]); B=rd(sys.argv[2])
 me=[t for t in B if 'moranzavdi' in B[t]['TeamMemberUserNames']][0]; a0=float(A[me]['Score']); b0=float(B[me]['Score'])

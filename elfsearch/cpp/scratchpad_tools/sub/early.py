@@ -1,6 +1,6 @@
 """early.py : could a standard reheat be stopped early? Mean length above the start at each trace point, winners against the rest (farm.log)."""
 import sys,re,collections
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 W=[];O=[]
 for l in open(S+'farm/farm.log'):
     if ' run scored_' not in l or 'lns' in l or 'big=' in l or 'st1' in l or 'st2' in l or ('feed=' in l and 'rec_' not in l): continue

@@ -1,7 +1,7 @@
 #!/bin/bash
 # pubhour.sh UNTIL_EPOCH [SLEEP_SECONDS] : once an hour (or every SLEEP_SECONDS), fetch updated public sources, merge any shorter refereed program into live/best.csv
 # (recorded in the changelog as public, so gain.sh does not credit our engine); the autopilot then publishes and submits
-S=/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad; cd /Volumes/pics/kaggle/santa/elfsearch/cpp
+S=/Volumes/pics/kaggle/santa/work; cd /Volumes/pics/kaggle/santa/elfsearch/cpp
 while [ "$(date +%s)" -lt "$1" ]; do
   echo "$(date +%H:%M) poll: $(cd $S && perl -e 'alarm 500; exec @ARGV' python3 -I tools/poll.py 2>&1 | tail -1)"
   (cd $S && nice -n 10 perl -e 'alarm 500; exec @ARGV' python3 -I tools/merge.py $S/merged_hour.csv $S/live/best.csv $S/poll 2>&1 | tail -1)
@@ -9,7 +9,7 @@ while [ "$(date +%s)" -lt "$1" ]; do
 import json,os,csv,sys
 sys.path.insert(0,'.')
 from run_vsa import rd,P,is_valid
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 if not os.path.exists(S+'merged_hour.csv'): sys.exit()
 M=rd(S+'merged_hour.csv'); cur=rd(S+'live/best.csv')   # re-read now, so an own gain merged meanwhile is kept
 new={k:M[k] for k in cur if len(M[k])<len(cur[k]) and is_valid(P[k],M[k])}

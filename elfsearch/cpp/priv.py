@@ -1,7 +1,7 @@
 """priv.py : private chain (values only one target needs) of every target in the record programs"""
 import math,collections,json
 from run_vsa import rd,P
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'; B=rd(S+'live/best.csv')
+S='/Volumes/pics/kaggle/santa/work/'; B=rd(S+'live/best.csv')
 def dag(k):
     p=P[k]; r=list(p.starts)+[None]*48; mk={}
     for op,a,b,d in B[k]:

@@ -4,7 +4,7 @@ import sys,json,subprocess,os,time
 sys.path.insert(0,'/Volumes/pics/kaggle/santa/elfsearch/cpp')
 import lns
 from run_vsa import P
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/'
+S='/Volumes/pics/kaggle/santa/work/'
 BASE={'VSA_NM':'600','VSA_STAGE':'1','VSA_UP':'.6','VSA_PW':'2','VSA_RL':'0','VSA_TR':'1'}
 SET=[('base 600 s',600,{}),('lookahead 600 s',600,{'VSA_LA':'1'}),('4x candidates 600 s',600,{'VSA_NM':'2400'}),('base 2400 s',2400,{})]
 for seed in (1,2):

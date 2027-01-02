@@ -1,7 +1,7 @@
 import json,sys
 sys.path.insert(0,'/Volumes/pics/kaggle/santa/elfsearch/cpp')
 from run_vsa import *
-S='/Volumes/pics/kaggle/CASMI/tmp/claude-501/s/612400244982/scratchpad/live/'
+S='/Volumes/pics/kaggle/santa/work/live/'
 A=json.load(open(S+'starts_all.json'))
 W=[json.loads(l) for f in ('live_wins.jsonl','fit_wins.jsonl') for l in open(HERE+'/'+f)]
 for d in W:
