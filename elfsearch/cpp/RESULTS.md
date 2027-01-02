@@ -360,3 +360,9 @@ The swap (`methods/me.py`, engine `methods/me2.cpp`, options `VSA_PM=25 VSA_ME=4
 - Batch ms6 stopped after 14 starts: 4 of 113 runs shortened a start that is known to be 2-5 steps too long (full 1 of 11, short 2 of 25, 220 s 1 of 53): undecided, and too rare to decide in a day.
 - `methods/gapdist.py`, 480 recorded improvements in the classes our engine wins in (eq39, mix30, mix40, 120+ steps): the better program replaces a median of 69 % of the old helper numbers, under 30 % in only 14-24 % of cases. A reheat replaces about 27 %. In the other classes (wide targets) the median is 20 %.
 - Running: batch ms7, 20 puzzles, runs from scratch (hi 2.6, 4,400 s) with and without the swap of shared numbers, which gained about 2 steps in 30 s runs from scratch.
+
+### 2 Jan, 10:21: Kaggle rounds restarted; start temperatures between restart and from scratch
+
+- Round 46 (10:21 to about 15:25): notebooks 1 and 2 = short restarts on the 128-record pool; notebooks 3 and 4 = 16 records from scratch without / with the swap of shared numbers (engine `el4.cpp`, pairs, read with `methods/ms7kag.py 46`). Rounds 47 to 50 follow every five hours (`scratchpad_tools/daychain9.sh`, plans from `round_pre.sh`).
+- The file that widens the pool (`roundbusy`) had been lost with the old folder; without it a round had only 49 records and half its time would have been idle.
+- Home bench: ms7 cut to 10 puzzles; new batch ms8 starts the same puzzles at .9 and 1.6 (4,400 s, growth as in a standard run at that temperature). Earlier evidence there is thin: 8 runs at .9 (1 win); 72 runs at 1.0 to 2.2 without a win were on wide, stiff targets.

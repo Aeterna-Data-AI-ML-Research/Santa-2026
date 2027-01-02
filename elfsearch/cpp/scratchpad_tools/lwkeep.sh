@@ -17,8 +17,8 @@ keep() {
       alive "[p]ubwatch\.sh [0-9]+$" || { note public watcher; ( cd "$D" && nohup ./pubwatch.sh "$END" >> "$S/night/pubwatch.log" 2>&1 < /dev/null & ); }
       alive "[a]utopilot6\.sh [0-9]+$" || { note submit loop; ( cd "$D" && nohup ./autopilot6.sh "$END" >> "$S/night/autopilot.log" 2>&1 < /dev/null & ); }
       alive "[p]fwatch\.py [0-9]+$" || { note fresh-record watcher; ( cd "$D" && nohup python3 "$S/pfwatch.py" "$END" >> "$S/night/pfwatch.log" 2>&1 < /dev/null & ); }
-      [ -e "$S/night/daychain8.done" ] || alive "[d]aychain8\.sh$" || { note round chain; ( cd "$D" && nohup bash "$S/daychain8.sh" >> "$S/night/chain.log" 2>&1 < /dev/null & ); }
-      alive "[d]atasave\.sh [0-9]+$" || { note data history; ( cd "$D" && nohup bash "$S/datasave.sh" "$END" > /dev/null 2>&1 < /dev/null & ); }
+      [ -e "$S/night/daychain9.done" ] || alive "[d]aychain9\.sh$" || { note round chain; ( cd "$D" && nohup bash "$S/daychain9.sh" >> "$S/night/daychain9.log" 2>&1 < /dev/null & ); }
+      alive "[d]atasave\.sh [0-9]+$" || { note data history; ( cd "$D" && nohup bash "$S/datasave.sh" 1801180740 > /dev/null 2>&1 < /dev/null & ); }
       alive "[q]guard\.sh [0-9]+$" || { note queue order; ( cd "$D" && nohup bash "$S/qguard.sh" "$END" > /dev/null 2>&1 < /dev/null & ); }
       alive "[b]enchkeep\.sh [0-9]+$" || { note server keeper; ( cd "$D/farm" && nohup ./benchkeep.sh "$END" > /dev/null 2>&1 < /dev/null & ); }
     fi
