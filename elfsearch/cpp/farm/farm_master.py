@@ -256,7 +256,6 @@ def result(r,name):
         except Exception as e: log('desc',k,'error',str(e)[:120])
     if r.get('x'): log('x',k,'job',r.get('job'),('['+str(r.get('tag'))+']') if r.get('tag') else '',' | '.join(str(l)[:170] for l in r['x'][:3]),'@'+name)
     if 'raw=1' in str(r.get('tag','')):
-        if not _dm: return
         _rec=len(rd(LIVE+'best.csv')[k]); v=[l for l in v if int(l.split()[2])<_rec]      # a descent run that went below the record is a real win: fit and merge it
         if not v: return
     sj=(jb or {}).get('st1')

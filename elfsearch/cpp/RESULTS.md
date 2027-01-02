@@ -343,3 +343,9 @@ The swap (`methods/me.py`, engine `methods/me2.cpp`, options `VSA_PM=25 VSA_ME=4
 - Without the descent notebook (longer programs of other teams as starts): 30 of 46 wins on true records in the first 40 % of the run (65 %), 15 of 21 on repeat runs; descents 12 of 17. Descents now run short as well.
 - Distance test (`methods/dread.py`, home machines, `el4.cpp` prints how many helper numbers of the start were replaced and the mean length), 14-19 puzzles per setting against the standard: rebuild share .5: -0.5 ± 0.2 steps and -2.7 ± 1.8 % replaced; share .25: -0.7 ± 0.3 and -4.6 ± 2.2; four times the growth: +3.1 ± 0.6 and +15 ± 5; fewer near-miss repairs: 0.0 and +0.9 ± 2.9; swaps: -0.1 and -0.3 ± 1.9. All settings lie on one line, about 5 % more numbers replaced per extra step of length. So these settings only act like temperature, and no faster way of moving was found.
 - The swap ended 0.7 ± 0.4 steps worse on live records (10 puzzles) and was taken out.
+
+### 2 Jan, 05:34 to 07:05: working folder lost and rebuilt; a stronger test set
+
+- The working folder outside the project was deleted. All 1,000 programs, the win records and the code were recovered (123,126); run logs before 2 Jan 05:34 are gone. Working data now lives in `work/` with its own private history.
+- New test set (`methods/oldsets.py`): 681 of our own earlier, longer programs of 354 puzzles, read from old notebook copies. Every start is known to be improvable, so win rates are far higher than on records.
+- Running (`methods/mkold.py`, batch ms6, 72 starts): equal CPU per start, 1 x 880 s (.68 to .44), 2 x 440 s (.68 to .56), 4 x 220 s (.68 to .62), and 880 s from .60 to .42. Reader: `methods/ms6read.py`.
